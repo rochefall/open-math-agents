@@ -1,0 +1,144 @@
+Tracking two-edge paths in the links
+
+Every K₄-free graph on 170 vertices contains an induced triangle-free
+subgraph on at least 27 vertices. The same applies to every larger graph
+by restriction. The certificate checks orders 170, 171 and 172 separately.
+The earlier 163-vertex argument, the independent-quartet recurrence and
+the refinements below together give the proof.
+
+Write n for the host order and suppose every induced triangle-free set
+has size at most m=26. Saturate the graph as in the 163-vertex proof; its
+maximum degree is at most 26. For each edge ab, its t_ab common neighbors
+are independent because the graph is K₄-free. They are its pages. Start
+an independent set with a. Delete its closed neighborhood, which contains
+every page, and greedily select four further independent vertices, deleting
+each closed neighborhood in turn. At least n−5·27 ≥ 35 vertices remain.
+The elementary Ramsey recursion gives R(4,5) ≤ binomial(7,3)=35, so
+these vertices contain five more independent vertices. The resulting ten
+vertices form an independent set disjoint from the pages. Their union
+with all pages is bipartite, and consequently t_ab ≤ 26−10=16 for every
+edge. Every link thus has maximum degree at most 16.
+
+Fix v with link S=N(v), d=|S|, e=|E(G[S])|, slack k=m−d and degree
+deficit x=Σ_{u in S}(m−deg(u)). Use the two link-edge upper bounds of
+the 163-vertex proof with σ=dm−x. For the star charges, take
+
+    2A(k) = max_{0≤c≤k+1} [2c+R(3,k+2−c)−1].
+
+The replay uses R(3,t) upper bounds 1,3,6,9,14,18,23,28,36 for t=1
+through 9, followed by R(3,t)≤R(3,t−1)+t. These small Ramsey comparisons
+are literature inputs. Graver and Yackel proved the order-seven bound,
+McKay and Zhang the order-eight bound, and Grinstead and Roberts the
+order-nine bound. Kejriwal independently formalized the comparisons
+through order six.
+https://doi.org/10.1016/S0021-9800(68)80038-9
+https://doi.org/10.1002/jgt.3190160111
+https://doi.org/10.1016/0095-8956(82)90055-7
+https://arxiv.org/abs/2612.04412
+
+Two counts will cancel after summing across the host. Define
+
+    M_v = Σ_{u∈S} binomial(t_uv,2),
+    W_v = Σ_{ab∈E(G[S])} (t_ab−1).
+
+Here M_v counts two-edge paths in the link centered at its vertices. Each
+host edge belongs to one link per page, and it enters M_v at its two
+endpoints. Hence Σ_v W_v = Σ_ab t_ab(t_ab−1) = Σ_v M_v.
+
+Every nonneighbor y of v has an edge among its common neighbors with v,
+by saturation. Let U count those nonneighbors with exactly one such edge.
+All others contribute at least two to W_v, which counts exactly these
+common edges over nonneighbors. Indeed, adjacent y has an independent
+common neighborhood with v and contributes zero. The excluded vertex v
+would contribute e. We thus have W_v≥2(n−d−1)−U.
+
+At most k+1 of these unique-obstruction vertices use the same edge.
+They are independent pages, and can all replace one endpoint in S: this
+would give size d−1 plus their number. For a fixed link vertex s, consider
+the unique-obstruction vertices whose obstruction contains s. They induce
+a triangle-free graph inside N(s), and any independent subset can replace
+s. Its independence number is at most k+1. Every unique-obstruction
+vertex is counted once at each of the two endpoints. Therefore
+
+    U ≤ min(n−d−1,(k+1)e,floor(d(R(3,k+2)−1)/2)).
+
+Write B_v for 2(n−d−1) minus this upper bound. We have proved
+Σ_v M_v ≥ Σ_v B_v.
+
+The chance p_v that v survives the random-priority rule of the 163-vertex
+proof is the sum of inverse-binomial-weighted independent-set counts in
+its link. We lower-bound it for each possible M=M_v. Fix the original
+link order D and clear denominators in the coefficients
+1/((D+1)binomial(D,j)). Denote the resulting positive integer coefficient
+at size j by a_j, and their common denominator by Z. At any smaller link
+state H keep these same root coefficients. The objective is the lower
+bound on Σ_j a_j i_j(H), which becomes Z p_v at the root.
+
+Let H have h vertices, e edges, degree cap l and specified path count M.
+Use the maximum-degree vertex z, its degree b, and the number f of exterior
+edges beyond its closed neighborhood, as in the quartet recurrence. Its
+b neighbors have degree sum e−f. The exterior h−b−1 vertices have degree
+sum e−b+f. Bound M above and below by minimizing or maximizing sums of
+binomial(t,2) on these two groups, and add binomial(b,2). For a minimum,
+balance the degrees. For a maximum, fill a slot to b before increasing
+the next one, subject to individual lower bounds of one on neighbors and
+zero outside. These bounds exclude unattainable rows without requiring
+the remaining rows to be realizable.
+
+Removing z changes the prescribed path count by exactly
+
+    L = binomial(b,2) + e−f−b.
+
+The center contributes binomial(b,2); every neighbor of original degree
+t loses t−1 paths. Recurse on H−z with path count M−L, order h−1, edge
+count e−b and maximum degree b. For the independent sets containing z,
+add Σ_j a_(j+1) times the ordinary quartet-aware lower bound for i_j on
+the exterior. This is one lower bound in the branch.
+
+For a second branch bound, take the ordinary two-child coefficient bounds
+at sizes other than 3 and 4. At size 3 use the exact identity with M. At
+size 4 retain the larger of the ordinary quartet lower bounds and the
+following bound. Put
+
+    C = binomial(h,4) − binomial(h−2,2)e + binomial(e,2).
+
+The function g defined in the quartet note satisfies
+g(t) / binomial(t,2) = 2(3h−7−4t)/3 for t≥2. Its contribution at t=0 or
+1 is zero. Thus Σ g(t)≥2(3h−7−4b)M/3. The number 2C₄ is bounded below
+by balancing the common-neighbor counts of total M over the nonedges;
+call that lower bound V. The quartet count is at least
+
+    ceil((6C + 2(3h−7−4b)M + 3V)/6).
+
+Take the larger of the two branch bounds, then minimize over feasible
+branches. The exact base case at zero edges has M=0 and binomial(h,j)
+independent j-sets. All exclusions are necessary conditions, so the branch
+of every actual graph is present whenever it is needed.
+This proves the lower bound inductively and accounts for the rounding.
+
+Finally the finite check uses λ=1/10 and η=2/125 at n=170 and uses
+λ=2/25 and η=1/100 at n=171 and 172. It establishes
+
+    n p_v > m + λ[x−d(m−d)] + η[M_v−B_v].
+
+For each d,e it suffices to use the largest x allowed by the link-edge
+bounds because λ is positive. The verifier enumerates integer path totals
+between the balanced and filled-slot bounds. It first tests ordinary
+quartet counts, replacing their triple coefficient by the exact value if
+larger. It invokes the conditioned recursion only for unresolved rows.
+All arithmetic is integer or rational. The x terms sum to zero, and the
+path correction sums to a nonnegative number. The expected retained size
+therefore exceeds m. The retained set contains no triangle, since the
+last vertex of a triangle has adjacent earlier neighbors.
+
+The default replay verify_conditioned_links.py checks the small links
+independently and then verifies all three finite orders. At n=170 it
+checks 215,029 nonexcluded relaxed rows, invoking the refined test 91,183
+times; the smallest excess is 3721/50473500. At n=171 it checks
+249,268 nonexcluded relaxed rows, invoking the refined test 35,266 times.
+Its smallest recorded excess is 19/354200. At n=172 the corresponding
+counts are 249,562 and 20,407, and the excess is 911/10094700. The
+6,228 small-graph checks compare the conditioned lower bound with the
+actual weighted independent-set count on every labeled triangle-free
+graph of orders one through six, using its actual maximum degree and
+also the unrestricted degree cap.

@@ -1,0 +1,176 @@
+A constraint on outside vertices with two obstructions
+
+Suppose G is K4-free with every edge in a triangle, and S is a largest
+set inducing no triangle, with m=|S|. For x outside S the blockers are
+the edges of G[S] with both ends adjacent to x. Every x has a blocker.
+Fix f=ab in G[S], and let X consist of all pages of f for which there
+are at most two blockers. A page with two blockers has a partner edge
+g_x other than f. The S-degree of a page is unrestricted.
+
+Then |X|≤floor(m/2). If we restrict to pages whose partners are disjoint
+from f, the intersection graph of their partner-edge occurrences consists
+of isolated vertices plus at most one edge or one path of length two.
+A repeated partner is counted twice and its two occurrences are adjacent
+in this graph.
+
+All vertices of X are pairwise nonadjacent, by K4-freeness. For either
+endpoint s of f let z_s count the pages with no partner or whose partner
+touches s. Let B_s be the remaining multiset of partners. Delete s and
+any minimum vertex cover of B_s, then insert every member of X. The
+remaining S-vertices together with any one page are triangle-free, and
+no triangle can contain two inserted pages. Hence
+
+     z_s + |B_s| − τ(B_s) ≤ 1,     s=a,b.
+
+Here τ denotes an ordinary vertex cover number and |B_s| counts occurrences.
+In particular z_s≤1, and z_s=1 forces B_s to consist of disjoint edges.
+
+First assume every page has a partner disjoint from f. Since
+|B_s|−τ(B_s)≤1, no three partner occurrences share a vertex and there
+cannot be two disjoint pairs of occurrences each meeting at an endpoint:
+in either case one saves at least two vertices compared with covering
+each occurrence separately. The intersection graph of the occurrences
+has maximum degree at most two, since each partner has two endpoints
+and neither supports three pages. It has matching number at most one.
+The only remaining possibility in addition to the claimed patterns
+is a triangle. Three distinct pairwise-intersecting edges without a
+common vertex form a triangle in G[S], impossible. A repeated edge in
+such a triple would give three occurrences through a common endpoint.
+It follows that k partner occurrences cover at least 2k−2 distinct
+vertices of S outside f, giving k≤floor(m/2).
+
+If a page has only f then z_a=z_b=1. All other partners avoid f and
+form a matching on m−2 vertices. Otherwise at each endpoint of f there
+is at most one touching partner. If just a has one, all remaining partners
+form a matching avoiding both a and b. If both endpoints have a touching
+partner, write them ac and bd. The vertices c,d are different, because
+otherwise G[S] contains a triangle. Since B_a and B_b are matchings,
+every other partner avoids all of a,b,c,d, and they form a matching.
+In all cases the total is at most floor(m/2).
+
+The bound is sharp even for the pure disjoint-partner case. Let S be
+the disjoint union of f and a triangle-free graph B, with possible
+isolated vertices. Assign positive multiplicities to edges of B. For
+each occurrence of g add an independent vertex adjacent precisely to
+the endpoints of f and g. The resulting host is K4-free and every edge
+belongs to a triangle. For nonempty A among the added vertices the
+exact cost of including A is one endpoint of f and a minimum vertex
+cover of the partners belonging to A. Adding another occurrence can
+increase that cover cost by at most one, so the maximum free size is
+
+     |S| + max(0, |X|−1−τ(B)).
+
+Thus duplicating one edge of a matching on m−2 vertices gives floor(m/2)
+pages with S maximum for every m≥4. A simple path on four vertices instead
+realizes the three-occurrence path in the classification.
+
+For arbitrary families of pages of f, without the two-blocker restriction,
+the same exchange says their number is at most the vertex-cover number
+of the union of all of their S-blockers. This includes f itself.
+
+This restriction is necessary in particular at n=163,m=25, where at most
+twelve pages of any S-edge can have one or two blockers. The restriction
+alone does not settle that case.
+
+Further constraints if S minimizes its number of induced edges among
+maximum free sets
+
+All p clean bases are isolated S-edges. Therefore the h nonclean edges
+lie in W, obtained by discarding all 2p endpoints of the clean bases.
+Suppose U is the set of nonclean outside vertices with at most five
+S-contacts. Every member of U touches a nonclean edge, and at most h
+members touch just one nonclean edge, by the paired exchange in
+Erdos151-page-exchanges.txt. All other members use at least three vertices
+of W. The edges from W to these U vertices consume at least 3|U|−h
+degree slots, and the h inside edges consume 2h more. Consequently
+
+     3|U| + h ≤ (m−2p)Δ.
+
+For a,b in S, let C be the outside vertices with at most four S-neighbors,
+adjacent to both a and b, and such that {a,b} covers every S-blocker.
+No three independent members of C exist, since they could together
+replace a,b. As C lies inside the triangle-free neighborhood N(a),
+R(3,3)=6 gives |C|≤5. If ab is an edge, C itself is independent and
+|C|≤2. Write d=deg_S(a)+deg_S(b)−1[ab is an edge]. If d≥5 then two
+nonadjacent members of C could replace a,b at equal cardinality, adding
+at most four edges (each selected vertex still has at most two S-neighbors).
+The exchange loses d edges and contradicts the tie-break. Thus C is a
+clique, whence |C|≤2, or |C|≤1 when ab is an edge. These observations
+apply even if fewer than both deletions suffice to free one of the vertices.
+Anchor restrictions across two disjoint blockers
+
+Use the hypotheses and terminology of the preceding two-obstruction lemma. Mark an S-edge
+f=ab with Q if its unique-blocker page has exactly three S-neighbors,
+namely a,b and an isolated third contact z_f. In other cases mark endpoints
+of f as follows: s is marked if a degree-three outside page sees a path
+of two S-edges centered at s, one of them f. Call this page its anchor.
+There is at most one such anchor at s by the closed-neighborhood exchange.
+An edge marked Q cannot have such a marked endpoint: the two distinct
+substitutes for that endpoint would share f and be nonadjacent. Let
+R_i denote the non-Q, nonclean edges having i marked endpoints, i=0,1,2.
+
+Suppose a vertex w outside S has exactly two S-blockers f and g, which
+are disjoint. Additional isolated S-contacts of w are unrestricted.
+There are no crossing S-edges between f and g, since these would be
+additional blockers. An anchor for f is nonadjacent to w as both see f.
+
+For Q we may delete either endpoint to insert its page. For a path anchor
+we may delete its marked endpoint. Choose one eligible anchor per root.
+If their contact sets have no common S-vertex after deleting the chosen
+endpoints, w and these two anchors can all be inserted. Each has its
+own blockers covered, and only the two anchors could be adjacent.
+The exchange also succeeds whenever the two anchors are nonadjacent.
+
+1. If both roots are Q then their anchor pages must be adjacent, and
+their remote contacts must coincide at z outside f and g. Otherwise
+delete from f the remote contact of g if it lies there, and similarly
+delete from g the remote contact of f if applicable. With unequal remote
+contacts outside the roots this eliminates every possible intersection
+of their contact sets.
+
+2. A root in R_2 cannot be paired with another marked root (Q, R_1 or
+R_2). Write the two R_2 anchors' S-contacts as f∪{x} and f∪{y}, where
+x≠y, because a common third triangle vertex at both ends of f would put
+a triangle inside S. Neither x nor y lies in g, since f,g have no cross
+edges. For a path anchor of g, its remote contact also avoids f. Select
+the f anchor whose third contact differs from the g anchor's third
+contact. Their contact sets are disjoint. For a Q page of g whose remote
+lies in f, delete that vertex of f and use its anchor. Otherwise choose
+the f anchor having a different remote contact.
+
+3. Two R_1 roots can be paired only if their unique anchors are adjacent
+and their third contacts coincide outside both roots. If an R_1 root
+ab marked at a is paired with Q, the Q page must be adjacent to the
+path anchor, and the Q remote contact must be b or the path anchor's
+third contact. Indeed there are no other shared contacts after deleting
+a and choosing a suitable endpoint of the Q edge.
+
+4. A given pair of blockers with at least one marked root supports at
+most one such w. Two of them and an anchor of that root are pairwise
+nonadjacent and replace two endpoints.
+
+There is a global consequence. Write q for the number of Q edges and
+A_Q for the number of pairs of Q edges sharing an endpoint. Adjacent
+Q edges have adjacent anchor pages sharing the same remote contact:
+they both replace their common endpoint; if the pair swap fails a
+triangle requires another common contact. The remote contacts are the
+only possible common contact away from the root. Form a graph on the
+Q pages by retaining adjacencies only among pages having the same remote
+contact z. Each such group lies in the triangle-free N(z). Mantel's
+theorem gives at most floor(q²/4) edges in total, A_Q already used by
+adjacent bases. Thus at most floor(q²/4)−A_Q outside vertices have two
+disjoint Q blockers. No vertex can have disjoint two-blocker roots of
+types R_2/R_2, R_2/R_1, or R_2/Q. Bounding all other pairs by their
+incident R_0 or R_1 edge using the preceding two-obstruction lemma now gives
+
+  # outside vertices with exactly two disjoint nonclean blockers and no others
+       ≤ floor(q²/4)−A_Q + (floor(m/2)−1)|R_1| + floor(m/2)|R_0|.
+
+An R_1 root already uses a slot for its incident path anchor. Counting a
+pair at both ends merely increases the upper bound.
+
+The file verify_marked_pairs.py exhausts 484 compatible local patterns
+on a padded eight-vertex S core, checking choices of deletions and
+forced anchor nonadjacencies. Eight slots cover two arbitrary roots and
+up to four remote contacts. Only 24 patterns retain a shared contact
+after every choice. They have exactly the necessary types above.

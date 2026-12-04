@@ -1,0 +1,116 @@
+A 26-vertex induced triangle-free set at order 163
+
+Every K₄-free graph on 163 vertices contains an induced triangle-free
+subgraph on 26 vertices. Every K₄-free graph on 157 vertices contains one
+on 25 vertices. The proof uses finite integer recurrences, the elementary
+Ramsey inequality R(3,t) ≤ binomial(t+1,2), and random vertex priorities.
+
+Let n be the order, and suppose every triangle-free vertex set has size
+at most m, where (n,m) is (163,25) or (157,24). Add edges while preserving
+K₄-freeness until the graph is saturated. Every triangle-free set of the
+new graph was triangle-free in the original graph, so the same upper bound
+m holds. A vertex neighborhood is triangle-free, hence its degree is at
+most m. Every two nonadjacent vertices now have a common edge in their
+common neighborhood. Otherwise the edge joining them could be added.
+
+For vertex v let S=N(v), d=|S|, e=|E(G[S])|, and let σ be the sum of the
+degrees of its neighbors. There are σ−2e edges from S to its complement.
+Their endpoints include v, of contact degree d, and n−d−1 nonneighbors
+of v, each of contact degree at least two, by saturation. Hence
+
+    2e ≤ σ+d−2(n−1).
+
+In particular d≥ceil(2(n−1)/(m+1))≥13 here. Since d≤m<n−1, v has a
+nonneighbor and S contains an edge. Every outsider, including v, sees an
+edge of S.
+
+Write k=m−d. An outsider with two contacts in S sees one edge (type p).
+An outsider with three contacts sees exactly one edge (type q) or a
+two-edge path (type r), since S is triangle-free. Here p,q,r also denote
+the respective counts. All other outsiders have at least four contacts.
+
+For each s in S, charge each type p outsider at both of its endpoints,
+and each type r outsider at the center of its path. Let c_s count these
+charges. For each such charged y every S-contact of y other than s is
+adjacent to s. Also charge every type q outsider to both ends of its sole
+edge, and write q_s for the count. All the charged vertices at s belong
+to N(s), which is triangle-free. Each of their S-obstructions is incident
+to s, where an obstruction is an edge between two S-contacts.
+
+In S−{s}, one may insert all c_s vertices together with any independent
+set of the q_s other vertices. There is no triangle involving two old
+vertices, since deleting s covered every obstruction. There is no all-new
+triangle because the new vertices belong to N(s). A triangle with two
+adjacent new vertices and one old vertex z would involve a closed charge y
+among its two new vertices, by independence of the others. Then y is
+adjacent to z and z is adjacent to s, giving a K₄ on s,z and the two new
+vertices. Consequently c_s≤k+1. The graph on the q_s other vertices is
+triangle-free with independence number at most k+1−c_s. Therefore
+
+    q_s ≤ R(3,k+2−c_s)−1 ≤ binomial(k+3−c_s,2)−1.
+
+The last inequality is the usual Ramsey recursion from R(2,t)=t. As
+Σ c_s=2p+r and Σ q_s=2q, the following number bounds (2p+q+r)/d.
+
+    A(k) = max_{0≤c≤k+1} [c+(binomial(k+3−c,2)−1)/2].
+
+Counting crossing edges at baseline four, the p,q,r outsiders have total
+deficit 2p+q+r, and the center v supplies surplus d−4. Hence
+
+    2e ≤ σ−4(n−d)−(d−4)+d A(k).
+
+For an exact priority bound consider a triangle-free graph H on d vertices,
+with h edges and maximum degree at most b. Let I(d,h,b,j) lower-bound the
+number of independent j-subsets. Return infeasible if h<0, h>floor(d²/4)
+or 2h>db. At h=0 the answer is binomial(d,j). Otherwise take a maximum
+degree vertex of degree l. Try every integer ceil(2h/d)≤l≤min(d−1,h,b).
+Its neighbors are independent; the exterior beyond its closed neighborhood
+has r=d−l−1 vertices. If there are f exterior edges then
+
+    max(0,h−l−lr) ≤ f ≤ min(h−l, floor(r²/4), lr−(h−l)).
+
+Indeed, h−l counts the edges from the l neighbors into the exterior plus
+its internal edges. The exterior degree sum is the cross count plus 2f,
+and is at most lr. For each feasible child pair, the lower bound for j is
+
+    I(d−1,h−l,l,j) + I(r,f,l,j−1),
+
+by separating independent sets according to whether they contain the
+chosen vertex. Indices outside 0,...,d are zero. Take the minimum at
+each j over feasible branches. If all branches fail, no such graph
+exists. Strengthen the j=3 entry, when d≥3, by the following exact
+identity and balancing the degrees of fixed sum 2h:
+
+    i₃(H) = binomial(d,3)−(d−2)h+Σ_u binomial(deg_H(u),2).
+
+Give all host vertices independent continuous random priorities. Retain
+a vertex if the earlier vertices in its link induce no edge. The last
+vertex of every triangle fails this condition, so the retained set is
+triangle-free. Conditional on exactly j earlier neighbors, their set is a
+uniform j-subset. The rank of v among its closed neighborhood is uniform.
+Thus for link order d and edge upper bound E its survival is at least
+
+    P(d,E) = min_{0≤h≤E feasible} [1/(d+1)] Σ_j I(d,h,d−1,j)/binomial(d,j).
+
+The final finite check uses D=m, x=Σ_{u∈S}(D−deg(u)), so σ=dD−x.
+For each d and each x=0,...,d(D−d_min) the two neighborhood inequalities
+and Mantel supply an integer edge upper bound E. Ignore E<0. The exact
+rational check finds
+
+    n P(d,E) > m + [x−d(D−d)]/20.
+
+At n=163,m=25 there are 1,371 feasible integer rows with the elementary
+Ramsey bound. The minimum excess on the left is 748072/2523675, attained
+at (d,x,E)=(25,1,38). At n=157,m=24 there are 987 rows and the minimum
+excess is 625273/232560. These inequalities hold also when D exceeds the
+actual maximum degree. Across the graph Σ_v x_v=Σ_v d_v(D−d_v), by
+counting each degree deficit once per neighbor. Summing the bounds makes
+the expected retained size exceed m, a contradiction. Induced restriction
+extends each lower bound to every larger order.
+
+To apply this to Erdős 151, a set inducing no triangle in a K₄-free graph
+is free whenever it contains no ambient bare edge. In particular if there
+are no bare edges and n≥163, the 26-set suffices as long as H(n)≤26. The
+171-vertex triangle-free witness of independence number at most 26 makes
+this true through n=171. The pure 163-vertex theorem itself uses no such
+published lower bound on an ordinary Ramsey number.

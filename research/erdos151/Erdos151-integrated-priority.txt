@@ -1,0 +1,151 @@
+An exact scalar recurrence for random-order selection in triangle-free links
+
+For a triangle-free graph L on d vertices let P_L(t) be the probability
+that an independent Bernoulli(t) sample of the vertices is independent.
+Equivalently P_L(t)=sum_i I_i(L) t^i (1−t)^(d−i), where I_i counts
+independent i-sets. For a root order N, let a+b+d=N. The integer to
+bound below is
+
+  J(L,a,b) = (N+1)! integral_0^1 t^a (1−t)^b P_L(t) dt.
+
+The root quantity J(L,0,0)/(d+1)! is the probability a graph vertex with
+link L survives the random-order rule. It survives precisely when the
+neighbors preceding it form an independent set. The survivors induce
+no triangle. The conditioning and degree-discharge bounds connecting
+this probability with Erdős 151 are those of verify_link_discharging.py.
+
+For a vertex u of degree k in L, put r=d−k−1 and f=e(L−N[u]). Then
+
+  J(L,a,b) = J(L−u,a,b+1) + J(L−N[u],a+1,b+k).
+
+Indeed a sample either avoids u, or selects u and avoids all k of its
+neighbors. The normalizing factorial is the same in both branches.
+
+Let e=e(L) and c an upper bound on its maximum degree. If k is the
+actual maximum degree, then ceil(2e/d)≤k≤min(c,d−1,e) for e>0. The k
+neighbors of u contain no internal edges. The number of edges from
+them to the r remaining vertices is e−k−f. Thus f is at least
+max(0,e−k−kr) and is at most min(e−k, floor(r²/4), rk−(e−k)).
+The last upper bound uses the sum of degrees of the r vertices.
+For every feasible k take the minimum over f of the recursive bound;
+then take the minimum over k. A second bound is sum_i b_i (a+i)!
+(b+d−i)!, where b_i are the valid coefficientwise independent-set
+lower bounds produced by the link recurrence. Keep the larger bound.
+
+The following averaging step is stronger. Condition on each possible
+actual maximum degree c. For an arbitrary vertex u with degree k let
+f=e(L−N[u]). The no-edges-in-neighborhood property gives the exact
+relation f=e−sum_{v adjacent to u} deg(v). Consequently
+
+  average_u k = 2e/d,             average_u (f+k²−e) = 0.
+
+Enumerate the possible rows (k,f), allowing any 0≤k≤min(c,d−1,e).
+For each row let w(k,f) be the sum of the two recursively certified
+lower bounds, both evaluated with cap c. The preceding bounds on f
+now use rc in place of rk and also e−k−k(c−1) as a lower bound: a
+neighbor of u has at most c−1 edges to the remaining vertices. Every
+actual u has J(L,a,b) at least its w(k,f).
+
+For the strongest certificate also condition on the actual minimum degree
+l. In every row l≤k≤c and
+
+  r·l−(e−k) ≤ f ≤ e−k·l.
+
+The lower inequality comes from summing the degrees of the r vertices,
+and the upper one from summing the degrees of the neighbors of u. Use the
+splitting bounds both for a vertex of degree l and for a vertex of degree
+c, since both exist. If l<c reserve one vertex of each degree in the
+averaging calculation; when l=c reserve one regular vertex.
+
+Choose any integer B. Set z_k=min_f [w(k,f)−B(f+k²−e)].
+The average of the removed term is zero. Therefore J(L,a,b) is at
+least the minimum average of the z_k over degree distributions with
+total degree 2e on d vertices, subject to the reserved extrema. Add the
+z-values of the reserved vertices outright. For the remaining d′ vertices
+let M′ be the remaining degree sum. A linear minimum with prescribed
+mean M′/d′ is attained on one or two values i,j bracketing the mean.
+Their total contribution is at least
+
+  min_{i≤M′/d′≤j} ((d′j−M′)z_i+(M′−d′i)z_j)/(j−i),
+
+with d′ z_i used for i=j. Add the reserved total, divide by d, and round
+downward. Every slope is valid. The integer search only affects strength.
+For each feasible pair of degree extrema, combine the two vertex-splitting
+bounds and this averaged certificate by taking their maximum. Minimize
+over the degree extrema. Finally combine with the coefficient bound.
+
+The code uses integer arithmetic throughout. For N≤26 each split weight
+is at most 27! because P≤1 and the two selection-state weights sum pointwise
+to at most one. The tested slopes have absolute value at most that same
+mass. The absolute values of intermediate signed numerators are bounded
+by 2·26²·(1+26²+26²/4)·27!, below the signed 128-bit limit. Infeasible
+rows are omitted, and retaining an infeasible row only weakens a lower
+bound. The program requires a C++17 compiler with 128-bit integer support.
+
+Replay from this directory:
+
+  c++ -std=c++17 -O2 integrated_link.cpp -o integrated_link
+  python3 verify_integrated_certificate.py ./integrated_link
+
+With averaging at every layer, the following exact positive margins hold
+without a local degree cap. At (162,25) and (174,26) the graph-level degree
+discharge has slope 1/20. At (161,25), put p(m)=0 and
+
+  p(d)=−A−B(m−1−d)  for d<m, with A=3/125 and B=1/20.
+
+The charge at vertex v of degree d is d p(d)−sum_{u adjacent to v}p(deg u).
+These charges sum to zero. Write x=sum_{u adjacent to v}(m−deg u). At
+least ceil(x/(m−d_min)) of these neighbors have degree below m, so the
+charge is at most d p(d)+Bx−(B−A)ceil(x/(m−d_min)). The same formula
+with A=B=1/20 gives the ordinary linear discharge.
+
+For all three slices the degree charge uses only the elementary Ramsey bound
+R(3,1)≤1 and the recursive upper bound R(3,t)≤t+R(3,t−1), with an extra
+subtraction of one when t and the preceding upper bound are even. Equality
+in the usual two-neighborhood argument in that case would require each
+degree to be odd on an odd number of vertices. The input proof for the
+other local degree inequalities is in verify_link_discharging.py.
+
+  (n,m)      inspected rows    minimum margin
+  (161,25)       1384          819257349716347002827/208742992301555712000000
+  (162,25)       1346          6108284006270818186861/10823710711932518400000
+  (174,26)       1540          746004108186581355718807853/1814811575069725360128000000
+
+The script independently counts all independent subsets of all 6,228
+labeled triangle-free graphs of orders 1–6 to test the root lower bounds.
+
+The zero-discharge barriers at (172,26) and (181,27) are visible on actual
+triangle-free graphs. Running actual_link.py prints their edge lists and
+independent polynomials. For the 26-vertex, 48-edge example the probability
+is 1724235103/11473347600 (172 times this is 25.84847). For the 27-vertex,
+58-edge case it is 32923427/236215980 (181 times this is 25.22751).
+They show the limitations of regular rows using only local order, edge
+count and upper degree. Additional graph-wide constraints may exclude
+these links, and the examples do not give counterexamples to Erdős 151.
+
+Two-path obstruction at 181. The stronger local discharging rule also
+uses the difference between the number of two-edge paths in the link
+and C=2(n−d−1) minus an upper bound for the number of outside vertices
+with a unique S-edge blocker, where S=N(v). For d=m=27 at n=181,
+this upper bound is 27, giving C=279. The Hamiltonian triangle-free
+link in verify_moment_obstruction.py has 58 edges, maximum degree 9
+and exactly 279 two-edge paths. Its exact independent polynomial yields
+
+     p = 152910997/1029659400,   181p = 27676890457/1029659400 < 27.
+
+The regular row has zero degree deficit, so both discharge terms vanish
+for every choice of their slopes. The Hamilton cycle supplies 27 edges
+of a subgraph of maximum degree two. Thus allowing at most two distinct
+unique-blocker bases per S-vertex still permits the numerical cap 27.
+The graph certifies a limit of the currently exposed local inequalities;
+it does not assert that the whole counterexample configuration exists.
+
+An earlier link in the same checker has 181p=5556101071/205931880<27
+at the same values of d,e and the two-path count. Its one isolated
+vertex and four leaves give sum_s min(2,deg_S(s))=48; the edge-incidence
+improvement bounds unique-blocker outside vertices by 24, hence C≥282
+there. The Hamiltonian example avoids this loss, with all degrees
+at least two. Triangle saturation may introduce bare edges, so no
+minimum degree assumption on a saturated graph's links is needed.
+Both hardcoded graphs and the two exact polynomials verify with
+python3 verify_moment_obstruction.py using only the standard library.

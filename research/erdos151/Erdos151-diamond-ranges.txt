@@ -1,0 +1,195 @@
+Erdős 151 and induced triangle-free sets in K₄-free graphs
+4 December 2026
+
+Let H(n) be the least independence number attained by a triangle-free graph on
+n vertices. A bare edge belongs to no triangle of the original graph. In a
+K₄-free graph G the maximal cliques of size at least two are its triangles
+and its bare edges. Write β(G) for the maximum size of a set containing
+neither. The proposed bound is β(G) ≥ H(n), equivalently τ(G) ≤ n−H(n).
+
+Theorem. The proposed bound holds in each of these ranges.
+
+  • At every order through 162, the bound holds if at most ten vertices
+    cover all bare edges. The cover vertices may have arbitrary degrees.
+  • At each order 163 through 171, a cover of size at most n−160 suffices.
+  • At each order 172 through 180, a cover of size at most n−170 suffices.
+
+In particular the previous continuous bound of 162 for graphs with no bare
+edges extends through 180. Two vertices suffice as a uniform cover hypothesis
+through 180. Three suffice through 171. Section 3 gives the translation
+from an induced triangle-free set to the original clique transversal statement. The same
+method gives results depending only on the order of a region without ambient
+bare edges. All-orders Erdős 151 for arbitrary K₄-free graphs remains open.
+
+1. A lower bound for the number of induced diamonds
+
+Write γ(G) for the maximum size of an induced triangle-free set, allowing bare
+edges. Suppose a K₄-free graph on w vertices has γ(G) ≤ m. Add edges until
+every missing edge would complete a K₄. This preserves the inequality γ ≤ m.
+In the saturated graph every degree is at most m. Every pair v,x of distinct
+nonadjacent vertices has an edge within N(v)∩N(x).
+
+For an edge ab let b(ab)=|N(a)∩N(b)|. Its pages, the common neighbors, are
+independent by K₄-freeness. Define
+
+  M(v) = Σ_{u adjacent to v} binomial(b(uv),2),
+  J(v) = Σ_{x nonadjacent to v, x≠v} |E(G[N(v)∩N(x)])|.
+
+Then Σ_v M(v)=Σ_v J(v). Each induced diamond (a four-vertex graph with
+exactly one missing edge) contributes twice on each side. M counts the two
+possible choices of an endpoint of its central edge. J counts the two
+possible choices of an endpoint of its missing edge.
+
+Let d=deg(v), S=N(v), h=|E(G[S])|, k=m−d, and N=w−d−1. Of the N nonneighbors
+of v let U see exactly one S-edge. Write U for their count in formulas.
+Any fixed S-edge ab can have at most k+1 of these unique-obstruction pages.
+They are independent, and removing a permits adding them all to S. Also
+group their incidences by an endpoint s of their unique edge. The vertices
+in such a group lie in the triangle-free neighborhood of s. Any independent
+subset of the group can replace s. Its size is at most k+1. By the elementary
+Ramsey recursion each group has at most binomial(k+3,2)−1 members. Every
+unique-obstruction page is counted at its two endpoints. Thus
+
+  U ≤ Umax = min(N,(k+1)h,floor(d(binomial(k+3,2)−1)/2)),
+  J(v) ≥ 2N−Umax.
+
+2. Using the diamond count in the priority argument
+
+The link of v is the triangle-free graph G[S]. Let I_j be lower bounds for
+its independent j-set counts at the exact parameters d,h, as derived in
+Erdos151-link-discharging.txt and strengthened in Erdos151-link-quartets.txt.
+Assign independent continuous random priorities to all vertices. Retain v
+if its earlier neighbors form an independent set. The last vertex of every
+triangle is discarded. For the link of v, the standard rank calculation gives
+a retention probability at least
+
+  P(d,h) = (1/(d+1)) Σ_j I_j/binomial(d,j).
+
+There is a nonnegative correction to this bound. The exact number of
+independent triples in the link equals binomial(d,3)−(d−2)h+M(v), by
+inclusion-exclusion. Put B(d,h)=I_3−binomial(d,3)+(d−2)h. Then M(v)−B(d,h)
+is the excess of the actual independent triple count above the table value.
+Consequently we may add [M(v)−B(d,h)]/[(d+1)binomial(d,3)] to P(d,h).
+
+Take η=w/[(m+1)binomial(m,3)]. As d≤m, η is at most w times the multiplier
+of this nonnegative excess at each v. On summing and applying the diamond
+identity, w times the expected retained size is at least the sum over v of
+
+   w P(d,h) + η [2N−Umax−B(d,h)].
+
+The bracket may be negative at some vertices. It is the summed identity
+that justifies this expression. For each possible upper bound on h, the
+replay takes the minimum of the entire expression over the eligible exact
+values of h.
+
+Put x=Σ_{u adjacent to v}(m−deg(u)). Neighbor-degree sums in the saturated
+graph give Σ_v [x−d(m−d)]=0. The two local upper bounds on h and the bounds
+on d,x are derived in Erdos151-link-discharging.txt. Testing these integers,
+the replay finds a rational λ for which the adjusted expression is strictly
+greater than m+λ[x−d(m−d)] in every row. Summation then gives expected
+retained size strictly greater than m. Thus γ(G)≥m+1. The same check
+works without the diamond correction in the smaller columns below.
+
+3. Comparison with H(n)
+
+The following orders T_m guarantee an induced triangle-free set of size
+m+1 in every K₄-free graph. The property extends to all larger orders by
+taking an arbitrary induced subgraph of order T_m. These are sufficient
+orders, with no claim of optimality.
+
+  m     7   8   9  10  11  12  13  14  15  16  17  18
+  T_m  18  22  27  32  38  44  50  57  65  73  81  90
+
+  m    19  20  21  22  23  24  25  26
+  T_m  99 108 118 127 140 150 160 170
+
+The m=24 column uses the quartet and diamond correction above. For m=22,25,26
+use the recurrence conditioned on M(v) from Erdos151-conditioned-links.txt.
+The three parameter tuples (w,m,book cap,degree multiplier,diamond multiplier)
+are (127,22,15,1/12,1/80), (160,25,15,1/10,2/125), and
+(170,26,16,1/10,2/125). All other columns use the simpler link recurrence.
+The replay prints a strict rational margin and row count for each column.
+
+Here is a common justification for the book caps. For a book on ab its pages
+P are independent. Start a second independent set with a. Its closed
+neighborhood contains P. Delete that closed neighborhood, then make further
+greedy independent choices, deleting each closed neighborhood. With g total
+choices this leaves at least w−g(m+1) vertices, all disjoint from P and
+nonadjacent to the choices. If this many vertices force an independent
+t-set, we obtain an independent (g+t)-set disjoint from P. The union is
+bipartite, so |P|≤m−g−t. At the three orders take (g,t)=(4,5),(4,6),(5,5)
+respectively. The required Ramsey upper bounds R(4,5)≤35 and R(4,6)≤56
+are elementary. At w=127 the argument even gives |P|≤13, so 15 is safe.
+
+Here are orders W_m of triangle-free graphs with independence number at most
+m, for m=7 through 27 in order.
+
+  27,35,38,45,48,57,63,72,78,91,97,105,110,121,130,136,150,159,162,171,180.
+
+These are lower bounds on ordinary Ramsey numbers, separate from the T_m
+computation. For 27 vertices at m=7 see Table 1 of Nagda, Raghavan and
+Thakurta. For m=20,21,22 see the reported constructions of Wu, Su, Luo
+and Xu and the earlier compiled witness table in Erdos151-page-exchanges.txt.
+For m=26 the Li and Li construction gives R(3,27)≥172, recorded in
+Table IIb of Radziszowski's survey (the row indexed 24 through 32).
+The other entries are supplied by the small Ramsey graph constructions
+and the explicit certificates compiled by Furini and collaborators.
+https://arxiv.org/html/2603.09172v1
+https://doi.org/10.37236/474
+https://doi.org/10.11908/j.issn.0253-374x.2015.11.021
+https://www.cs.rit.edu/~spr/ElJC/sur.pdf
+https://fabiofurini.github.io/ramsey-number-lower-bounds/known-numbers.html
+https://fabiofurini.github.io/ramsey-number-lower-bounds/results.html
+
+For completeness, a counterexample with β(G)≤6 is impossible at any order.
+An open neighborhood is free, so Δ(G)≤6 in this case. Any triangle-free
+graph on at most six vertices can be made bipartite by removing at most
+one edge. Indeed a nonbipartite one has a chordless five-cycle. The at
+most one extra vertex has at most two cycle neighbors, which are nonadjacent
+when there are two. In that case they are the ends of a two-edge arc, and
+deleting an edge of the complementary three-edge arc leaves a bipartite
+graph. With at most one attachment, delete any cycle edge.
+
+Delete the host vertices in any order, then restore them in reverse, keeping
+a binary edge coloring with both colors on every triangle. At a restored
+vertex take a proper bipartition of its current link after deleting the one
+possible exceptional edge. Use the two parts as the colors of its spokes.
+If the exceptional edge joins equal spokes, flip the spoke colors on that
+component if needed so that the edge has the opposite color. The remaining
+triangles were already split. The spanning graph of all red edges together
+with every bare edge is triangle-free. Its independent sets are free in G,
+proving β(G)≥H(n).
+
+In all other cases let m=β(G)≥7 and suppose m<H(n). Then n>W_m whenever
+the witness is listed. Deleting c vertices covering the bare edges leaves
+a region of order n−c. Every induced triangle-free set in the region is
+free in the original host, since all its edges that need support have it
+in that host. A contradiction follows whenever n−c≥T_m. For n≤162 the
+witness at m=25 gives m≤24, and n−10≥T_m whenever n>W_m in these columns.
+For 163≤n≤171 we have m≤25, and a region of size 160 suffices in every
+column. For 172≤n≤180 use m≤26 and a region of size 170. This proves all three assertions.
+
+Verification. Run python3 verify_diamond_ranges.py in this folder. The graph
+saturation, local two-step bound, and cancellation of the degree corrections
+are also proved in SaturationIdentity.lean at the repository's dependency
+pin. DiamondCount.lean checks the unordered diamond identity and the weighted
+aggregation. The priority and link recurrences, and their use of the Ramsey witness
+table, are written and computational parts of the proof.
+
+4. Boundary at order 181
+
+The 181-vertex case with a putative maximum of 27 lies beyond the present
+pointwise discharging test. There is a Hamiltonian triangle-free graph L on
+27 vertices, with 58 edges and 279 two-edge paths, for which the exact
+probability p that the earlier neighbors in L form an independent set gives
+
+  181 p = 27676890457 / 1029659400 < 27.
+
+In the local row with degree 27 and all 27 neighbors of degree 27, the
+degree correction vanishes. The bound on the common-edge count is 279,
+so the path correction vanishes too. The Hamilton cycle permits 27 edges
+in a degree-two subgraph, even if the unique-obstruction count also uses
+this constraint. The example specifies a possible link for this numerical
+test. Realizing it in a counterexample to Erdős 151 would require meeting
+the simultaneous constraints from the rest of a host. The hardcoded graph
+and its full independent-set polynomial are in verify_moment_obstruction.py.

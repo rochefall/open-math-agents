@@ -1,0 +1,64 @@
+Independent quartets in triangle-free links
+
+This refinement supplies lower bounds on the coefficients of the independence
+polynomial used in the random-priority argument. Let L be a triangle-free
+graph of order d, with e edges and degrees t_u. Write i_j for the number of
+independent j-subsets, M=Σ_u binomial(t_u,2), and C₄ for the number of
+unoriented four-cycles.
+
+    i₃ = binomial(d,3) − (d−2)e + M.
+
+    i₄ = binomial(d,4) − binomial(d−2,2)e + binomial(e,2) + (d−4)M
+         − Σ_u binomial(t_u,3) − Σ_{uv∈E}(t_u−1)(t_v−1) + C₄.
+
+For the second formula apply inclusion-exclusion to the edges of each
+four-set. Two disjoint edges determine their four-set, whereas two edges
+sharing a vertex have d−3 choices for its fourth vertex. Three edges on
+at most four vertices form either a star or a path. Each path has a unique
+middle edge uv; its other two vertices are distinct by triangle-freeness.
+The four-edge terms are precisely the four-cycles. Mantel's bound on four
+vertices leaves no larger terms.
+
+A branch of the coefficient recurrence chooses a maximum-degree vertex z
+of degree k and specifies the number f of edges outside its closed
+neighborhood. Its k neighbors form an independent set A and the remaining
+r=d−k−1 vertices form B. Exactly e−k−f edges cross A to B. It follows that
+
+    Σ_{u∈A} t_u = e−f,       Σ_{u∈B} t_u = e−k+f.
+
+The degrees in A lie between 1 and k; those in B lie between 0 and k.
+For fixed slot count and degree sum, Σ binomial(t,2) is minimized by
+degrees differing by at most one. Apply this separately on A and B and
+add binomial(k,2) to get a lower bound M₀ for M in this branch.
+
+Define g(t)=2(d−4)binomial(t,2)−2binomial(t,3)−t(t−1)². The inequality
+2ab≤a²+b² on each edge, used with a=t_u−1 and b=t_v−1, bounds the negative
+edge sum in 2i₄. For edges incident to z, the exact improvement over that
+bound is (k−t_u)². Hence, apart from the graph-independent constant and
+the four-cycle term in 2i₄, it suffices to lower-bound
+
+    g(k) + Σ_{u∈A} [g(t_u)+(k−t_u)²] + Σ_{u∈B} g(t_u).
+
+Minimize each sum separately over its feasible integer degree sequences
+with the prescribed total. The implementation uses the elementary
+recursion that chooses the first degree and reduces the remaining slot
+count and total.
+
+For each nonedge uv let b_uv be its number of common neighbors. Because
+L is triangle-free, Σ_{nonedges} b_uv=M. Moreover 2C₄ is the sum of
+binomial(b_uv,2): opposite pairs each count a four-cycle once. Balancing
+the values b_uv over the binomial(d,2)−e nonedges gives a lower bound
+on 2C₄. One may use the lower bound M₀ in place of M since that minimum
+is nondecreasing in their sum.
+
+Round the resulting lower bound on i₄ upward, and compare it to the
+vertex-deletion lower bound within this same branch. Apply the new i₃
+bound there as well. Finally minimize each coefficient across branches.
+This preserves the validity of those coefficients for every graph with
+the given vertex count, edge count and degree cap.
+
+The standalone replay verify_link_quartets.py exports counts(d,e,cap)
+and survival(d,e,cap), with None indicating an excluded parameter triple.
+It checks the exact quartet identity and all polynomial coefficient
+bounds by enumerating every labeled triangle-free graph on one through
+six vertices and every subset of each of those graphs.

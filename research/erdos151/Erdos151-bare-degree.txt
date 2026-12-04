@@ -1,0 +1,179 @@
+Bare contacts, unique edge obstructions, and the matching range 110
+
+Let S be any maximum free set of a finite K4-free graph. Write m=|S|,
+n=|G|, D=Δ(G), and e=|E(G[S])|. A free set contains no ambient bare edge
+and no triangle. Let B be the outside vertices having a bare edge into S,
+b=|B|, and l the number of outside vertices with exactly one S-neighbor.
+Maximality forces their single contact to be a bare edge. Call them leaves.
+Let p count outsiders whose S-neighbor set consists of the two ends of an
+S-edge, and put h=e−p. Set j=1 when choosing S=N(v) at a vertex of degree
+m, and otherwise set j=0. Put a=1 if this chosen v belongs to B, else 0.
+For j=0 also take a=0. For m≥4 the following inequalities are necessary,
+with no restriction on the shape of the bare edges.
+
+    2p+l ≤ m,
+    h ≤ mD+2b+l−4(n−m)−j(m−4)−2ja,
+    z = n−m−b−j(1−a),             P = m−H(m)−j(1−a),
+    2z ≤ eP + min(e,floor((m−l)^2/4)).
+
+Here H(m) is the minimum independence number of a triangle-free graph on
+m vertices. The final inequality also holds with α(G[S]) in place of H(m).
+
+For the first inequality, two leaves attached to s are nonadjacent, since
+each uses a bare edge to s. Both could replace s. A vertex that sees just
+the ends of an S-edge can replace either endpoint. Two such pages on bases
+sharing s are neighbors of s whose S-contacts lie in its closed neighborhood.
+The neighborhood exchange in Erdos151-page-exchanges.txt forbids two of
+them (it deletes just s and inserts both, the empty outside-neighborhood
+condition preventing any new obstruction). The same argument excludes any
+leaf partner from these bases. This proves the stated charge count, and in
+particular the clean bases are p distinct edges.
+
+For an outside vertex t not in B write K_t for its S-neighbor graph. This
+graph has at least one edge, which otherwise would allow enlarging S. If
+it has just one edge xy, then t can replace either endpoint. Two such
+vertices with the same unique edge are nonadjacent, since the pages of xy
+are independent, so both could replace x at once. Thus there is at most
+one per distinct S-edge. If d_S(t)=3, K_t has one edge or is a two-edge
+path. Let q and r count the respective alternatives. For the paths the
+centers are distinct by the neighborhood exchange and neither of a path's
+edges may also be an edge used by a clean page or a q-vertex. Indeed its
+witness and that other witness share the S-edge and are nonadjacent, and
+both can replace the center. Counting the two distinct edge-ends per
+center gives r≤h−q. Summing crossing degrees now gives
+
+  4(n−m)+h ≤ mD + Σ_{t∈B}(4−d_S(t)) − Σ_{t∉S∪B}(d_S(t)−4)_+.
+
+Only the l leaves have degree below two in the first sum. For j=1 the
+center v has exactly m S-neighbors. If v lies outside B subtract m−4 in
+the last sum. If v lies in B its actual summand 4−m replaces an allowance
+of two, reducing the first sum by m−2. This proves the second inequality.
+
+Remove B and, when j=1, also the chosen center v from the outside. The
+remaining z vertices each see at least one S-edge. For an S-edge xy the
+pages of xy in this group are independent by K4-freeness. They have no
+bare adjacency to any vertex of S. They can be adjoined to any independent
+subset A of S, giving a free set because both parts are independent and
+no bare edge crosses between them. Their number is at most m−α(G[S]).
+If v was removed separately (j=1,a=0), it is one more page of every S-edge
+with no bare adjacency to S, so reduce the cap by one. Thus there are at
+most eP incidences between these z vertices and the S-edges they see.
+
+If an outsider with unique S-edge xy could use x when x is the partner of
+a leaf t, it and t could both replace x. They are nonadjacent since the
+leaf edge tx is bare and that outsider is also adjacent to x. Hence all
+unique edges have both ends among the m−l uncharged vertices of S. Mantel's
+bound there is floor((m−l)^2/4); they are also distinct. Summing at least
+two incidences except for these unique cases proves the last inequality.
+
+For a matching of bare edges, b≤m. Every open neighborhood is free, so
+D≤m. In the case m=18,n≥106 put H(18)=6 (R(3,6)=18). When D≤17 the
+second bound gives h≤l−10 and therefore e≤−1+l/2≤8. Here z≥70 and P=12,
+contrary to 2z≤13e. For D=18 choose a full neighborhood S. When a=1,
+h≤l−8 and e≤1+l/2≤10; again z≥70 and P=12. When a=0 we have h≤l−6,
+e≤3+l/2≤12, z≥69 and P=11. If e≤11 the upper incidence bound is at most
+132, less than 138. Thus e=12 forces l=18. Then the unique-edge allowance
+is zero and 2z≤12·11=132 is again impossible.
+
+For m≤17 and n≥106 the coarser fourth-degree bound already suffices, even
+under the weaker hypothesis b≤18: 4(n−m)≤m²+3·18≤343, whereas its left
+side is at least 356. Hence any K4-free graph on at least 106 vertices has
+a free 19-set whenever its bare edges form a matching, or when it has at
+most eighteen bare edges of arbitrary shape. More generally it suffices
+that b≤18 for at least one eligible maximum S (a full neighborhood is
+required if m=18 and D=18). The new case therefore covers the conjecture
+through order 110 for matchings of arbitrary size, using the previous
+result through 105 and the published witness R(3,20)≥111, which implies
+H(110)≤19. The unrestricted shape statement with at most eighteen bare
+edges covers orders 106 through 110 without borrowing matching at smaller
+orders. The 110-vertex Ramsey witness is in Table 1 of A. Nagda, P. Raghavan
+and A. Thakurta, https://arxiv.org/html/2603.09172v1.
+
+Bounded degree of the bare-edge graph
+
+The conjecture holds through 105 whenever the bare-edge graph is a union
+of paths and cycles, with no bound on the number or length of its components.
+
+For general maximum bare degree r, count g vertices in B with exactly one
+bare contact in S and d_S(t)≤2. Each of these can replace its bare neighbor:
+it sees at most one further S-vertex and that neighbor pair forms no bare
+edge. Their g bare partners are distinct, and disjoint from the endpoints
+of all clean bases. Indeed any two substitutes for s must be adjacent, or
+both could replace s. A substitute joined to s by a bare edge cannot be
+adjacent to any other substitute at s, since both are adjacent to s.
+Thus g+2p≤m. A unique S-edge witness outside B cannot use any of these g
+partners as an endpoint by the same two-substitute argument. Necessarily
+l≤g. If t has b_t≥1 bare contacts in S its correction 4−d_S(t) is at most
+b_t, except that a leaf needs two more units and another vertex counted by
+g can need one. Hence the whole bare correction is ≤rm+g+l. For j=a=1
+the center was allocated at least one unit for its bare incidence but its
+actual correction is 4−m. For j=1,a=0 the previous m−4 excess still applies.
+The earlier bounds therefore give the following relaxed integer test.
+
+  hmax = m(m−1+j)+rm+2g−4(n−m)−j(m−4)−ja,
+  emax = hmax+floor((m−g)/2),     zmin = n−(r+1)m−j(1−a),
+  Pmax = m−H(m)−j(1−a),
+  hmax ≥ 0,      2 zmin ≤ emax Pmax + min(emax,floor((m−g)^2/4)).
+
+Choose j=0 for D<m and j=1 for D=m. One may replace H(m) by the maximum
+of H(m) and ceil(m²/(m+2emax)). The latter lower bound on α(S) follows by
+selecting every vertex coming first among its closed neighbors in a random
+order and applying Cauchy-Schwarz to the sum of reciprocal closed degrees.
+Using the exact e instead of emax in this bound and in the incidence test
+can only strengthen the condition. To apply a check made at n0 to every
+n≥n0, fix the actual m,g,l,j,a and freeze the relaxed budget at n0. The
+actual h is bounded by hmax(n)≤hmax(n0), and thus e≤emax(n0). The actual
+number of retained outside vertices is at least zmin(n)≥zmin(n0). The
+reciprocal-degree lower bound on α(S) using e is at least the one using
+emax(n0), so the latter still bounds the number of pages from above. If
+emax(n0)≥1 and m≥4, the ceiling is at most m−1 (use m²≤(m−1)(m+2)), so
+the page cap is nonnegative. If emax(n0)=0, also e=0 and both products
+are zero. All necessary incidence inequalities therefore hold at n0 if
+they hold at n≥n0, including the three-edges-per-vertex bound when l=m.
+This argument only freezes integer bounds and keeps the original host's
+bare edges fixed.
+
+For r=2, without using the reciprocal-degree improvement, the largest
+admissible n for m=4 through 17 in order are
+
+   12, 16, 20, 25, 30, 36, 42, 49, 56, 64, 72, 81, 90, 100.
+
+For m≤3 use 4(n−m)≤m²+4m, giving order bounds 2,5,8. Through m=16 every
+bound is at most the known order of a triangle-free graph with independence
+number at most m. Extend the earlier witness table for m=11 using its own
+52-vertex base, and for m=13 using the 64-vertex triangle-free witness in
+Erdos151-results.txt and check_erdos151.cpp. Use the 81-vertex witness for
+m=15 from Table 1 of Nagda et al. For m=17 the witness has 99 vertices.
+
+To close the only remaining order, m=17,n=100, retain l in place of the
+second g in hmax and use the reciprocal-degree improvement. Checking
+j,a∈{0,1}, a≤j, 0≤l≤g≤17, and e≤emax, the only two admissible tuples are
+
+    (j,a,g,l,e,Pmax,zmin) = (1,0,17,17,12,8,48) or (1,1,17,17,11,9,49).
+
+In both every S-vertex is partnered to a clean leaf. Then every remaining
+nonbare-contact outsider x sees at least THREE S-edges. One unique edge
+would contradict the substitute argument. If it sees two sharing s, its
+obstructions are all hit by s, and x and s's leaf could replace s. If it
+sees disjoint ab and cd, there exist partners u in {a,b} and w in {c,d}
+whose leaves are not joined by a bare edge. Each leaf already has a bare
+edge to its partner, so it can have at most one further bare neighbor. At
+most two of the four candidate pairs are therefore prohibited. Remove u,w
+and insert x and both their leaves. No bare edge results. Each inserted leaf
+has no surviving S-neighbor. Both are nonadjacent to x, since x is adjacent
+to their respective partners and those partner edges are bare. All the
+S-edge obstructions of x are hit. This larger free set is impossible.
+Consequently 3zmin≤ePmax, contrary to either displayed tuple. Together with
+the published R(3,19)≥106 and the previous columns this proves the range.
+
+For maximum bare degree three, the same budget and reciprocal-degree test
+exclude the first order past each witness for m=5 through 12, using witness
+orders 17,22,27,35,38,45,52,60 respectively. The finite inequalities are
+also in BareDegreeArithmetic.three_range. For m≤4, D≤m forces at most three
+triangles per edge, which was settled at all orders in the book-three report.
+As there is a locally verified triangle-free graph of order 64 with α=13,
+the conjecture follows throughout n≤64 for maximum bare degree three.
+The small witnesses 17,22,27 and the 60-vertex witness are included in the
+Ramsey table of Nagda et al. above. This last argument also covers n=65,66
+conditional only on the 66-vertex witness of Kolodyazhny, listed in the
+Radziszowski survey but not independently retrieved here.
