@@ -1,0 +1,183 @@
+Erdős 151. An exceptional edge with arbitrarily many triangles
+4 December 2026
+
+Let G be a finite simple K₄-free graph on n vertices. Its clique
+transversal number τ(G) is the smallest size of a vertex set meeting
+every inclusion-maximal clique of size at least two. Write H(n) for the
+minimum independence number among triangle-free graphs on n vertices.
+
+Theorem 1. Suppose every edge other than uv belongs to at most three
+triangles. If the graph induced on N(u) minus {v} has maximum degree at
+most two, then the edges of G can be colored red and blue so that each
+triangle has both colors. In particular τ(G) ≤ n−H(n). The number of
+common neighbors of u and v can be arbitrarily large. The statement is
+symmetric in the choice of which endpoint satisfies the degree test.
+
+There is a short test in the original host: it suffices that every edge
+ux lying in exactly three triangles, other than uv, has x adjacent to v.
+Indeed the punctured degree at x equals the number of triangles on ux
+minus the indicator of xv. All other edges continue to have their
+stated bound. Theorem 2 below also handles some degree-three branches.
+
+1. Assigning edge colors with two kinds of clauses
+
+An NAE row demands two different literal values; an ordinary OR row
+demands at least one true literal. A literal on x is its bit, possibly
+negated. Suppose the NAE rows of a family already have one joint
+solution. If every row, including the OR rows, can choose one variable
+from its own row, with all these representatives distinct, there is a
+joint solution of the entire family. Signs may be assigned separately
+at each occurrence.
+
+To see this, draw a directed arc from the representative of each NAE row
+to each of its other variables. The distinct OR representatives are roots.
+Color each root to make its own OR literal true. Keep the given solution
+on every variable from which no root is reachable. For every remaining
+variable that is not a root, choose an arc shortening the distance to a
+root. Its source represents an NAE row. In increasing distance order
+give the source the color that makes its literal in that row opposite the
+chosen successor's literal. A row whose representative cannot reach a
+root retains its old colors throughout. This verifies every row.
+
+If every row has at least k distinct variables and no variable occurs in
+more than k rows, where k>0, distinct representatives exist. In any
+subfamily of t rows count incidences at both ends to get at least t
+variables in their union, and apply Hall's theorem. ClauseRestoration.lean
+proves the signed transfer and the incidence bound in this generality.
+
+For the initial NAE solution we use a result of Choi, Kwon and Park.
+In a K₄-free graph any subfamily of its triangles with at most three
+triangles on each edge admits a splitting. Regard host edges as points
+and each triangle as a three-point line. Two different lines meet in at
+most one point. Three host edges pairwise in triangles on three distinct
+lines would have to be a star whose leaves form a triangle, giving a K₄.
+Thus the configuration contains no Berge triangle. To fill deficient
+point degrees, take three copies and join the three copies of each
+deficient point by a line. The new lines are disjoint, and two old lines
+meeting each other lie in the same layer and cannot meet the same new
+line at distinct points. At most three rounds give a cubic configuration.
+Corollary 6.2 then gives a blocking set whose complement also meets each
+line. Restriction to the original lines gives the required splitting.
+https://arxiv.org/html/2609.33902v1#S6
+
+2. Proof of Theorem 1
+
+Write P=N(u)∩N(v). The members of P are called pages. Two pages cannot
+be adjacent, since together with u and v they would form a K₄. Remove
+only u. Retain an NAE row for every triangle of G−u, on its three edge
+variables. The preceding configuration result gives an initial solution.
+We will choose that exterior solution subject to extra ordinary rows.
+
+Give uv color 1 and give every up with p a page color 0. All triangles
+uvp now split, whatever the color of vp. For all other triangles at u,
+we need to assign a spoke bit to each vertex of L=G[N(u) minus {v}].
+If xy is a rim edge of L with assigned exterior bit r, the requirement
+on its spokes is exactly that their bits and r are not all equal.
+
+Each component of L is a singleton, a path or a cycle. Cut a marked
+component at its pages into segments, using one full circuit for a cycle
+with one page. Consider a segment of length d with prescribed end bits
+a,b. Starting from a, a rim equal to the current bit forces the next
+spoke to its opposite. At the first disagreement either next bit is
+possible, and both choices remain possible from there. The only
+impossible end condition therefore has all rims alternating starting at
+a and b opposite to the final forced bit. This includes a closed segment
+by treating the repeated endpoint as two positions carrying the same bit.
+
+For two end bits 0, all even lengths are feasible. Every odd segment
+has length at least three: distinct consecutive pages are nonadjacent,
+and a cycle with one page is simple and triangle-free. On each odd
+segment require the first three rim bits to differ from the ordered
+triple (0,1,0). This is one ordinary signed OR on three distinct edges.
+It guarantees both prescribed end bits can be realized.
+
+The segments use disjoint rim edges. Each variable added to an OR
+already lost the triangle formed by its rim and u, so it occurs at most
+three times in the combined family. By Section 1 all exterior triangles
+and all OR rows can be satisfied at once. Now fill each segment with
+the prescribed end bits. A path tail with at most one mark can simply
+alternate spokes. On an unmarked odd cycle, alternate except on a
+single rim edge, and choose the equal spokes there opposite that edge.
+Even unmarked cycles alternate throughout. These decisions agree at
+their shared endpoints and exhaust every triangle at u.
+
+Finally take the spanning graph F with all red edges and all edges in
+no triangle. Every host triangle contains both colors, so F is
+triangle-free. Every nontrivial maximal clique of G is a triangle or
+an edge in no triangle, and contains an edge of F. An independent
+H(n)-set in F contains no whole such clique of G. Its complement proves
+the asserted bound.
+
+Several books can be treated at the same time without a distance condition.
+Suppose C is an independent set meeting every edge of book greater than
+three. Suppose each c in C has exactly one such incident edge c v(c),
+and G[N(c) minus {v(c)}] has maximum degree two. Then Theorem 1 holds
+for the whole graph. The partners v(c) may coincide, and different
+centers may have common neighbors and may use the same rim in a clause.
+
+Indeed remove C, reserve the spine and page bits at each c as above, and
+form the ORs with the exterior triangle rows. A rim used at two different
+centers has lost two different triangles, one per occurrence. So every
+exterior variable still occurs at most three times in the combined rows.
+As C is independent, each triangle outside the exterior has exactly one
+center. Restore all centers simultaneously. The same proof allows the
+branching hypothesis of Theorem 2 separately at each center.
+
+3. A branching version
+
+Theorem 2. Keep the same book hypothesis. In L mark all pages and all
+vertices of degree at least three. One may add marks. Prescribe bits
+at the marks, with the same bit at every page. Suppose that whenever
+two successive marks on a path of unmarked degree-two interior are one
+edge apart their bits differ, and whenever they are two edges apart
+their bits agree. Then the same conclusion holds. Component ends with
+a single prescribed bit require no test. One may include isolated
+vertices and degree-one ends among the marks, but doing so may impose
+extra conditions. An entirely unmarked component is a path or a cycle.
+
+Indeed a length-d segment from a to b accepts every rim assignment
+whenever b=a XOR (d mod 2). In the other cases the hypotheses give
+d≥3, and a single ordinary OR excluding (a,1−a,a) on the first three
+rims again suffices. Give uv the opposite of the common page bit.
+The remainder of the preceding proof applies verbatim. More generally,
+the full exclusion on all d rims is an ordinary OR; actual distinct
+representatives can suffice even for shorter constraints. The companion
+note Erdos151-center-threads.txt allows free branch spokes, overlapping
+rim edges, and several interacting exceptional edges.
+
+4. Checks and scope
+
+The earlier two-sided routing proof needed at most three short gaps.
+Its eleven-page numerical guarantee is sharp for the routing method.
+At twelve pages, use cyclic orders 0,1,...,11 and
+0,2,8,3,5,7,9,1,10,6,11,4. The 24 adjacency edges are the disjoint
+union of eight triangles, so every cut crosses at most 16 edges. The
+minimum routing budget 12−maxcut/2 is four. This bound can be achieved.
+Inserting two internal vertices in every cyclic gap makes the relevant
+same-shore adjacencies actual gaps of length three. The one-sided
+argument handles these orders without a routing choice.
+
+Choosing the exterior is essential. The earlier six-page example has a
+fixed exterior assignment for which all 49 possible pairs of page masks
+fail to restore. The new argument selects an exterior satisfying the
+ORs. The accompanying verifier reproduces both obstructions, then checks
+all triangles of 12- and 26-page examples where both links branch and
+every constrained rim edge already lies in two exterior triangles.
+
+For comparison, fixing only uv and asking Hall to match each residual
+row can fail before any search for colors. Glue k copies of K(3,3,3)
+along the same edge uv, retaining all other vertices separately and
+adding no cross edges. Then uv has 3k pages, all other edges have book
+three, and deleting the fixed variable uv leaves 27k rows on 26k
+variables. The copies nevertheless admit compatible colorings. This
+illustrates the role of reducing whole paths of constraints.
+
+ClauseRestoration.lean checks the mixed-row lemma and Hall count.
+ThreadProjection.lean checks the exact path reconstruction. The
+translation from the graph to their hypotheses, the use of the cited
+configuration theorem, and the all-orders host conclusions are given
+as mathematical proofs in these notes. The general K₄-free problem
+remains open.
+
+Previous eleven-page theorem and the six-page fixed-exterior example:
+https://github.com/rochefall/open-math-agents/tree/fa3f8653b7d9ecfbb18a60a542cdfd248ebd7714/research/erdos151

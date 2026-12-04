@@ -1,0 +1,327 @@
+Neighborhood exchange and clean pages for Erdős 151
+
+Let G be a finite K4-free graph. A vertex set is free when it contains
+no triangle and no bare edge, where a bare edge belongs to no triangle of
+G. Equivalently its complement meets every maximal clique on at least two
+vertices. Let S be a maximum free set, m its size and Δ the maximum degree.
+
+For any vertex v and any A contained in N(v) outside S, put
+
+     B = N(A) ∩ (S outside N[v]).
+
+Then (S outside (B ∪ {v})) ∪ A is free. Indeed, every new edge has
+both ends in N(v), since no member of A has a neighbor surviving outside
+N[v]. Such an edge is supported by v. Every new triangle would likewise
+lie entirely in N(v), which would give a K4 with v. Consequently
+
+     |A| ≤ |B| + 1[v belongs to S].
+
+Hall's theorem matches the neighbors of v outside S to distinct
+vertices of S outside N[v], matching each a along an edge ab. When
+v belongs to S, there may be one exception, handled by a single dummy
+right-hand vertex adjacent to all left-hand vertices. Each matched pair
+gives an induced path v,a,b. This exchange permits edges between inserted
+vertices. It also holds in arbitrary graphs with free defined by the
+maximal-clique condition, since any putative maximal clique meeting
+A would be contained in N(v) and hence could be enlarged with v.
+
+Call t outside S a clean page if N(t) ∩ S consists of the endpoints s,a
+of one edge of S. Call it a clean leaf if it has a single neighbor s in
+S. That last edge must be bare since otherwise S+t is free. Charge a
+page to both endpoints and a leaf to its neighbor. A vertex s cannot
+receive two charges. For the vertices t charging s, their neighborhoods
+in S are contained in N[s], so B is empty and the displayed inequality
+bounds the number by one. In particular p clean pages and b clean leaves
+satisfy 2p+b≤m. The bases of the pages are distinct and form a matching.
+
+Choose S among the maximum free sets to minimize e(G[S]). Each clean
+page base is then an isolated edge of G[S]. Swapping either endpoint s
+for its page removes deg_S(s) internal edges and adds one. Minimality
+forces deg_S(s)=1 at each end. Swapping the unique neighbor of a clean
+leaf adds zero edges and shows that it is an isolated vertex in S.
+
+For any s in S, its possible substitutes (outside vertices t such that
+S−s+t is free) form a clique together with s. If t were not adjacent to
+s, S+t would be free: a forbidden clique could contain neither the pair
+s,t nor lie in either S or S−s+t. If two substitutes x,y were nonadjacent,
+then S−s+x+y would likewise be free. Therefore a K4-free graph has at
+most two substitutes per s. When there are two, a forbidden clique in
+the combined exchange must contain x,y. The edge xy is supported by s,
+so there must be z in S−s adjacent to both, with sz absent. The diamond
+on s,x,y,z is necessary. A sharp six-vertex example has S={s,z,a,b}
+and outside vertices x,y. Its triangles are sxa,syb,sxy,xyz and the
+graph is the union of these four triangles. S is maximum because no
+single vertex meets all four triangles, and both x and y can replace s.
+
+Suppose no bare edge joins S to its complement. Every vertex outside
+S then sees an edge of S or could be added. All those of degree two
+into S are clean, and the rest have degree at least three. Counting
+crossing edges gives
+
+     3(n−m) ≤ m Δ − 2 e(G[S]) + p ≤ m Δ − e(G[S]).
+
+There is also a fourth-degree bound. Let q count outside vertices having
+three neighbors in S inducing exactly one edge. Let r count those having
+three neighbors in S inducing a path of two edges. These exhaust the
+three-neighbor possibilities. The p+q vertices with a unique S-edge
+are distinguished by that edge: if two had the same unique edge sa,
+they would be nonadjacent common neighbors of sa. Both could replace
+s at once, since no bare edge is involved. Thus p+q≤e(G[S]).
+Each of the r vertices charges the center of its two-edge path. It has
+all its S-neighbors in the center's closed neighborhood. The Hall bound
+makes these centers distinct and disjoint from the endpoints used by
+the p clean pages. Each such center uses at least two S-edges other than
+those p clean bases. Hence r≤e(G[S])−p by counting their incident edge
+ends. Now 2p+q+r≤2e(G[S]). Counting the edges into S again gives
+
+     4(n−m) − 2p − q − r ≤ m Δ − 2 e(G[S]),  hence  4(n−m) ≤ m Δ.
+
+At a first bad order with k=H(n), m=k−1 and Δ≤m this gives the
+conditional bound 4n≤(k−1)(k+3). For a union of triangles the bound
+4(n−m)≤mΔ is sharp. In general let B consist of outside vertices with
+a bare edge into S. Classify the vertices outside both S and B in the
+same way, subtracting the edges from S to B from the crossing budget.
+The result, valid for every maximum free S in every K4-free graph, is
+
+     4(n−m) ≤ m Δ + sum over t in B of (4−deg_S(t)).
+
+There is an exact obstruction to chaining the single-page swaps.
+Starting with any K4-free H on t_1,...,t_d, attach a private triangle
+t_i a_i b_i at each t_i. The new graph is K4-free, and the set S of the
+2d private vertices is free and maximum, because at most two vertices
+can be taken from each triangle. Its d clean pages have disjoint bases.
+For X contained in V(H), remove either chosen endpoint of a_i b_i and
+insert t_i at every i in X. The result is free exactly when X is free in
+H. No private triangle is taken in full, and the other possible forbidden
+subsets are exactly the original triangles and bare edges of H on X.
+Thus any triangle-free H realizes its independent-set system as the
+compatibilities of individual swaps. With H=K3 every pair among the
+three swaps works, but the triple fails, although the nine-vertex host
+has no bare edges. These examples concern general maximum free sets and
+do not purport to satisfy all minimum-counterexample constraints.
+
+Verification: python3 verify_page_exchanges.py. The program checks every
+maximum free set of every labeled K4-free graph on one through six
+vertices, including all sets tied at minimum induced edge count. It
+also checks every vertex subset in the pendant-triangle construction
+for every labeled five-vertex K4-free graph.
+
+PageExchange.lean kernel-checks simultaneous exchange, the Hall inequalities,
+the injection and uniqueness of a closed-neighborhood charge using the
+upstream IsCliqueTransversal definition for arbitrary finite simple graphs.
+
+Finite saturation for K4-free graphs with every edge in a triangle
+
+Write m for the maximum size of a free set (here any vertex set inducing
+a triangle-free subgraph), Δ for the maximum degree, and S for a maximum
+free set. Write p for the number of clean bases of S and h=e(G[S])−p for
+the number of other S-edges, called nonclean below. The clean bases form a
+matching; each has exactly one clean page with those two S-neighbors.
+
+The r centers in the degree-three count of the preceding section use no edge
+assigned to one of the q unique-obstruction vertices. Indeed, suppose a
+P3 centered at s uses sa as one of its two edges and a distinct page of
+sa has a unique S-obstruction sa. Both could replace s, and they are
+nonadjacent because they share sa. The same reasoning excludes clean bases.
+Counting the two incident edge ends per distinct center proves r≤h−q.
+Let E be the sum over all outside vertices of (d_S−4)_+. The degree
+sum and 2p+q+r≤2p+h now yield
+
+     4(n−m)+h+E ≤ mΔ.
+
+Any outside vertex t of d_S≤5 other than a clean page sees a nonclean
+S-edge. Otherwise its obstructions consist of one or two disjoint clean
+bases. Remove one endpoint per base and insert t and their clean pages.
+No clean page is adjacent to t, because they share a base. Two such pages
+have disjoint S-contacts, so they cannot form a triangle containing a
+surviving S-vertex. This increases S.
+
+Suppose the only nonclean S-edge seen by t is f. At most two clean
+bases are also seen. If it sees two, f must meet an endpoint of one
+of them since there are at most five contacts. If it sees one meeting
+f, the same fact holds. In either case delete one endpoint per clean
+base, choosing a shared endpoint to cover f. The same insertion succeeds.
+Thus any remaining t sees f alone, or f and one clean base disjoint from f.
+
+For each f there is at most one such vertex. Indeed, if t1,t2 both see
+f, they are nonadjacent. Remove one endpoint from f and one endpoint
+from every distinct clean base they see. Insert t1,t2 and all the clean
+pages of those bases. Both vertices individually have all their S-edge
+obstructions covered. Each is nonadjacent to its own clean page.
+For any clean base e seen by just one ti, the other vertex touches at
+most one end of e. Choose that endpoint to delete if it exists. Thus
+the other vertex and the clean page have no common surviving S-neighbor.
+Two clean pages have disjoint S-contacts. There is no triangle entirely
+among the up to four added vertices: the ti are nonadjacent, and when
+there are two different clean bases each ti is nonadjacent to its own
+page. This increases S by one.
+
+If Δ=m choose S=N(v) for a vertex v of degree m. Put j=1 in this case,
+and put j=0 when Δ<m and S is arbitrary. For m≥4 put
+
+     L=mΔ−4(n−m)−j(m−4),      Hmax=floor(((Δ+1)m−n)/Δ).
+
+The selected center contributes m−4 to E. Any edge's pages form an
+independent set P. A greedy independent set outside P has size at least
+(n−|P|)/(Δ+1). Their union is bipartite, so |P|≤Hmax. The number U of
+other outside vertices with at most five S-neighbors, excluding clean
+pages, therefore satisfies
+
+     h≤L,     U ≥ n−m−floor(m/2)−j−floor((L−h)/2),
+     2U ≤ h(Hmax−j+1).
+
+For the final inequality count incidences between these U vertices and
+the h nonclean S-edges they see. At most h vertices see one such edge
+and the rest see at least two. Each nonclean edge has at most Hmax pages,
+including v if j=1. The preceding bounds are necessary for every graph,
+so checking all integers Δ≤m and 0≤h≤L is sufficient. For fixed m, failure
+of this integer test at n persists at every larger n. Indeed L,Hmax both
+decrease (weakly for Hmax), and the minimum required U increases.
+
+In particular the following weaker bounds (using extra allowance 2,
+and charging only one unit of excess per vertex outside U) suffice.
+For m=22 and n=137 the case Δ=22 has L=6,Hmax=16. Then U≥97+h and
+2U≤17h, forcing 194≤15h, contrary to h≤6. For Δ≤21, L≤2 and
+U≥102+h; Hmax≤16, again impossible. For m=24 and n=160, the case
+Δ=24 has L=12,Hmax=18. The bounds U≥111+h and 2U≤19h imply
+222≤17h, contrary to h≤12. For Δ≤23, L≤8, Hmax≤18, and U≥116+h
+gives 232≤18h, also impossible.
+
+The largest n admitted by this test for m=19,20,...,27 are respectively
+102,113,124,135,147,159,172,185,199. At m=25,n=163 the present test
+admits multiple tuples. The first is Δ=23,h=13,L−h=10,Hmax=19.
+
+The accompanying verify_page_saturation.py calculates the integer bounds
+and exhausts 71 locally compatible induced graph patterns in the three
+multi-page exchanges involving disjoint or repeated clean edges. Newly
+selected sets are checked directly for triangles. No finite search is
+needed for the mathematical argument. The degree-five paired exchange is
+additionally checked on all 1,999 padded contact configurations by allowing
+every edge between inserted vertices consistent with the shared-edge rule.
+
+Finite consequence for the conjecture, including graphs with bare edges
+
+The exchange counts in the preceding section apply more generally to the
+largest induced triangle-free subset of any K₄-free graph J. In this use,
+free means containing no host triangle. All the exchanges there rule out
+new triangles. Bare edges in J impose no constraints on this parameter.
+Open neighborhoods and unions of two independent sets are still admissible.
+This observation allows J to be an induced region of the original problem.
+
+Theorem. If G is K₄-free and each edge of G belongs to a triangle, then
+τ(G) ≤ n−H(n) for every n≤162. If all the bare edges are incident to a
+single vertex, the conclusion holds for every n≤159. Neither statement
+restricts the maximum number of triangles on an edge.
+
+Here are the finite details. Let m be the maximum order of an induced
+triangle-free subgraph of J, and w the order of J. The coarse bound gives
+4(w−m)≤m², since neighborhoods are triangle-free. For m≥4 the
+strengthened count above applies with w in place of n. For each fixed
+m=1,...,25 it gives the following upper bounds on w, in order. For m≤3
+only the coarse bound is used.
+
+  1, 3, 5, 7, 10, 14, 17, 22, 27, 32, 38, 44, 51,
+  58, 66, 74, 83, 93, 102, 113, 124, 135, 147, 159, 172.
+
+By contrast, the following are orders of triangle-free witness graphs
+with independence number at most m, for the same m=1,...,25.
+
+  2, 5, 8, 13, 16, 21, 26, 35, 38, 45, 48, 57, 63,
+  72, 78, 91, 97, 105, 110, 121, 130, 136, 150, 159, 162.
+
+The explicit circulant constructions compiled by Furini and collaborators
+supply the listed smaller witnesses and the cases m=23,24,25. For
+m=20,21,22 use the constructions or verifications of Wu, Su, Luo and
+Xu. These are inputs to the finite comparison. Each witness gives H(n)≤m
+at all orders up to its size by taking induced subgraphs.
+https://fabiofurini.github.io/ramsey-number-lower-bounds/results.html
+https://fabiofurini.github.io/ramsey-number-lower-bounds/known-numbers.html
+https://www.combinatorics.org/ojs/index.php/eljc/article/view/v17i1n25
+
+With no bare edges take J=G. If m<H(n) and n≤162, the last witness gives
+m≤24, and n must exceed the witness order for m. The first table bounds
+n by at most that same order, a contradiction. The empty graph is
+immediate. If one vertex covers all bare edges, delete that vertex to
+obtain J on n−1 vertices. Any triangle-free set in J is free in G.
+For n≤159 a putative failure has m≤23. In each such column the first
+table is strictly below the witness order, contradicting the necessity
+that n−1 be at least that witness order. The cases n≤1 are immediate.
+
+More generally, let W be any vertex set containing no ambient bare edge,
+for example the complement of any vertex cover of the bare-edge graph.
+For k=H(n), if |W| exceeds every first-table bound for m<k, the original
+graph has a free k-set. All supported edges within W may use witnesses
+outside W. The present arithmetic permits w=163,m=25, and therefore
+does not continue the uniform no-bare range at that next order.
+
+A short way to reproduce the integer comparison is to eliminate h and U
+from the displayed inequalities. For L≥0 and P=Hmax≥j they imply
+
+   2(w−m−floor(m/2)−j) ≤ L(P−j+1).
+
+Indeed, before eliminating h the right-hand side is at most
+L+h(P−j). For fixed m,Δ,j the necessary test only gets harder as w
+increases. With j=0 the test is weakest at Δ=m−1: L increases with Δ,
+and P=floor(m−(w−m)/Δ) also increases. With j=1 use Δ=m. These two
+checks at each witness order plus one (and at the order itself when
+one bare-edge center was removed) suffice. ExchangeArithmetic.lean
+checks the integer elimination and both finite ranges against the
+witness table. The graph counting and the published Ramsey inputs
+remain written parts of the proof.
+
+A third finite class allows arbitrarily many disjoint bare edges. If the
+bare edges form a matching, the conjectured inequality holds through
+n=105, at any book multiplicities. To see this choose a maximum free
+set S of size m. Write B for the outside vertices sending a bare edge
+to S. There are at most m by the matching hypothesis. The earlier
+fourth-degree count, retaining its nonnegative excess on vertices not
+in B, gives
+
+   4(n−m) ≤ mΔ + sum_{t in B}(4−d_S(t))
+                − sum_{t outside S and B} max(0,d_S(t)−4).
+
+Each positive bare correction is at most three. If Δ<m, the right side
+is at most m(m−1)+3m. If Δ=m, take S=N(v) at a maximum-degree vertex.
+For m≥4, v consumes a surplus m−4 regardless of whether it lies in B:
+in B its summand equals 4−m, and outside B the last sum charges m−4.
+Thus 4n≤m²+6m+4. For smaller m the unrefined 4(n−m)≤mΔ+3m already
+implies the displayed result.
+
+For n≤105 there is a Ramsey witness giving H(n)≤18, so a failure would
+have m≤17. Use the preceding witness table, improving its entries for
+m=15,17 to 81,99, respectively. For every 1≤m≤17, four times the
+first order after its witness is strictly greater than m²+6m+4.
+The additional constructions are listed in Table 1 of Nagda, Raghavan
+and Thakurta, with their new R(3,18) bound.
+https://arxiv.org/abs/2603.09172
+
+An exact construction turning bare edges into triangles
+
+Let a set C meet every bare edge of G. Assign each bare edge to one of
+its endpoints in C, discarding owners with no assigned edge. Write c for
+the number of owners used. For each owner x add a vertex z_x adjacent
+to x and to the other ends of all edges assigned to x. Give the new
+vertices no mutual edges. The induced neighborhood of z_x is a star:
+two leaves cannot be adjacent because their edges to x were bare.
+Consequently the augmented graph G' is K₄-free, and every one of its
+edges belongs to a triangle.
+
+Writing β for the largest free set, one has exactly β(G')=β(G)+c.
+Any free set of G extends by every z_x, since it contains no owned edge
+and these are precisely the pairs forbidden by the new witness. Conversely
+take a triangle-free set of G'. Discard its new vertices, and also discard
+each owner x whose z_x was absent, if x is present. This costs at most
+c elements in total. The old triangles are still avoided, and any formerly
+bare edge within the surviving set would have both its owner and its
+new witness present, an impossibility. The resulting set is free in G.
+Choosing a minimum cover gives c equal to the bare-edge vertex-cover
+number. This transformation preserves τ exactly, since both order and β
+increase by c. When G has at least c isolated vertices one may use
+those as the new witnesses after first removing them; the resulting
+all-triangle graph then has the same order and the same β as G.
+In the general construction the Ramsey comparison changes from H(n) to H(n+c), so
+the formula by itself leaves the unrestricted conjecture open.
+
+The script verify_free_regions.py checks the two finite ranges and verifies
+the construction for every assignment of owners in every labeled K₄-free
+graph of orders one through five. It finds 8,292 such assignments.

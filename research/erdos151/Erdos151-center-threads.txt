@@ -1,0 +1,224 @@
+Adjacent centers and branching punctured links in Erdős 151
+
+A splitting gives each edge of a finite simple graph one bit and gives the
+edges of every triangle both bits. A book is the set of triangles containing
+one edge. Throughout, G is K4-free. The following is a sufficient condition
+for the splitting formulation. The proof also describes which signed rows
+remain when only some branch spokes are fixed.
+
+1. A row lemma
+
+Start with any selection of ordinary unsigned triangle NAE rows from one
+K4-free host. Add arbitrary signed ordinary disjunctions and signed NAE rows.
+Require each disjunction to have at least three distinct variables, each
+additional NAE row to have at least four distinct variables, and total variable
+occurrence to be at most three. Then the rows have a joint satisfying assignment.
+
+Indeed Hall gives a distinct representative variable to each row, since k rows
+of width at least three require at least k variables when each occurs at most
+three times. Draw arcs from the representative of each NAE row to every other
+variable in its row. The unmatched variables and the representatives of the
+disjunctions are sinks. Give each disjunction representative the bit satisfying
+its own literal. Give arbitrary bits to unmatched variables. Any closed sink
+strong component consisting entirely of NAE representatives supports as many
+rows as vertices, and all their variables lie in the component. Total incidence
+is at least three times its order and at most three times its order. Hence every
+such row has width exactly three, every variable has degree exactly three in
+these rows, and the rows are ordinary host triangles. Use the cubic splitting
+result (the degree-three case of the triangle-hypergraph result established
+in the preceding work) on each closed component. Every remaining vertex has a
+directed path to a colored sink. In increasing distance from the sinks, color
+the representative to make its literal opposite a successor's literal in its
+own row. This satisfies all rows.
+
+The same proof applies to disjunctions of widths one and two whenever the
+whole system explicitly has a matching of distinct row representatives. Thus
+checking the one finite bipartite matching supplies a stronger criterion than
+checking only the minimum widths below.
+
+2. Exact projection on a link thread
+
+A thread x_0,...,x_d in a link has d rim edges with bits r_1,...,r_d.
+Write its prescribed first and last spoke bits as u and v. Every rim edge and
+its two incident spokes must split. Starting from u, a current spoke equal to
+the next rim bit forces the opposite next spoke. At the first disagreement,
+both next bits become possible, and once both are possible both remain so.
+Consequently the only excluded assignments are
+
+    r_i = u XOR ((i-1) mod 2) for all i, and v = u XOR ((d-1) mod 2).
+
+Equivalently the thread projects to the single signed NAE row
+
+    (u, r_1, !r_2, r_3, ..., r_d XOR ((d-1) mod 2),
+     v XOR ((d-1) mod 2)).
+
+A pinned literal makes an NAE row a signed disjunction on the remaining
+variables, unless other pins make it a tautology. Two fixed end spokes give a
+tautology if their difference disagrees with (d-1) mod 2, and one disjunction
+of width d otherwise. A single pinned end gives width d+1. Two distinct free
+ends give width d+2. For d=1 and both ends free this is exactly the original
+unsigned host triangle. If a thread returns to its starting marked vertex,
+its two terminal literals are opposite (a tautology) or coincide (delete the
+duplicate). A nontrivial closed thread has d>=4 because links are simple and
+triangle-free. After deleting the duplicate its free row has width d+1>=5.
+
+3. The center criterion
+
+Choose any C meeting every edge with more than three triangles. Write D=G[C].
+Suppose D with one new universal vertex has a splitting. Retain its bits on
+E(D) and denote by a_c its bit on the universal edge to c. For each c form
+H_c = G[N(c) minus C]. Protect each x in H_c adjacent to any d in C with
+cd in D. Pin the spoke cx of each such x to a_c. The triangle cdx then copies
+one triangle of the split cone, even when x has further neighbors in C.
+
+Repeatedly remove an unprotected vertex of degree at most one from each H_c,
+with its incident link edge if present. Mark every protected vertex left, every
+remaining vertex of degree other than two, and optionally any further vertices.
+The unmarked vertices partition the links into threads between successive
+marked endpoints and entirely unmarked cycles. An isolated marked vertex
+needs no constraint. Pin some of the marked spokes, including all protected
+ones. Require that every free marked spoke occur in at most three retained
+thread rows. This is ensured by pinning every mark of retained link degree
+above three. Perform the exact projection of Section 2 independently on every
+thread. Discard tautologies and duplicate terminal literals on closed threads.
+Require that each remaining disjunction have width at least three. Alternatively
+use the direct matching criterion of Section 1 on the whole projected system.
+
+Then G splits. Keep all triangle rows lying entirely outside C, and add all
+projected rows. Every exterior edge occurs in at most its original book size,
+since each new occurrence charges a different triangle through a center. This
+includes an exterior edge used in projected rows for more than one center.
+All exterior books have size at most three. Free marked spokes number at most
+three occurrences each by hypothesis. Each free row of width three comes
+from one original triangle, and every other surviving free row has width at
+least four. Section 1 therefore solves the projected system. Restore all
+internal spokes thread by thread by Section 2. For an unmarked even cycle,
+a proper binary vertex coloring splits every rim triangle. For odd cycles,
+choose a proper alternating coloring around the cycle except for one edge,
+and choose the common spoke color there opposite the fixed rim. Restore each
+pruned leaf in reverse deletion order, choosing its spoke opposite its single
+already colored neighbor when it has one. Every triangle with exactly one
+center is now split. Triangles with two centers were handled by the protected
+spokes. Those with three centers are in D.
+
+For the fully pinned version, mark only protected vertices and retained branch
+or exceptional-degree vertices. If no two distinct marks are adjacent in any
+retained H_c, simply pin every mark to a_c. Threads of length two are then
+automatic, and all longer nontautological rows have width at least three.
+More generally opposite pins on adjacent marks and equal pins on endpoints of
+length-two threads suffice. This parity system is checked separately per center
+by a binary graph traversal with the protected marks precolored. The condition
+also holds if 1- and 2-edge threads are allowed solely between free degree-three
+marks, provided every thread with exactly one pin has length at least two
+and every remaining thread with two pins passes the stated short-thread test.
+
+The cone hypothesis holds for triangle-free D (all D-edges zero, apex edges
+one), or when D admits a proper four-coloring (pull back the splitting of K5
+whose red and blue edges are complementary 5-cycles). There is no bound on
+book thickness in C, on the number of adjacent center vertices, or on the
+number of centers using a rim edge apart from its original occurrence bound.
+
+4. One-sided pin choices and more general center graphs
+
+It suffices to give D itself a splitting and designate, for each triangle cdx
+with c,d in C and x outside C, at least one of cx, dx as a protected spoke
+whose prescribed bit is opposite the bit on cd. Choose the bits consistently
+when a spoke witnesses multiple triangles. All other shared spokes may be free
+or pruned under the Section 3 rules. The same proof works, as each mixed
+triangle already has two opposite fixed edges. Starting with a cone split,
+one may keep just one witnessing endpoint per triangle, chosen independently
+whenever both endpoints witness it.
+
+For each exterior x these mixed triangle conditions concern just its own
+spokes. With D's coloring fixed, giving those spokes consistent bits is an
+ordinary 2-SAT instance, one clause per edge in J_x = D[C intersect N(x)].
+This is automatic whenever J_x is bipartite, by giving its two sides opposite
+bits. It is also automatic whenever J_x is a pseudoforest. Orient the edges
+with indegree at most one (orient every unique cycle cyclically and root its
+attached trees at that cycle). Assign the head spoke the opposite bit to its
+incoming edge. For both constructions any single witnessing spoke per edge
+of J_x can then be selected for protection. This permits arbitrary splittable
+D when every exterior vertex has at most two center neighbors. Section 3's
+thread or matching conditions still apply after making these selections.
+
+5. Explicit family exercising overlapping rows and adjacent large books
+
+Let the centers induce a triangle on 0,1,2 plus the isolated center 3. Give
+the first three internal edges 01,02,12 bits 1,0,0 and take apex spoke bits
+0,0,1,1 on the four centers. For each edge ij of the central triangle add r
+pages adjacent to i and j. At each c in {0,1,2}, add a private hub h_c. For
+each of its 2r pages p, connect h_c to p by internally disjoint paths of
+lengths 3 and 4, with all internal vertices private. Make c adjacent to every
+vertex in its paths. Make center 3 adjacent to all rim vertices used for
+center 0, including its pages and hub. Finally glue one fresh octahedron
+K_{2,2,2} along each distinct rim edge belonging to center 1 or 2. There are
+no other edges. All protected pages and hubs can be marked and each given
+its own center's apex bit, including the optional page marks at center 3.
+The length-three paths at centers 0 and 3 impose different disjunctions on
+the same triple of exterior rim variables because their apex bits differ.
+Both center links contain 2r odd cycles sharing one vertex. The other two
+centers each also have such a link. Every octahedron supplies exterior
+triangle rows. For r>=3, precisely seven host edges belong to more than
+three triangles. The three central books have r+1 pages each and the four
+hub-spoke books have 4r each. Every other edge has book size two or three.
+
+The accompanying Python script independently finds a full splitting, counts
+triangles by intersecting adjacency sets, checks all host triangles and
+verifies K4-freeness. For r=13 it finds 1,892 vertices, 5,181 edges, 3,680
+triangles and 78 rim variables appearing in both centers' projected clauses.
+For r=30 it finds 4,357 vertices, 11,947 edges, 8,491 triangles and 180 such
+variables. It also checks 16,376 rim and endpoint assignments on paths of
+lengths 1 through 11. ThreadProjection.lean proves the exact projected path
+constraint for all lengths and arbitrary bits in Lean 4.33.1.
+
+6. Double-covered short gaps
+
+A thread of length two whose terminal pins differ excludes a single ordered
+alternating pair on its two rims. Both equal rim assignments consequently
+work, whatever the terminal bits and the direction the thread is traversed.
+Suppose all surviving short disjunctions arise from such fixed length-two
+threads. Group all short gaps from different centers that use the same unordered
+pair of rim variables. Whenever a group contains at least two gaps, it can be
+handled without a matching condition on its individual width-two rows. Impose
+equality on its two rims and discard every short row in that group. The new
+common variable occurs at most twice, since each original rim spent at least
+two of its original three occurrences in the discarded rows. Rim-variable
+pairs from different such multi-gap groups cannot intersect, by the same bound. The
+argument also allows single such gaps using two fresh-to-the-contraction
+rim variables with at most two total occurrences outside that discarded gap.
+Other short rows may be handled by the matching condition after substitution.
+
+To check the substitution detail, if a remaining row contained both rims of
+one contracted pair, its value is either automatic by opposite signs, or
+one may discard the duplicate literal. In the second case the resulting
+variable belongs only to this row, since there were at most two remaining
+occurrences. Any row shortened in this way therefore has its own private
+variable. Such a row can be removed and restored after all other rows. An
+ordinary row sets its private variable to satisfy that literal. For NAE,
+choose it opposite any other literal. There is another variable because a
+row originally had width at least three and each contracted class has size
+at most two. Two private variables within the same removed row can be set
+simultaneously by first fixing all but one of them.
+
+On the remaining rows, the usual width and degree bounds hold. An original
+triangle row receiving a merged variable could now lose its representation
+as an actual host triangle. In any terminal cubic sink, however, all variables
+have three occurrences inside the sink. Every merged variable has at most two
+globally. Thus all width-three NAE rows in such a sink still come unmodified
+from the K4-free graph. The proof of Section 1 now gives the result. Project
+back using equal rims and restore the threads by Section 2. This admits
+arbitrarily many overlapping paths with pin colors that violate the usual
+length-two parity condition in each individual link.
+
+The same substitution works for any collection of width-two ordinary rows
+whose variables form disjoint pairs. Within each pair, require the existence
+of a parity relation u XOR v = b whose two assignments satisfy all rows to
+be discarded on that pair. Equivalently, the forbidden assignments of all
+those rows have the same XOR. The total number of residual occurrences of
+the two variables after those rows are discarded must be at most two.
+Substituting v = u XOR b can change a literal's sign as well as its variable.
+The private-variable and cubic-sink arguments above apply verbatim. If every
+uncut ordinary row originally had width at least three, Hall holds directly
+on the surviving rows after private-variable elimination: each row still has
+at least three variables and each variable has at most three occurrences.
+If short ordinary rows are retained, the remaining matching is tested there.

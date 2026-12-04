@@ -1,0 +1,184 @@
+Erdős 151. Weighted free sets and clique projections
+
+Let β(G) be the maximum size of a set containing no maximal clique of G of
+size at least two. Let H(n) be the least independence number of a triangle-free
+graph of order n. The question asks if β(G) ≥ H(n) for every K₄-free G.
+
+Let p map the n vertices of G onto the m vertices of a graph Q. Assume that
+the image of every maximal clique of G of size at least two contains a
+maximal clique of Q of size at least two. Give vertex i of Q the weight
+w_i = |p⁻¹(i)|. Every free set S in Q lifts to a free set p⁻¹(S) in G, of
+size w(S). For every R ⊆ V(Q), any free set in Q[R] is free in Q as well:
+a maximal clique of Q contained in R stays maximal in Q[R].
+
+Asymptotic consequence of Joret–Micek–Reed–Smid, Theorem 1.
+Suppose n tends to infinity. Let s ≥ 1 have log s = o(log n) and
+let A_s = (1/n) Σ_i w_i min(w_i,s). If liminf A_s ≥ a for a fixed a > 0,
+then
+
+    liminf β(G) / sqrt(n log n) ≥ sqrt(a/2).
+
+In particular, every sufficiently large member meets the conjectured bound
+if liminf A_s > 2. The result allows arbitrary clique numbers of G and Q.
+There is no explicit starting order.
+
+Proof. Write b = β(G), L = sqrt(n log n). Every open neighborhood in Q is
+free, since its center extends every clique contained in that neighborhood.
+Thus w(N_Q(j)) ≤ b for all j. Suppose along a subsequence b ≤ c L for some
+fixed positive c < sqrt(a/2). Sample a subset R of Q, independently choosing
+i with probability min(1,w_i/s). Then
+
+    E w(R) = n A_s / s,
+    E |N_Q(j) ∩ R| ≤ b/s ≤ d,       d = cL/s.
+
+In particular d = n^(1/2+o(1)). Let D = ceil(d + d^(2/3)). From R delete
+every vertex having more than D neighbors in R, obtaining R′. Then Q[R′]
+has maximum degree at most D in every outcome. A vertex's inclusion is
+independent of the selected count in its neighborhood. The exponential
+Bernstein bound for a sum X of independent Bernoulli variables of mean at
+most d gives P(X > D) ≤ exp(−d^(4/3)/(2(d+d^(2/3)/3))) = o(1).
+Consequently E w(R′) ≥ (1−o(1)) n A_s/s, uniformly in the weights. Some
+outcome has at least that weight, even if one fiber carries nearly all of it.
+
+By Joret, Micek, Reed and Smid, graphs of maximum degree at most D have
+clique chromatic number at most (1+o(1))D/log D as D tends to infinity.
+Uniformity over smaller degrees follows from the monotonicity of x/log x
+for x>e and a fixed greedy color bound for bounded degrees. Each color
+class is a free set. A largest-weight class in Q[R′] therefore lifts to a
+free set of size at least
+
+    (1−o(1)) [n(A_s−o(1))/s] log(D)/D
+        ≥ (a/(2c)−o(1)) sqrt(n log n).
+
+Here log D = (1/2+o(1)) log n. This contradicts b ≤ cL since c²<a/2.
+Hefty, Horn, King and Pfender prove R(3,k) ≥ (1/2−o(1)) k²/log k, implying
+H(n) ≤ (1+o(1)) sqrt(n log n). Indeed, choose k = ceil((1+ε)sqrt(n log n))
+and use R(3,k)>n for each fixed ε>0 and all sufficiently large n.
+
+Consequences
+
+1. If the average fiber size n/m has liminf greater than two, the proposed
+bound holds eventually. Fix 2<a≤n/m along the tail and take s=2a. Pointwise
+w min(w,s) ≥ sw−s²/4, from (w−s/2)²≥0 for w≤s and equality to sw for w>s.
+Consequently A_s≥s−ms²/(4n)≥a. This includes arbitrary irregular fibers.
+
+2. If the largest fiber is n^o(1), take s to be its size. A_s then equals
+Σ w_i²/n. For example, among 3h fibers consisting of 2h singletons and
+h triples, the average fiber size is 5/3 while A_3 = 11/5. This family
+meets the target with liminf β(G)/sqrt(n log n) at least sqrt(11/10).
+
+3. For K₄-free Q, let p be a graph homomorphism onto Q. It suffices that
+every bare edge of G projects to a bare edge of Q. Here bare means the
+edge lies in no triangle. A host triangle projects injectively to a triangle,
+which is maximal in Q, and every maximal nontrivial host clique is either
+a triangle or a bare edge. Conversely, the projection condition forces a
+bare host edge to map to a bare template edge. This applies to ordinary
+independent blow-ups, and to the following graphs without requiring twins.
+Replace each vertex with an independent part of at least three vertices.
+Across each template edge, put all possible edges and then delete any
+matching, independently of the choices for other template edges. For each
+surviving edge above a supported template edge, choose a third part forming
+a template triangle. Each endpoint misses at most one vertex in the third
+part, so at least one choice completes an actual triangle. Thus the theorem
+applies even with arbitrary template degrees and arbitrarily large books.
+
+4. There is also a uniform weighted bound in the template order m, valid
+for arbitrary real, nonnegative weights of total W>0. Normalize them to sum
+to m. In the preceding proof use m in place of n and s=2. The inequality
+w min(w,2) ≥ 2w−1 yields A₂≥1. The proof concerns only weights and free
+sets of Q, so their integrality and a host graph are unnecessary here.
+After rescaling, some free set of Q has weight at least
+
+     (1−o(1)) W sqrt(log m/(2m)).
+
+The error tends to zero uniformly over templates and weights as m grows.
+Equivalently, the fractional clique chromatic number (the fractional cover
+of all vertices by free sets) is at most (sqrt(2)+o(1))sqrt(m/log m), by
+linear programming duality. For triangle-free Q this recovers the global
+fractional proper-coloring constant of Martinsson and Steiner.
+
+Finite bounds and independent inputs
+
+The finite lifting, sampling and priority arguments here do not use an
+asymptotic coloring theorem. The general sharp asymptotic coefficient above
+uses the published Theorem 1 of Joret–Micek–Reed–Smid. An August 26, 2026
+post on the Erdős Problems forum reports an objection to its proof. The
+forum report has not established a refutation of the theorem.
+https://www.erdosproblems.com/forum/thread/610
+
+For templates with bounded maximum average degree in every open neighborhood,
+the same sharp coefficient follows independently from Ewan Davies, Random
+independent sets and local sparsity (2026), Theorems 1 and 2 and Proposition 9.
+Specifically, if every subgraph of every neighborhood has average degree at
+most t, the same condition holds in Q[R′]. With all auxiliary weights one,
+the theorem gives a distribution on independent sets with marginal at least
+f_h(D) for each vertex, where h=1+3t/2, f_h is decreasing, and for fixed t,
+f_h(D)=(1−o(1))log(D)/D. Some such independent set has retained weight at
+least w(R′)f_h(D), exactly as required in the proof. A fixed maximum book
+size implies the neighborhood condition. Star-forest links also satisfy it,
+even when some edges support arbitrarily many triangles. Using the theorem
+directly on Q with auxiliary weights w instead gives the finite inequality
+
+    b ≥ Σ_i w_i f_h(b/w_i),
+    f_h(x) = ∫₀¹ (1−u)^(1/h)/(h+(x−h)u) du.
+
+In fact its vertex marginal is ≥f_h(w(N(i))/w_i), and w(N(i))≤b.
+https://arxiv.org/html/2609.04654v1#S1
+
+For every K₄-free template there is a weaker independent constant. Davies,
+Dhawan, Methuku, Nguyen and Seo (2026) obtain proper-independent-set
+marginals at least κ log(d+2)/(d+1), where κ=c/4>0 is their constant at
+clique size four and d is the vertex degree. Applying this to Q[R′] of
+maximum degree ≤D changes the conclusion to liminf β(G)/sqrt(n log n)
+≥sqrt(κa/2); hence liminf A_s>2/κ suffices without the JMRS input.
+https://arxiv.org/abs/2611.04297
+
+An elementary finite certificate works for all templates. Assign independent
+exponential priorities with rate w_i to the template vertices. Keep each
+local minimum in its closed neighborhood. These vertices form an independent
+set, and i is kept with probability w_i/(w_i+w(N(i))), by integration of its
+exponential density against the other waiting times. Therefore
+
+    b ≥ Σ_i w_i²/(w_i+w(N(i))) ≥ Σ_i w_i²/(w_i+b).
+
+In particular b(b+max_i w_i) ≥ Σ_i w_i². For k=H(n)−1≥0, the desired
+conclusion follows whenever Σ_i w_i²/(w_i+k)>k, by contradiction if b≤k.
+
+There is an exact comparison at the boundary of the average-size test.
+Fix a positive integer t, let S be the nonempty set of template vertices
+with w_i≥t, let u=|S|, and write h=H(u). If Q[S] satisfies the conjecture
+at order u, its free h-set lifts to at least th vertices. Let N(j) be the
+largest order of a triangle-free graph of independence number at most j,
+so N(h)≥u. The Ramsey gluing inequality of Xu, Xie and Radziszowski gives
+N(a+b)≥N(a)+N(b)+min(a,b) for positive a,b. Induction gives
+N(th)≥tN(h)+(t−1)h≥tu+(t−1)h. Thus β(G)≥H(n) whenever n≤tu+(t−1)h.
+For t=2 this excludes any least-order K₄-free counterexample with a
+suitable K₄-free smaller template and n≤2u+H(u), even at finite orders.
+https://www.cs.rit.edu/~spr/PUBL/paper45.pdf
+
+The finite sampling step can be applied for a chosen s,k,D.
+Write n for total weight and A_s as above; let C(D) bound the clique
+chromatic number of every graph of maximum degree at most D. If b ≤ k,
+s>0, d=k/s, integer D>d and η=exp(−(D−d)²/(2(d+(D−d)/3))), then
+
+     b ≥ (1−η)n A_s/(s C(D)).
+
+The per-vertex trimming argument proves this for any valid C(D), including
+the elementary greedy choice D+1. In particular, if this expression
+exceeds k, the hypothesis b≤k is impossible.
+
+Sources. Joret, Micek, Reed and Smid, Tight Bounds on the Clique Chromatic
+Number, Theorem 1 (2021), https://arxiv.org/pdf/2006.11353 .
+Hefty, Horn, King and Pfender, Improving R(3,k) in just two bites,
+https://arxiv.org/abs/2510.19718 .
+For the corresponding fractional proper-coloring bound in triangle-free
+graphs, see Martinsson and Steiner, Random independent sets in triangle-free
+graphs, https://doi.org/10.1017/fms.2025.10112 .
+
+CliqueProjection.lean proves the finite free-set lift, clique-color and
+neighborhood bounds, the projection condition for complete independent
+blow-ups, and its sufficient bare-edge criterion for a K₄-free template.
+The probabilistic and asymptotic arguments are given above. The companion
+Python replay checks all 12,010 proper quotient pairs with K₄-free host and
+template on labeled host orders 1 through 5, of which 7,954 preserve cliques.
+It also checks 216 weighted sampling cases by exact rational arithmetic.
