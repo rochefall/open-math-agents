@@ -1,0 +1,238 @@
+Erdős 151. Recoloring missed triangles and packing free sets
+4 December 2026
+
+Write β(G) for the largest number of vertices in a set containing no whole
+maximal clique of G of size at least two. Complementation gives β(G)=n−τ(G).
+Write H(n) for the minimum independence number of a triangle-free graph on n
+vertices. The target is β(G) ≥ H(n) for every K₄-free G. It remains open.
+
+1. Simultaneous repair at every order
+-------------------------------------
+Theorem. Suppose G is K₄-free and B is a triangle-free spanning subgraph.
+Write R for the edges of G outside B. If every triangle in R has a vertex of
+degree at most two in R, then the edges of G can be colored red and blue
+with neither color containing a triangle. In particular β(G) ≥ H(n).
+
+There is no bound on the number of residual triangles. They may overlap,
+and R may have arbitrarily large maximum degree. The degree-two condition
+only needs to hold at one corner of each of those triangles. One may omit
+every ambient bare edge from the residual degree count: move all bare
+edges into B before applying the theorem. They create no blue triangle and
+their removal destroys no red triangle.
+
+Proof. Give the vertices distinct labels. At x, point to its least red
+neighbor y if every other red neighbor of x is adjacent to y in G. Initially
+color B blue and R red. The pointers hit each red triangle: a degree-two
+corner points along one of its two sides. There is at most one arrow out of
+each vertex. Three pointers cannot form a directed cycle, since following
+such a cycle would require each chosen neighbor to precede the other one.
+
+Make all the following changes simultaneously, using the original colors.
+Turn each pointed edge xy blue. For every pointer x→y, turn each originally
+blue xw red if yw is an edge of G. Record x→w as the direction of this move.
+
+In a final blue triangle containing a pointed edge x→y and third vertex z,
+xz could not have been retained blue: the rule would have moved it to red.
+It must therefore be pointed to by z. Repeating this argument around the
+triangle gives the forbidden directed three-cycle. An entirely retained blue
+triangle was excluded by the hypothesis on B.
+
+Consider a final red triangle containing a moved edge directed x→w. Let y
+be x's pointer target. Every neighbor reached by another outgoing move from
+x is adjacent to y. Every neighbor of x joined by a retained red edge is
+also adjacent to y, by the pointer condition. The common G-neighbors of x,y
+are independent, since an edge between two of them gives a K₄. Thus the
+other triangle edge incident to x must be an incoming move. Continuing
+around the triangle forces all three edges to have been originally blue.
+That contradicts triangle-freeness of B. An entirely retained red triangle
+would already have been hit by a pointer.
+
+To obtain the Erdős bound, add all bare edges of G (edges in no triangle) to
+the final blue comparison. No triangle can use a bare edge. An independent
+H(n)-set in the comparison avoids every bare edge and cannot contain a host
+triangle, since any such triangle would be entirely red. This makes it free.
+
+Degree consequence. Put k=H(n). It suffices that each triangle of G minus B
+has a corner x with deg_B(x)+3 ≥ k. If Δ(G) ≥ k, a neighborhood already
+contains a free k-set. Otherwise such an x has residual degree at most two.
+The preceding report obtained a similar criterion with +2. In particular a
+counterexample must, for every triangle-free spanning B, have a triangle
+outside B with all three base degrees at most k−4. Some K₄-free graphs admit
+no two-color splitting, so the remaining case is substantive.
+
+One-edge descent and a concrete obstruction
+-------------------------------------------
+There is also an exact test for an alternative repair. In an edge partition
+into triangle-free blue B and red R, let xy be red. Move xy to blue, and for
+each common B-neighbor w move either xw or yw to red. Write d_R(a,b) for
+the number of common red neighbors of a,b, and W for those common blue
+neighbors of x,y. The smallest attainable change in the number of red
+triangles in this step is
+
+  −d_R(x,y) + ∑_{w∈W} min{d_R(x,w), d_R(y,w)}.
+
+Indeed W is independent in G, since xy is an edge of a K₄-free graph.
+Two transferred edges cannot lie in a new red triangle: at the same
+center their other endpoints are independent, and at different centers
+they have no shared endpoint. Removing xy does not alter either candidate
+codegree since xw and yw were both blue. Thus the choices at different w
+are independent and the displayed minimum is exact. No blue triangle
+survives the insertion of xy.
+
+This strict descent can stall even when a full splitting exists. Here is
+a nine-vertex example. Start with a red triangle on 0,1,2. Add red edges
+i--(3+i) for i=0,1,2. Give each pair 01,02,12 its own vertex w=6,7,8
+respectively, connect w to both members of its pair in blue, and to both
+corresponding vertices 3+i in red. There are no other edges. The host is
+K₄-free. Each triangle edge has red codegree one, one common blue neighbor,
+and both possible transfers make exactly one new red triangle. All other
+red edges destroy none. Moving 01 to blue and 06 to red merely shifts the
+triangle. Moving 36 to blue then clears it. The replay checks every possible
+one-edge move and this two-step certificate.
+
+2. A quantitative bound that also applies when splitting is impossible
+----------------------------------------------------------------------
+Let W be any subset of the vertices of a K₄-free G. Partition W into blocks
+and give each block a proper coloring with q ≥ 2 colors. Let b be the number
+of edges inside blocks that are bare in G, and c the number of edges between
+blocks. Set p=2/q. Then
+
+  12 β(G) ≥ 5 p |W| − 2b/[q(q−1)] − p² c.                         (1)
+
+For an arbitrary host, the factor 12 on the left and 5 on the right may be
+replaced by 6 and 3. A further bound is β(G) ≥ p|W|−2b/[q(q−1)]−p²c,
+obtained by deleting one endpoint per selected conflict. Whichever bound
+is strongest is available. In (1), it suffices to count a subset of the
+crossing edges containing the bare crossing edges and hitting every triangle
+that meets several blocks in W.
+
+Proof. Independently in each block choose two distinct colors uniformly and
+retain their vertices. A vertex survives with probability p, an internal
+bare edge with probability 2/[q(q−1)], and a crossing edge with probability
+p². On the retained vertices form J from the internal bare edges and the
+chosen crossing edges. Each block is bipartite on its two retained colors.
+Thus an independent set of J contains no ambient triangle or bare edge, so
+it is G-free. Apply 12α(J)+e(J) ≥ 5|J| and take expectations. For the
+arbitrary-host version use 6α(J)+e(J) ≥ 3|J|. No independence assumption on
+different crossing edges is required.
+
+Here is a direct proof of the sparse K₄-free inequality used in (1).
+Induct on vertex count. A free choice for this induction is an independent
+set A. Delete its closed neighborhood U. If 12|A|+e_removed ≥ 5|U|, the
+induction hypothesis on the remaining graph extends by A.
+
+Take a vertex v of minimum degree d. Its link is triangle-free, with at most
+floor(d²/4) edges by Mantel's inequality. Deleting v and its neighbors
+therefore removes at least d²−floor(d²/4) edges: sum their degrees and
+subtract the internal edges once. This pays for A={v} when d≤2 or d≥5.
+
+For d=3 a single vertex pays unless exactly seven edges would be removed.
+In that exceptional case all three neighbors have degree three and their
+link has two edges. For d=4 it pays unless exactly twelve edges would be
+removed. In that case all four neighbors have degree four and the link has
+four edges. In either case the link contains a two-edge path x−w−y. Its
+endpoints are nonadjacent and share both v and w. Take A={x,y}. Its closed
+neighborhood U has at most 2d vertices. At least d|U|/2 edges are removed,
+so 24 + e_removed ≥ 5|U|: for d=3 use |U|≤6, and for d=4 use |U|≤8.
+This completes the induction. Equality holds on K₃ and on the complement of
+the eight-vertex Wagner graph. The latter has 16 edges and independence
+number two. Earlier work on sharp sparse bounds is cited below.
+
+For comparison, the general inequality 6α+e ≥ 3n follows by taking a minimum
+degree d vertex and deleting its closed neighborhood. At least d(d+1)/2
+edges are removed. The required inequality is (d−2)(d−3)≥0, valid for
+every nonnegative integer d.
+
+3. An infinite family containing genuine edge-Ramsey obstructions
+----------------------------------------------------------------
+Take m≥1 disjoint induced copies of the 786-vertex edge-Folkman graph G₇₈₆
+of Lange, Radziszowski and Xu. Within each copy, 785 vertices form the
+circulant L(785,53) and one vertex is distinguished. Add arbitrary edges
+between the copies. Let c count only crossing edges whose two endpoints are
+circulant vertices. Edges at distinguished vertices do not enter the count.
+
+For any such K₄-free host, if 2c ≤ 7·785m then
+
+  β(G) ≥ ceil(471m/5) > 94m ≥ H(786m).
+
+This includes interconnections of maximum external degree seven on the
+circulant vertices, with all other crossing edges unrestricted subject to
+K₄-freeness. For arbitrary hosts the same bound holds if 2c ≤ 6·785m.
+Every resulting graph contains a copy of the edge-Ramsey obstruction.
+
+Verification. In L(785,53), differences belonging to the cyclic subgroup
+generated by 53 modulo 785 are the allowed edges. Every such difference is
+nonzero modulo five. The five residue classes are independent, each of size
+157. Each old edge has 21 common neighbors in the circulant and is therefore
+supported. Take the 785m circulant vertices for W, use these five colors in
+each block, and observe that b=0. Formula (1) gives
+
+  12 β(G) ≥ 5·314m − (4/25)c ≥ (5652/5)m.
+
+The arbitrary-host variant gives 6β(G) ≥ 3·314m−(4/25)c ≥ (2826/5)m.
+Both yield the stated ceiling. The published R(3,47) and R(3,49) witnesses
+have 384 and 410 vertices and independence numbers at most 46 and 48.
+Their disjoint union has 794 vertices and independence number at most 94.
+Restrict to 786 vertices and take m disjoint copies to get H(786m) ≤ 94m.
+This uses published lower bounds, and does not require exact Ramsey numbers.
+
+For connected examples attaining external degree seven, take a connected
+7-regular bipartite graph on the block labels and join equal circulant labels
+across each of its edges. No triangle crosses a block boundary. The internal
+Folkman graph rules out any uniform triangle-splitting comparison, regardless
+of the number of blocks. This argument constructs a large free set directly.
+
+There is also a dense case with no numerical limit on crossing edges.
+Form a graph D on the m copies, joining two labels if any edge joins their
+circulant portions. Then β(G) ≥ 314 α(D). Choose an independent set of
+labels in D and retain any two residue classes in each of its copies.
+There is no edge between retained blocks. Every edge within a block lies
+in an ambient triangle, and the retained part is bipartite, so the union
+is free. In particular, if D is three-colorable then
+
+  β(G) ≥ 314 ceil(m/3) > 94m ≥ H(786m).
+
+This holds even without a K₄-free assumption. It covers all interconnections
+when m≤3. It also allows arbitrarily many copies with arbitrarily large
+external degrees. For instance, join all vertices of residue class zero
+across each pair of blocks on opposite sides of a bipartition. The added
+graph is complete bipartite on those classes. A triangle using two vertices
+from one block would require an edge inside residue class zero; a triangle
+in three different blocks would require a triangle between block labels.
+Hence these hosts remain K₄-free and retain the edge-Ramsey obstruction.
+
+Checks and references
+---------------------
+TriangleRepair.lean proves the general pointer repair, the low-corner
+criterion, and the +3 Erdős bound. BlockPacking.lean proves the sharp
+K₄-free inequality 12α+e ≥ 5n, its unrestricted version 6α+e ≥ 3n, the
+crossing-edge bounds, and the sum over finite trials of the sharp
+conflict-graph bound. The independent color sampling probabilities and the
+786-vertex application are established in the written proof. Both files
+were checked in Lean 4.33.1 with Formal Conjectures at commit
+9097e2f90e66d2f6244209cb1c07f7120d17ec53. In that project, once the Erdős
+151 module is built, run lake env lean on each file.
+
+Run python3 verify_continuation.py --six for the independent replay. It
+checks 1,353,675 nontrivial six-vertex colorings, of which 170,355 have
+overlapping missed triangles. It reconstructs G₇₈₆, verifies K₄-freeness,
+the common-neighbor counts, 61,290 edges and 428,881 triangles, and checks
+the rational constants. The published arrowing result and Ramsey bound data
+are external inputs. The proof of (1) does not assume the arrowing theorem.
+
+Problem statement
+https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four
+
+A. R. Lange, S. P. Radziszowski and X. Xu, Use of MAX-CUT for Ramsey
+Arrowing of Triangles, Theorem 3 and the definition of L(n,s).
+https://arxiv.org/abs/1207.3750
+
+Fabio Furini et al., An Integer Programming Approach to Compute Lower Bounds
+for Ramsey Numbers Using Circulant Graphs. The authors' certificate table
+lists the R(3,47) and R(3,49) inputs.
+https://arxiv.org/abs/2608.18769
+https://fabiofurini.github.io/ramsey-number-lower-bounds/results.html
+
+K. L. Fraughnaugh and S. C. Locke, Lower bounds on size and independence in
+K₄-free graphs, Journal of Graph Theory 26 (1997), 61–71.
+https://doi.org/10.1002/(SICI)1097-0118(199710)26:2%3C61::AID-JGT1%3E3.0.CO;2-D
