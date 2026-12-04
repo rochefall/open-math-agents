@@ -1,0 +1,141 @@
+A forest repair for random-order induced triangle-free sets
+4 December 2026
+
+Assign independent uniform priorities in [0,1] to the vertices of a finite
+simple graph G. Retain v in A when its earlier neighbors form an independent
+set. Each triangle has a last vertex, so A induces a triangle-free graph.
+
+For v outside A, consider the edges among its earlier neighbors. Call v
+recoverable if all those edges share an earlier vertex a outside A. Choose
+one such parent a for every recoverable v. On the recoverable vertices the
+edges to recoverable parents form a forest: every vertex has at most one
+parent, and priorities decrease strictly along the orientation. Choose
+uniformly one bipartition class in each component, independently, and add
+it to A. If the last vertex of a triangle is a recovered v, its parent must
+be another vertex of that triangle. The parent is absent, either because it
+is unrecoverable or because its bipartition class was omitted. This proves
+the deterministic conditional guarantee |A| plus half the number of
+recoverables, in expectation.
+
+Suppose G is K4-free of order n and every K4-free graph on T vertices has a
+triangle-free induced set of size m. Under the assumption that G has no
+triangle-free (m+1)-set, every link G[N(a)] has vertex cover number at least
+q=n−T: otherwise remove a and a cover of at most q−1 neighbors, then choose
+a triangle-free m-set in the remainder and add a.
+
+For every graph F of vertex cover number h, the probability that a random
+Bernoulli(z) subset is independent is at most (1−z²)^h. Induct on the order,
+exposing a nonisolated vertex u of degree L. With u absent the residual
+cover number is at least h−1. With u present its L neighbors must be absent;
+the cover number outside N[u] is at least h−L, since adding N(u) covers F.
+Dividing the two-case estimate by (1−z²)^h gives an upper bound
+1/(1+z) + z/(1+z)^L ≤ 1. The endpoint cases follow by continuity.
+
+Fix a root v with link H of order d. For a prospective parent a in H let k
+be its degree in H. The link of a outside N[v] has cover number at least
+h=max(0,q−k): the k common neighbors of v and a cover everything omitted,
+including all the link edges involving v. Conditional on priorities v=t
+and a=z<t, those exterior vertices have independent Bernoulli(z) status.
+Their link contains an earlier edge with probability at least 1−(1−z²)^h.
+This event certifies that a is absent from A independently of the priorities
+already specified in H and at v.
+
+Choose an independent set I in H−a meeting N_H(a), of size s. Prescribe
+that precisely a and I precede v. The earlier link is a nonempty star and
+a is a prospective parent. Choose one of the contacts b in I adjacent to a
+and require b precede a. With at least two contacts the star center is
+unique, and one may omit this last restriction. With a single contact it
+prevents counting the same realization at both ends of its sole edge. For
+any integer j≥0 the integral for an exterior factor z^j with this restriction
+is
+     P(d,s,j)=1/[(j+2)(d+j+1) binom(d+j,s+j+1)].
+Indeed the integrand before integrating z from 0 to t is
+z^(j+1) t^(s−1)(1−t)^(d−1−s). Omitting the restriction replaces j+2 with
+j+1. Integrate half of 1−(1−z²)^h by expanding in powers of z to obtain
+a rational credit B(d,s,h). Summing B over (a,I), omitting the restriction
+when available, gives a lower bound for the per-root recovery improvement.
+
+The stand-alone replay verify_forest_repair.py tests the combinatorial
+construction on every labeled graph and order of five vertices. On the
+27-vertex 58-edge benchmark link recorded by verify_refined_obstruction.py,
+with q=11, 181 times the cover-based bonus equals
+186738903429702817537826987/219281004163330225846329600 > 0.8515.
+This calculation concerns the explicit link, independent of its possible
+embedding in a host.
+
+A coefficient lower bound for unspecified links follows by concavity:
+B(d,s,h) ≥ (h/q)B(d,s,q) for 0≤h≤q. Let c_s be any numbers between zero
+and B(d,s,q)/q, with c_d=0. Each candidate star with center degree k
+contributes at least c_s(q−k), even if this is negative. Write i_s for the
+independent s-set count and D_s for the sum of degrees of their vertices,
+counted with multiplicity; e=|E(H)|. For fixed s, sum over all independent
+I. The total number of choices of a in its external neighborhood is
+(d−s)i_s−(s+1)i_(s+1). The sum of their degrees is
+2ei_s−D_s−D_(s+1), since the extension pairs account for D_(s+1).
+Combining with the ordinary priority weight omega_s=1/[(d+1)binom(d,s)]
+gives a lower bound on the repaired probability
+   sum_s [omega_s+(q(d−s)−2e)c_s−qs c_(s−1)] i_s
+ + sum_s [c_s+c_(s−1)] D_s,      c_(-1)=0.
+The backwards rule in weight_vectors first bounds c_s by
+omega_s/(2e−q(d−s)) if that denominator is positive, then bounds c_(s−1)
+by [omega_s+(q(d−s)−2e)c_s]/(qs). All displayed weights are nonnegative.
+
+Additional information comes from a book. For an edge ab of H let r_ab be
+the number of common neighbors of a,b other than v. They all lie outside
+N[v] by K4-freeness. Conditional on b preceding a, any of those vertices
+earlier than a certifies that a failed. If none is earlier, the remaining
+exterior link has cover at least max(0,h−r_ab). Hence the conditional
+probability a fails exceeds the preceding cover-only lower bound by at least
+ (1−z²)^(q−1) [1−(1+z)^(−r_ab)].
+Here k≥1. When r_ab≥h, the bound uses
+(1−z)^r_ab ≤ (1−z²)^h/(1+z)^r_ab. If every book size is at most L+1,
+concavity in r_ab and 1/(1+z) ≤ 1−z+z² give the further lower bound
+ (r_ab/L)(1−z²)^(q−1) [1−(1−z+z²)^L].
+This polynomial can be integrated using P(d,s,j). Choose b uniformly among
+the contacts of I to use this extra bound. Replacing 1/|I∩N(a)| by 1/s
+in the nonnegative book credit gives an especially simple expression:
+for each oriented edge ab and each s≥1, there are precisely
+i_(s−1)(H−N_H[b]) choices of I of size s containing b. The opposite end a
+already lies in N_H(b). Each carries at least r_ab/(2sL) times the integral
+of the displayed polynomial without its prefactor r_ab/L. For s=1 the
+two orientations cancel the factor 1/2 in the total per-edge credit.
+
+For a certificate using the book pages alone, replace that polynomial
+argument with the probability 1−(1−z)^r_ab and omit the cover credit entirely.
+By concavity this is at least (r_ab/L)[1−(1−z)^L]. Let b(d,s,L) be the
+integral of the bracket, divided by 2L. For each edge ab, the two
+orientations and the preceding independent-set count yield the coefficient
+  sum_(orientations a,b) sum_(s≥1) i_(s−1)(H−N_H[b]) b(d,s,L)/s
+per unit of r_ab. If H has maximum degree at most L+1, each residual
+H−N_H[b] has at least D=max(0,d−L−2) vertices. Restrict it to any D
+vertices, take coordinatewise lower bounds for the independence polynomial
+over all triangle-free graphs of that order, and obtain a common coefficient
+C(d,L) for every edge. The triangle-free order algorithm therefore yields
+at least the ordinary priority expectation plus sum_v C(d_v,L) J_v, where
+J_v is the sum of r_ab over link edges. The optional finite replay rounds
+C down to a multiple of 10^−9 and uses integer arithmetic thereafter.
+
+At the 206-vertex, m=29 replay one may take book cap 17. If gamma<=29, all
+degrees are at most 29 since every vertex link is triangle-free. For an edge
+ab, the common neighbors form an independent set P. Start an independent
+set with a, delete its closed neighborhood (including P), and greedily
+choose three more vertices, deleting their closed neighborhoods. At least
+206−4·30=86 vertices remain. The upper bound R(4,8)≤84 gives eight more
+independent vertices. The resulting 12-set is disjoint from P and its union
+with P is bipartite, so |P|≤17. The Ramsey estimate is from J. Mackey,
+Combinatorial Remedies, Ph.D. thesis, University of Hawaii, 1994, tabulated
+in S.P. Radziszowski, Small Ramsey Numbers, Table Ia.
+https://doi.org/10.37236/21
+
+The resulting 206-vertex certificate uses slope 4/25 and diamond multiplier
+9/500. Substitute the pure-book term n C(d,L)J in the local discharging
+inequality from Erdos151-exchange-ranges.txt. The right side of the priority
+test is then m+(4/25)[x−d(m−d)]+(9/500)M−[9/500+n C(d,L)]J. The sums of the
+two signed discharging differences vanish. The strict lower bound at each
+link would give an expected induced triangle-free set larger than 29 under
+the counterexample assumption. The verifier combines the two scalar inequalities and the zero-slack
+case of mixed_pair_pressure.txt with the unique-page bound 2U≤m+4K. Enumeration on all degrees 14 through 29
+gives minimum margin 64892562583/2574148500000000, at degree 22, edge count
+44, path count 385, neighbor deficit 162, and common-neighborhood edge count
+lower bound 183. In particular, every K4-free graph of order at least 206
+contains an induced triangle-free 30-set by restricting to 206 vertices.

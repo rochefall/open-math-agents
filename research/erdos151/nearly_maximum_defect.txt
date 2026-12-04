@@ -1,0 +1,73 @@
+A charge defect at one vertex below the maximum triangle-free size
+
+Let G be a finite K4-free graph with largest induced triangle-free set of
+size m. Let S be any triangle-free (m−1)-set, with d=|S|, and choose any
+family of O vertices outside S, every one of which sees an edge in S.
+Write T for their total number of contacts with S. Then
+
+                     2(4O−T) ≤ 5d − ceil(d/2).
+
+For S=N(v) in an edge-maximal K4-free graph, use all outside vertices
+other than v: saturation ensures each sees an edge of S. Put e=|E(S)|,
+x=Σ_(s∈S)(m−deg_G(s)). Then T=dm−x−2e−d and the resulting inequality is
+
+   4e+2x ≤ 2[dm−4(n−d)−(d−4)]+5d−ceil(d/2).
+
+It strengthens the previous fourth-contact estimate for d=m−1.
+
+Proof. At each s in S, charge every two-contact outside vertex to both
+ends of its single blocker (the edge it sees). Charge every three-contact
+vertex with two blockers to their common center. Count these two types
+of charges by c_s. They are closed substitutes: they neighbor s, and
+their old contacts besides s all neighbor s. Finally a three-contact
+vertex with a single blocker is an ordinary page. Charge it to both
+ends of its blocker, counted by q_s; its sole other old neighbor z
+(the remote) is adjacent to neither end. All four-or-more-contact
+vertices cost at most zero in the baseline of four. Hence
+
+                  2(4O−T) ≤ Σ_s (2c_s+q_s).
+
+One may delete s and add all c_s closed substitutes and any independent
+selection of the q_s ordinary pages. Each individual page or substitute
+has no old blocker left. Every new neighbor lies in N(s), so these vertices
+span no triangle. For any closed substitute, a surviving common old
+neighbor with another inserted vertex would neighbor s: if the two new
+vertices were adjacent they would complete a K4 with s and that old
+neighbor. Thus all closed substitutes may be included simultaneously.
+Consequently c_s≤2 and q_s≤R(3,3−c_s)−1; these three upper bounds are
+5,2,0 for c_s=0,1,2. Define l_s to be the number of distinct remotes
+among the q_s ordinary pages. One representative per remote can be
+inserted with all c_s because mixed old triangles between ordinary
+pages could use only a common remote. Thus l_s≤min(q_s,2−c_s).
+
+If q_s=5, define a graph on these five ordinary pages by joining two
+when they are adjacent in G and have the same remote. It is triangle-free
+as a subgraph of G[N(s)], and an independent triple would be insertable
+after removing s. Every triangle-free graph on five vertices with no
+independent triple is a 5-cycle: each degree is at most two by
+triangle-freeness, and at least two by applying the same argument to
+its complement. Connectedness therefore forces all remotes equal, so
+l_s=1 in this final case.
+
+For any remote z, let r_z be its number of ordinary pages and v_z the
+number of distinct old endpoints of their blockers. Delete those old
+endpoints and z; insert every one of these r_z pages. They all lie in
+N(z), and have no surviving old contacts, so the result is triangle-free.
+Hence r_z≤v_z+2, since |S|=m−1. Each blocker can arise on at most two
+pages: any three pages of a single blocker are pairwise nonadjacent by
+K4-freeness and could replace one of its endpoints. The old base graph
+is triangle-free, giving r_z≤2 floor(v_z²/4). Together these bounds give
+2r_z≤3v_z for all v_z≥2 (directly at 2,3; use v_z+2 at v_z≥4).
+It follows that Σ_s q_s=2Σ_z r_z≤3Σ_z v_z=3Σ_s l_s.
+
+In every allowed local case one has
+
+            q_s−3l_s ≥ 2−4(5−2c_s−q_s).
+
+For q_s=5 this reads 2≥2. With c_s=0,q_s≤4 use l_s≤min(q_s,2);
+with c_s=1,q_s≤2 use l_s≤min(q_s,1); finally (c_s,q_s,l_s)=(2,0,0).
+Summing, its left side is at most zero. Hence the integer total of
+the local defects 5−2c_s−q_s is at least ceil(d/2), as claimed.
+The accompanying standard-library replay exhausts the single-root
+exchange on 5 pages and checks the few scalar cases. This bound does
+not assume an order-179 or order-192 conjectural conclusion.

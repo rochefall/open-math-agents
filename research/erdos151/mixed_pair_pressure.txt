@@ -1,0 +1,148 @@
+A scalar lower bound from two-vertex exchanges
+
+Let G be a finite K4-free graph with maximum induced triangle-free order
+m≥18, and let S=N(v) have size m. Write e=e(G[S]) and O=|V(G)|−m−1.
+For an outside vertex other than v, its contacts are its neighbors in S;
+its blockers are the edges spanned by its contacts. Let T count all
+contacts of these O vertices and let J count all their blockers. Set
+K=T−4O+m. Then
+
+    6J ≥ 20O−m(m+7)+2e−(m+26)K.                                  (1)
+
+The stronger intermediate inequality (5) below is also directly enumerable.
+This result applies regardless of whether the host is edge-saturated.
+Every statement about a maximum triangle-free set here concerns induced
+triangle-freeness.
+
+1. Two deletions
+
+Call a nonadjacent pair s,t of old vertices an admissible pair for an
+outside vertex if both are its contacts, together they cover its blockers,
+and each other contact neighbors at least one of s,t. At most two outside
+vertices can use a given admissible pair. After deleting s,t, each can
+enter individually. Two of them cannot form a triangle with a surviving
+old vertex. Such an old vertex would neighbor one of s,t and form a K4
+together with that root and the two outside vertices. All the proposed
+outsiders belong to N(s), which is triangle-free, so any three could
+enter together, contrary to maximal cardinality.
+
+Suppose an outside y can replace s and is adjacent to s. Its remote
+set F consists of its contacts not in the closed neighborhood of s.
+It is independent, since all blockers of y contain s. An occurrence
+of the directed pair (s,t) is safe for y if every surviving contact it
+shares with y is adjacent to s. Among admissible pages distinct from y,
+at most one safe page uses that directed pair: if w,W both did, delete
+s,t and insert w,W,y. The mixed pair w,W is safe by the preceding
+argument. A surviving old triangle using y and either w or W would give
+a K4 with s. The three new vertices all lie in N(s), so cannot form a
+triangle on their own.
+
+For regular pages, meaning four contacts inducing two disjoint edges,
+there are eight directed admissible pairs, given by s and either endpoint
+of the other edge. At a root s with selected substitute y, at most |F|
+such directed occurrences are unsafe over all regular pages. Indeed only
+a remote z on the opposite edge can cause failure, and that edge has at
+most one such z. The page may be unsafe for the other endpoint of that
+edge. When the partner itself is z, deleting z makes the page safe
+for y, so by the preceding paragraph at most one regular page at s can
+use this particular z. Each unsafe occurrence thus costs a distinct z.
+
+A four-contact P4 contributes two unconditionally safe directed pairs:
+take an internal vertex as s and its nonneighbor as t. Both remaining
+contacts neighbor s. A four-contact C4 contributes four in the same way,
+using each root and its antipode. These admissions do not rely on the
+choice of its root substitute. An uncovered root can admit two pages
+per directed pair, whether regular, P4 or C4.
+
+2. Count the covered roots
+
+The previously proved component bound for unique blockers uses the
+following parameters. Each of the U outside pages with a unique blocker
+marks that edge of S. The resulting graph Q is simple
+and has maximum degree at most two: multiple pages of the
+same blocker are nonadjacent and could replace an endpoint together;
+distinct substitutes for the same root form a clique in its triangle-free
+neighborhood. A closed substitute, meaning F empty, excludes any other
+substitute there, by the same exchange inside N(s).
+
+The p pages with just two contacts form isolated clean edges of Q.
+Write b=U−p for its other edges and w for the number of nonclean
+positive path components. Their nonclean roots number b+w. The r
+nonunique three-contact pages induce two-edge paths and supply distinct
+closed substitutes at their Q-isolated centers. Let H be the number of
+remaining Q-isolated vertices and j=w+H. Thus m=2p+b+r+j. Let A be
+the total contacts of nonclean unique pages beyond three; X of these
+pages have positive excess. The total contact excess above four of
+all nonunique pages other than the r is K−j−A. In particular
+
+    X≤A≤K−j,      b≤4X+3w+5H.                                    (2)
+
+The second inequality is the existing alternating-path and cycle
+component bound; it is used only in the final scalar reduction.
+
+Select one incident unique substitute at every nonclean Q-root and the
+closed substitute at every other already-covered root. The selected
+remote sizes sum to at most b+w+2A, because an extra contact of a
+unique page is charged at most at its two base endpoints.
+
+The nonregular four-contact pages with exactly two blockers induce a
+P3 plus an isolated vertex; denote their count by t. They are further
+one-root substitutes with a single remote. A four-contact star K1,3
+is a closed substitute at its center; denote their count by k. These
+stars must use distinct formerly uncovered roots among the H. No
+second substitute can use those roots. Finish selecting a substitute
+at every previously empty vertex bearing any such page. If h roots
+remain empty, the total remote allowance is at most b+w+2A+H−h−k,
+and
+
+    t≤2w+2(H−h−k).
+
+Indeed the original 2w singly occupied nonclean endpoints admit at
+most one extra each, and every newly occupied nonstar isolate admits
+at most two; other roots already have full capacity.
+
+Let L,P,C count four-contact induced 2K2, P4 and C4 pages respectively.
+There are m(m−1)−2e directed old nonedges in total. Charging safe
+admissions at most once per pair for covered roots and at most twice
+at uncovered roots gives
+
+    8L+2P+4C ≤ m(m−1)−2e+h(m−1)+b+w+2A+H−h−k.                   (3)
+
+Write E=J−(2O−U) for total excess blocker incidences. Necessarily
+E≥k+P+2C. The count M of all four-contact nonunique pages is at
+least O−U−r−(K−j−A) and equals L+t+k+P+C. Hence
+
+    8L+2P+4C ≥ 8M−8t−2k−6E.                                    (4)
+
+Substituting (4) into (3), and maximizing the permitted t, leaves
+a term (18−m)h on the lower-bound side. Since m≥18, its worst value
+occurs at h=H. The other star contribution is +15k and can be dropped.
+We obtain
+
+    6E ≥ 8(O−U−r−K+j−2w)−m(m−1)+2e−(m−1)H−b−w+6A.             (5)
+
+Replacing A by X weakens this inequality. Using J=2O−U+E and
+m=2p+b+r+j gives
+
+    6J ≥ 20O−m(m+7)+2e−8K+2p−7b−(m−17)H−w+6X.
+
+By (2), the terms −7b−(m−17)H−w+6X are at least
+−22(X+w)−(m+18)H ≥ −(m+18)K. This proves (1).
+
+If K=0, the existing component bound gives b=w=H=A=0. Each root is
+closed; hence both directions of each nonadjacent P4 cover are safe,
+and stars and P3-plus-isolate pages are impossible. The admissible
+pair count can be taken without orientation: 4L+2P+2C≤binom(m,2)−e.
+There are O−p−r=L+P+C such pages with 2p+r=m. Consequently
+
+    J ≥ 2O−p + 2(O−p−r) − floor((binom(m,2)−e)/2)
+      = 4O−2m+p−floor((binom(m,2)−e)/2).
+
+For (m,O,e)=(27,153,58) this gives J≥412+p, hence at least 412.
+
+There is also a version independent of the alternating-path component
+bound. Use only b=m−2p−r−j≤m−j. Replacing −7b by −7m+7j in the last
+display for 6J leaves +6w−(m−24)H after combining the j terms. Since
+H≤K, this yields the wholly elementary alternative
+
+    6J ≥ 20O−m(m+14)+2e−[8+max(m−24,0)]K.                        (8)

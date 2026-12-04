@@ -1,0 +1,80 @@
+Erdős 151 for hosts containing a regular triangle-free graph with three vertices removed
+
+A graph splits if its edges admit two colors with every triangle using both.
+A K4-free splitting graph satisfies the Erdős clique-transversal inequality.
+Indeed one color together with all ambient bare edges is triangle-free, and
+each independent set in it avoids every ambient bare edge and every triangle.
+
+Theorem. Let B be an r-regular triangle-free graph. Delete any set T of at
+most three vertices of B. Suppose a K4-free host G contains B−T as an
+ordinary subgraph and its maximum degree is at most r. If the induced graph
+on the vertices outside this copy splits, then G splits. The exterior
+coloring is used in the construction; the final repair may recolor edges.
+The theorem permits arbitrary additional host edges between old vertices.
+
+In particular, fix an n-vertex host with H(n)≤r+1. Its clique-transversal
+number is at most n−H(n) under the same containment and exterior-splitting
+hypotheses, allowing arbitrary ambient bare edges. If the host has degree
+greater than r, its largest open neighborhood already has size at least
+H(n). Every open neighborhood in a K4-free graph avoids both triangles
+and ambient bare edges.
+
+Proof. Call the embedded B−T vertices old. Write O for the exterior. Let D
+consist of the old vertices that lost three neighbors. Each such vertex is
+adjacent in B to all three elements of T. Consequently D is independent in
+B. Every surviving B-neighbor c of D lost zero neighbors: if c were adjacent
+to a hole h, then c, h and its D-neighbor would span a B-triangle. Such a c
+still has r template edges and the degree cap permits no other host edge at c.
+
+Adjoin an auxiliary vertex z to G[D union O] with neighborhood exactly D.
+First give O a splitting and then insert the vertices of D in any order.
+A vertex d in D has at most three actual neighbors in D union O, since its
+r−3 surviving template edges all go elsewhere. With z it has at most four
+previously colored neighbors. If there are four, three are actual neighbors
+of d in a K4-free graph, so some pair is nonadjacent. Every assignment of
+rim-edge colors on a noncomplete graph on four vertices can be extended to
+the spokes. Give a nonadjacent pair equal spoke colors and the complementary
+pair the opposite color. Choose the latter opposite their rim-edge color
+if that edge exists. With fewer vertices use isolated dummy vertices.
+This colors the whole auxiliary graph without a monochromatic triangle.
+
+Keep the assigned colors inside D union O and discard z. For each surviving
+template edge cd with d in D, give cd the color of zd. Color all other
+template edges red and all other host edges blue. A red triangle outside
+D union O cannot involve O. With at most one D-vertex its three edges are
+template edges. With two D-vertices it would give a red triangle at z.
+Thus the red graph is triangle-free. Any surviving B-neighbor c of D has
+blue neighbors only in D, and a blue triangle there would also give one at
+z. The remaining old vertices outside D lost at most two template neighbors
+and have no template edge into D. Their template edges stay red, giving
+blue degree at most two. Every blue triangle therefore has a blue-degree
+two corner. The simultaneous low-corner recoloring theorem finishes the
+splitting. The preceding proof and its Lean theorem split_of_low_corner are
+in Erdos151-continuation.txt and TriangleRepair.lean in this collection.
+
+Numerical applications. Coniglio, Furini, Ljubić, San Segundo, Thürauf and
+Traversi provide triangle-free graphs on 180 and 193 vertices of regular
+degrees 27 and 28, with independence numbers at most 27 and 28. Their
+198-vertex graph has independence number at most 29. Thus the full Erdős
+bound holds on 181..193 for hosts containing the 180-vertex template with
+any three vertices removed, and on 194..198 using the 193-vertex template
+with any three removed. For instance the first case includes a host on
+181 vertices with four arbitrary exterior vertices and arbitrary added
+edges on the 177 old vertices. In these ranges the exterior has at most
+16 vertices; every K4-free graph on at most 20 vertices splits by Bikov
+and Nenov's lower bound on the edge Folkman number.
+
+Of the authors' 25 published certificates, 23 have regular degree equal
+to the reported independence upper bound. Each gives the same conclusion
+one vertex beyond its order N: deleting at most three vertices leaves at
+most four exterior vertices in an (N+1)-vertex host. Adding an isolated
+vertex to the published triangle-free graph gives H(N+1)≤r+1. This includes
+N=410, hence 411-vertex hosts containing any corresponding 407-vertex
+subgraph obtained by three deletions. The two certificates whose regular
+degrees fall below the stated upper bounds have N=150 and N=347.
+
+The degree and triangle checks, on complements of the authors' red DIMACS
+files, and the exhaustive local spoke check are in verify_three_deletions.py.
+The independence upper bounds and the list of graphs come from the authors.
+https://fabiofurini.github.io/ramsey-number-lower-bounds/results.html
+https://ajc.maths.uq.edu.au/pdf/77/ajc_v77_p035.pdf

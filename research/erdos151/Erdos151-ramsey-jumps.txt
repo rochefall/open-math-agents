@@ -1,0 +1,112 @@
+Forced vertices at a triangle Ramsey threshold
+
+Let H(n) be the least possible independence number of a triangle-free graph
+on n vertices, and write R(3,t) for the least order forcing an independent
+t-set in every triangle-free graph. Call a vertex forced in a graph if it
+belongs to every maximum independent set.
+
+At the six thresholds below, let n=R(3,m+1). If F is triangle-free on n
+vertices, has independence number m+1 and maximum degree at most m, its
+number of forced vertices has the stated upper bound. At n=28 two forced
+vertices actually occur. The forced set is allowed to be empty.
+
+  n    m    bases of order n−1    maximal neighborhoods checked    bound
+   9   3                   3                             6           1
+  14   4                   1                             1           1
+  18   5                   7                            14           1
+  23   6                 191                           767           1
+  28   7             477,142                     2,913,303           2
+  36   8                   1                             1           1
+
+Proof. If x is a forced vertex, deleting it leaves a triangle-free graph
+B of order n−1 and independence number m. Let A be x's neighborhood in F.
+The set A is independent in B, and every member has degree at most m−1 in
+B. Conversely every such A is eligible: an independent set in B has at
+most m members, so the new vertex also respects the degree bound. There is
+at least one independent m-set of B disjoint from A, since otherwise the
+resulting n-vertex triangle-free graph would have independence at most m.
+Thus all maximum sets of the extension have the form {x} union I, where
+I ranges over the independent m-sets of B disjoint from A. To maximize the
+size of their intersection, enlarge A to a maximal independent subset of
+the eligible vertices. Its family of surviving I only shrinks and stays
+nonempty. This proves that testing maximal choices gives an upper bound
+for every extension and realizes its maximum on each base.
+
+The 27-vertex catalogue has 476,678 bases allowing only one forced vertex
+and 464 allowing two. For a sharp example the standard graph6 string is
+ZHOXMagcEGGUAqo_?iD?H?IGY?WAI?@PK_QICGsAC?Bp?@PC?oP@P@GcB?Ag
+with labels starting at zero. Adjoin vertex 27 with neighbors
+{4,15,16,18,22,24,26}. The intersection of the surviving independent
+seven-sets of the base is precisely {23}. The forced vertices are 23 and 27.
+
+The degree restriction matters already at nine vertices. Give vertices
+0..8 the edges 04,07,08,15,16,18,23,24,26,35,37,38,45,67. The unique
+maximum independent set is {2,5,7,8}. Vertex 3 is adjacent to all four
+members, so adding the edges of a triangle on any three creates a K4.
+
+Application to a single missed triangle. Suppose F is a triangle-free
+spanning subgraph of a K4-free host. Assume it contains all ambient bare
+edges and contains an edge of every ambient triangle except one, T.
+Under a failure of Erdős 151 with H(n)=m+1, the host has maximum degree
+at most m, since each open neighborhood is free. Every independent
+(m+1)-set of F must contain T. Deleting one corner of T destroys the sole
+missed triangle, so the remaining independence number is at most m.
+It follows that alpha(F)=m+1 and all three corners are forced. The table
+excludes this configuration at all six thresholds. Independently,
+both missing edges at each corner cost host degree, so each corner has
+F-degree at most m−2. The catalogue calculation addresses graph structure
+at orders for which the clique-transversal inequality itself was already known.
+
+There is also an all-order bound on this obstruction. Let R=R(3,m).
+Any triangle-free comparison on w vertices with independence at most m
+has minimum degree at least w−R. Otherwise some vertex has at least R
+nonneighbors apart from itself, and their independent m-set extends by
+that vertex. Suppose n−R≥m−1 and the host has free number at most m.
+Deleting any corner of T leaves a comparison of order n−1, so every old
+vertex has comparison degree at least m−2. In the host every old vertex
+has residual degree at most two. All residual triangles have such a corner.
+The simultaneous low-degree recoloring theorem gives a splitting, which
+proves the required Erdős bound. This rules out a single missed triangle
+at every jump satisfying R(3,m+1)−R(3,m)≥m−1.
+
+More generally, if the host partitions into two splitting induced graphs
+and one part has order w≥R(3,m)+m−2, use a triangle-free comparison in each
+part, adding the bare edges of that part to its chosen color. Independent
+sets in either comparison are free in the whole host and therefore have
+size at most m in a putative counterexample. The large part has residual
+degree at most two. The other part has no all-residual triangle. The same
+recoloring proves the claim at every order with these hypotheses.
+
+Replay. ramsey_forced_core.cpp checks the input graphs' orders, triangle
+counts and independence bounds. It enumerates the eligible neighborhoods
+and intersects the exact set families. With an optional second integer
+argument it limits the new vertex's degree; a maximal eligible neighborhood
+larger than that limit is replaced by all its subsets of the limiting size.
+Compile with a C++17 compiler. For example, the largest row is reproduced by
+
+    c++ -O3 -std=c++17 ramsey_forced_core.cpp -o ramsey_core
+    gzip -dc r38_27.g6.gz | ./ramsey_core 7
+
+The six catalogue files in table order are r34_8.g6, r35_13.g6, r36_17.g6,
+r37_22.g6, r38_27.g6.gz and r39_35.g6. Their exhaustiveness and the Ramsey
+thresholds are supplied by the collectors. The earlier simultaneous
+recoloring proof is in Erdos151-continuation.txt and TriangleRepair.lean.
+The desk lead's one-missed-clique normal forms motivated this computation.
+https://users.cecs.anu.edu.au/~bdm/data/ramsey.html
+https://gist.github.com/GMoney4362/7121f6d1b60e7995614033ed1c4a3169
+
+A separate check on explicit large witnesses. We tested whether the
+193-vertex construction can be reduced to 181 vertices of independence
+at most 27, or the 209-vertex construction to 199 vertices of independence
+at most 29, by deleting a union of two cyclic arithmetic progressions.
+Each progression may start anywhere and use its own step; terms may overlap.
+Any successful deletion has to hit every translate of every independent
+set at the original threshold. At 209 its maximum neighborhoods alone
+rule out all 319,526,515 enumerated descriptions with a union-size bound
+of ten. At 193 two verified translation orbits of independent 28-sets
+rule out all 345,074,736 enumerated descriptions with a union-size bound
+of twelve. These are counts of parametrizations, with repetitions.
+Arbitrary deletion sets remain unresolved by this test. The exact replay
+verify_ramsey_progressions.cpp accepts the corresponding authors' DIMACS
+file and checks the cyclic symmetry and the independent-set witnesses.
+https://fabiofurini.github.io/ramsey-number-lower-bounds/results.html

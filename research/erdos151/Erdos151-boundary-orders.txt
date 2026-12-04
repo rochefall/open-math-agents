@@ -1,0 +1,154 @@
+Erdős 151 at the 181- and 194-vertex boundaries
+4 December 2026
+
+Every K4-free graph on at least 180 vertices has an induced triangle-free
+set of size 28. At 193 vertices the guaranteed size rises to 29. These
+statements concern all K4-free graphs, including graphs with isolated
+vertices and bare edges. Every such graph on 206 vertices also has an
+induced triangle-free 30-set, improving the preceding order 209. The earlier corresponding thresholds in this project were 182 and
+195. The numbers here are sufficient orders.
+
+For the original clique-transversal problem, the bound now holds at every
+order through 198 if all ambient bare edges meet a single vertex. It also
+holds with arbitrary ambient bare edges for the regular-template families
+in Erdos151-three-deletions.txt. The all-orders conjecture is open.
+
+1. Finite certificates
+
+Write gamma(G) for the maximum order of an induced triangle-free subgraph.
+Assume gamma≤m and complete G to a maximal K4-free graph on the same
+vertices. Adding edges preserves this assumption. All its degrees are at
+most m because every open neighborhood induces a triangle-free graph. At
+v put d=deg(v), h=e(G[N(v)]), O=n−d−1, x=sum over neighbors s of
+m−deg(s), and M=sum over those s of binom(deg within N(v) of s,2).
+Let J count the edges of G[N(v) intersect N(y)] over the O nonneighbors y.
+
+Two exact host identities cancel the discharges: sum_v x equals
+sum_v d(m−d) by exchanging the order of summation, and sum_v M equals
+sum_v J by counting the same induced diamonds. For a uniformly random
+vertex ordering retain v if its earlier neighbors induce no edge. The
+last vertex of any triangle is excluded, so the retained set is triangle-
+free. If i_a is the number of independent a-sets in N(v), the selection
+probability is
+
+    P(v) = sum_a i_a / ((d+1) binom(d,a)).
+
+For every permitted vertex row the verifier proves, with exact integers,
+
+    n P(v) > m + (4/25)[x−d(m−d)] + (1/50)[M−J_0],
+
+where J_0 is a proved lower bound on the actual J. Summing gives an
+expected set size strictly greater than m. This contradicts gamma≤m.
+
+For ordinary degrees d<m the link-edge constraints, the bound on unique
+blockers, and the independent-set polynomial recurrence with M prescribed
+are those in Erdos151-conditioned-links.txt and Erdos151-exchange-ranges.txt.
+The local edge multiplicity cap used here is 17. If ab has b0 common
+neighbors, those pages are independent in a K4-free graph. Start a disjoint
+independent set with a and choose g−1 more vertices outside the preceding
+closed neighborhoods. There remain at least n−g(m+1) vertices. An
+independent t-set there brings the second set to g+t. Its union with the
+pages is triangle-free, so b0≤m−g−t. At (180,27) take (g,t)=(5,5):
+40 vertices remain and R(4,5)≤32. At (193,28) take (4,7): 77 remain and
+R(4,7)≤73. These loose Ramsey bounds also follow from the standard small
+triangle Ramsey numbers and the Ramsey recurrence.
+
+For d=m let S=N(v), and put K=m²−x−2h−4O. Every outside vertex other than
+v sees a link edge, or it could be added to S. The contact identity in
+mixed_pair_pressure.txt gives K≥0. The earlier unique-blocker bound is
+used together with the two new inequalities
+
+    6J ≥ 20O−m(m+7)+2h−(m+26)K,
+    6J ≥ 20O−m(m+14)+2h−[8+max(m−24,0)]K.
+
+Both hold for m≥18. Their graph-theoretic derivation and independent small
+checks are in mixed_pair_pressure.txt and verify_mixed_pair_pressure.py.
+The main exchange deletes two opposite contacts of a four-contact
+outside vertex. When two such vertices share those contacts, a single
+substitute at one contact can make a three-for-two exchange. The three
+new vertices are all neighbors of that contact, so they cannot form a
+triangle. SafePairExchange.lean formalizes the no-doubling conclusion.
+
+Under these integer bounds, verify_boundary_orders.py uses the established
+coefficient recursion to check both degree classes. The separate runs for
+proper and maximum degree give the following smallest positive margins.
+
+  n    m    d<m minimum         d=m minimum
+  180  27   8/132825            31176/185910725
+  193  28   19/354200           33193/36418200
+
+The verifier admits tuples that may not be realized by any graph. Strict
+positivity at all admitted tuples suffices. Larger host orders follow by
+restricting to any indicated number of vertices. No sampling experiment,
+floating-point fit, or conjectured Ramsey value enters either certificate.
+
+2. From induced sets to clique transversals
+
+Let beta(G) be the largest subset containing neither a triangle nor an
+ambient bare edge. Its complement meets every maximal clique of size at
+least two, so the desired inequality is beta(G)≥H(n). If c vertices cover
+all bare edges, any induced triangle-free subset of the remaining n−c
+vertices is free in the ambient host. The published 193- and 198-vertex
+triangle-free witnesses give H(n)≤28 through 193 and H(n)≤29 through 198.
+The preceding result from Erdos151-diamond-ranges.txt already covers all
+orders through 180 with a bare-edge cover of size two. It follows that
+
+  host order n     sufficient bare-edge cover size
+  through 180      at least the earlier uniform allowance of two
+  181..193         c ≤ n−180
+  194..198         c ≤ n−193
+  206..209         c ≤ n−206
+
+For instance, at n=193 a cover of 13 vertices is allowed. The distinction
+between gamma and beta matters at n=194, where removing a single vertex
+meeting all bare edges leaves the 193 vertices required by the second row
+of the finite certificate.
+
+3. The 206-vertex threshold
+
+The repaired random-order selection in Erdos151-forest-repair.txt adds
+vertices whose earlier obstructions all share an earlier rejected parent.
+These parent edges form a forest, so one bipartition class can be added.
+Counting ways a parent is rejected by another page of a book yields a
+nonnegative local correction C(d)J. The replay sums its exact lower bound
+with the original selection probability and discharges as above using
+4/25 for the degree multiplier and 9/500 for the diamond multiplier. At
+m=29 the book bound 17 follows by four independent deletions including a
+book endpoint, which leave at least 86 vertices and use R(4,8)≤84. The
+lowest certified margin over degrees 14..29 is 64892562583/2574148500000000.
+The finite proof is verify_forest_frontier.py. At maximum degree it uses
+the same two scalar bounds as above and the sharper count when K=0. Its
+proof and independent tests are in the accompanying forest and pair files.
+The 209-vertex witness has independence number at most 30, giving the last
+cover row above. This leaves 199..205 open for the unqualified no-bare
+comparison in this report.
+
+4. Other results on the same root
+
+Erdos151-small-core-31.txt proves that every nonsplitting K4-free graph
+on at least 31 vertices contains a free ten-set, including with arbitrary
+ambient bare edges. Every K4-free graph of maximum degree at most eight
+splits at every order. CoreFiberBalance.lean checks the paired-fiber lemma
+and the marked-neighbor identity. verify_core_31.py checks the remaining
+finite incidence calculation. A separate counting lemma in
+nearly_maximum_defect.txt sharpens the contact budget for every induced
+triangle-free set one vertex short of maximum.
+
+Erdos151-three-deletions.txt gives an all-order result for hosts containing
+any r-regular triangle-free template with three vertices deleted. It
+applies even with arbitrary added edges on the surviving template vertices.
+Erdos151-ramsey-jumps.txt checks the desk lead's forced-triangle question
+against complete Ramsey graph catalogues and gives a general gap criterion.
+RamseyJump.lean verifies the minimum-degree lemma and the four-spoke
+coloring extension underlying these arguments. Erdos151-forest-repair.txt
+gives an independently checked random-order improvement for future bounds.
+
+The finite thresholds and the graph arguments are written proofs with
+exact replays. The Lean files check the stated lemmas. The unrestricted
+K4-free root has not been submitted as solved.
+
+Primary sources
+The constructions used for the numerical H bounds are on the authors' page.
+https://fabiofurini.github.io/ramsey-number-lower-bounds/results.html
+The exact root statement and desk are on Left to Solve.
+https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four

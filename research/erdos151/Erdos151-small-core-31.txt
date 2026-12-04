@@ -1,0 +1,257 @@
+A ten-vertex free set in every nonsplitting K4-free graph of order at least 31
+
+A graph is nonsplitting when every edge two-coloring has a monochromatic
+triangle. A free set contains no triangle and no bare edge, where bare
+means lying in no triangle of the ambient graph. Write β for its maximum
+size. This proves β≥10 in the stated range, improving the previous 33
+threshold. The following structural conclusions hold at arbitrary order:
+
+* Every K4-free graph of maximum degree at most eight splits.
+* In an edge-minimal nonsplitting K4-free graph, every endpoint of a
+  t-page edge has degree at least t+4. For 4≤t≤6 at least one endpoint
+  has degree at least t+5. In particular a critical graph of maximum
+  degree at most ten has no book larger than five.
+* An inclusion-minimal such graph of maximum degree nine has maximum
+  book size exactly four and at least two vertices of degree nine.
+
+Here an edge has t pages when its endpoints have t common neighbors.
+
+1. Rooted links at a large book
+
+Choose an inclusion-minimal nonsplitting subgraph C without isolated
+vertices. By Bikov and Nenov, Theorem 2.5 and Remark 2.6, its minimum
+degree is at least eight. Every edge of C lies in at least two triangles
+of C. If it lay in one, a splitting after its deletion could give that
+edge a color opposite either other edge of the triangle. If it lay
+in none, either color would work. The degree-three book theorem
+(Erdos151-book-three.txt) forces some edge to have at least four pages.
+https://ajc.maths.uq.edu.au/pdf/77/ajc_v77_p035.pdf#page=4
+
+At v∈C let H denote the graph induced by its neighbors in C. This link
+is triangle-free with minimum degree at least two. Call it hard when some
+coloring of E(H) cannot be extended to its incident spokes at v with
+every triangle through v split. Every core link is hard, since a
+splitting of C−v would otherwise extend. Bikov previously classified
+the seven possible unrooted hard eight-vertex links in Theorem 8.2.
+Here the computation checks the restoration property around a distinguished
+neighbor and also handles degree nine.
+https://arxiv.org/html/1604.03716#S8
+
+Fix a vertex u of H with t neighbors, the pages of edge vu. They form
+an independent set in H. The other d−1−t vertices of H are private,
+where d=deg_C(v). In any coloring of the rim, if the private graph has at most
+one edge, give all private spokes and the root spoke the same color, and
+all page spokes the opposite color. Choose the first color opposite the
+rim on that private edge if present. This extends every rim assignment.
+Consequently a hard link needs at least three private vertices, proving
+d≥t+4 for every t.
+
+If there are exactly three private vertices, they must form a path a-b-c:
+at least two private edges are needed and a triangle is forbidden. Each
+page has a private neighbor because its full link degree is at least two.
+A page seeing b sees neither a nor c, hence is a leaf after puncturing
+the link at u. Call its class A. Every remaining page, class B, sees a
+nonempty subset of {a,c}. The punctured link is bipartite, with A and B
+on opposite shores. Both classes have at least two pages. Indeed, if one
+contains at most one, properly color the punctured spokes by their
+bipartition and give the root the opposite color to the majority page
+class. Only a singleton minority page could make an unsplit root-page
+constraint. Flip all spoke colors, including the root, if necessary to
+oppose that one edge's fixed rim. Thus the link would be adaptable.
+At d=8,t=4 each class has exactly two members and b has degree 2+2=4
+in the link, giving a second four-page edge at the core vertex.
+
+For the restoration step, take the private-path punctured link with
+base bits b(x). Write spoke(x)=b(x) xor a(x). Every fixed rim color forbids
+one of (a(x),a(y))=(1,0),(0,1), so it orients xy and requires a(x)≤a(y)
+in that orientation. For any pair of pages there exists a common spoke color
+that those pages can both receive. For pages on the same shore take
+constant a. For pages on opposite shores try each common color: they
+require opposite a values, and switching colors reverses the demand.
+Both demands could fail only if there were directed paths both ways.
+Disconnectedness or a separating bridge precludes this. If there is no
+path from a demanded 1 to a demanded 0, assign 1 on the forward closure
+of the former and 0 elsewhere. This also covers a single prescribed page.
+
+Suppose edge vu has four or five pages and both endpoint degrees equal
+t+4. Both punctured links are bipartite by the private-path argument.
+The smaller page shore of either has at most two members. Use the other
+punctured link to give these pages a common spoke color a for its
+actual rim labeling. Use a proper bipartition of the first punctured
+link as its spoke colors and flip it to give all remaining pages color a.
+Give vu color 1−a. Every page triangle splits, as do all other triangles
+involving u or v. Any splitting of C−{u,v} thus extends, a contradiction.
+For six pages the conclusion still holds. Use the four cells of the
+A/B page partitions at both ends. If a cell is empty, properly color
+both punctured links and flip their bits independently to make that cell
+the intersection of the two page classes bearing the spine color. If
+all cells are nonempty, a single shore at one end containing at most
+one A-page of the other end suffices. At that other end, all pages of
+this shore except possibly one lie in B and have the same base bit. If
+the remaining A-page exists, its leaf edge separates it from the entire
+B set. In any orientation the two opposite reachability directions
+between this leaf and the set cannot both exist across that edge.
+One of the two common colors therefore works by the same forward-closure
+argument. If no such shore exists at either end, the three cells
+A_u∩A_v, A_u∩B_v, B_u∩A_v each have at least two pages; the fourth
+cell is nonempty, requiring at least seven pages. This proves the
+claimed strengthening through six pages.
+
+Seven pages are sharp for restoration against every fixed exterior
+coloring. Here is a 15-vertex example. Use endpoints u,v, seven
+common pages, and at each endpoint three private neighbors inducing
+a path a-b-c (and a'-b'-c' on the other side). Give rim ab and a'b'
+color 0; give bc and b'c' color 1. For s=0 let x_s=a, and for s=1
+let x_s=c, with matching primed notation. At each s create three new
+pages with respective private-neighbor pairs (b,b'), (b,x'_s) and
+(x_s,b'). Give their two page-private rim edges color 1−s. The
+seventh page sees a,a',c,c', with its two a edges colored 1 and its
+two c edges colored 0. Include the spine, both spokes to every page,
+the private spokes on their respective sides, and only the listed
+rim edges. Both punctured links and the entire exterior are triangle-free;
+the host is K4-free, since every single-center neighborhood is
+triangle-free and no pair of pages is adjacent.
+
+If the spine has color s, each private path's rim edge bearing s
+requires a spoke of color 1−s at one of its two ends. The chosen
+left-right pair lies in {b,x_s} × {b',x'_s}. For all four choices
+one of the pages sees both selected vertices via rims of color 1−s.
+Both its spokes must therefore have color s, giving a monochromatic
+page triangle. No extension of this fixed exterior labeling exists.
+The graph itself splits by giving all exterior edges and the spine
+color 0 and all other spokes color 1. Thus the example proves sharpness
+for universal restoration, not existence of a critical graph at equality.
+
+The independent standard-library verifier verify_small_book_links.py
+checks the four/five-page local properties directly. It enumerates
+private graphs and sorted nonempty independent page-neighbor types,
+and then all relevant rim colorings via the sets of surviving spoke
+words. At d=8,t=4 it finds 12 hard cases among 246 labeled-private
+representatives; at d=9,t=5 it finds 36 among 597. No hard larger
+ports occur. This check provides a second verification of the local
+structural ingredient needed at order 31.
+
+In particular an eight-regular critical graph cannot exist: its
+mandatory book has size exactly four, and both ends have degree eight.
+This proves the maximum-degree-eight assertion. In a critical graph
+of maximum degree nine all books have at most four pages, by the
+five-page statement and the nonexistence of hard larger ports. Choose
+one four-page edge. If both ends have degree nine we have two such
+vertices. Otherwise an eight-valent endpoint has two distinct neighbors
+that make four-page edges, and both must have degree nine.
+
+2. The protected matching estimate
+
+Fix a K4-free graph on w vertices with f distinguished bare edges forming
+a matching. A set is admissible if it contains no triangle or distinguished
+edge. To contradict maximum admissible size m, saturate as in
+MatchingPressure.txt, keeping distinguished edges bare. The maximum degree
+is at most m because all neighborhoods are admissible. Use the notation
+d=deg(v), b∈{0,1} the distinguished degree of v, D=d−b, e the number
+of edges of its link, k=m−d. Put J_v equal to the number of matched
+neighbors other than the mate of v. The D neighbors counted as candidates
+use distinct matching edges: two neighbors cannot be matched to each
+other because their edge would have common neighbor v. Hence
+
+    J≤min(D,f−b),       Σ_v [J_v−b(v)(d(v)−1)]=0.
+
+For the identity, sum matched neighbor counts over v to get Σ_v b(v)d(v),
+and subtract Σ_v b(v) to exclude own mates. In the two local contact
+bounds from MatchingPressure.txt and Erdos151-nonsplitting-33.txt use J
+in place of the upper bound min(D,f−b), since each distinguished edge
+into the link has its endpoint among those J vertices. Dropping the
+nonnegative sum of degree deficits gives, with U(t)=t(t+1)/2,
+
+  Z=min(w−d−1,b(m−1),b(U(k+1)−1)),
+  T_g=max{2x+4g+U(k+2−x−g)−1 : 0≤x≤k+1−g}, g∈{0,1},
+  2e≤d(m+1)−2(w−1)+J+Z,
+  4e≤2[dm−4(w−d)−(d−4)+J+3Z]+D T_0+J max(0,T_1−T_0),
+  4e≤D².
+
+The last inequality is Mantel's. U is the elementary Ramsey bound.
+For the marginal probability lower bound P use the same antithetic
+priorities as in Erdos151-core-bridge.txt, through independent triples.
+If 2e=aD+b' with 0≤b'<D, the wedge count is at least
+(D−b')binom(a,2)+b'binom(a+1,2), by balancing the D degrees. The
+independent triple count is exactly binom(D,3)−(D−2)e+wedges, since
+there are no triangles. The other coefficients are 1,D,binom(D,2)−e.
+
+For exact f, compute the minimum of wP−m+λ[J−b(d−1)] separately for
+b=0 and b=1 over the feasible local rows. Weight these minima by
+w−2f and 2f. A strictly positive total implies positive expected
+admissible size in excess of m, by the zero-sum identity. A missing
+class of rows with nonzero multiplicity likewise disproves the assumed
+counterexample. The solver checks smaller f as well so it can return
+guarantees for at most f protected edges. No improvement from failure
+of a sufficient local test is assumed.
+
+3. Using the exterior of the core
+
+Assume now that G has at least 31 vertices, is nonsplitting, and β≤9.
+Then Δ(G)≤9. For c=|C|≥30 the previous three-row matching argument in
+Erdos151-core-bridge.txt gives a free ten-set on core vertices alone.
+For c≤20, eight core neighbors of one vertex meet at most eight exterior
+vertices, since each spends eight incidences within C. Three exterior
+nonneighbors remain; a nonbare pair among them extends the eight-set.
+
+For 21≤c≤29 select any h=31−c exterior vertices. Each core vertex
+touches at most one exterior vertex, so the h core-neighbor sets are
+disjoint; call these sets fibers. Write their sizes as q_i. Let F be
+the matching of ambient bare core edges. Section 1 forces two core
+vertices to spend all nine incidences inside C. Counting the remaining
+spare incidences gives Σq_i+2|F|≤c−2. Put f=floor((c−2−Σq_i)/2).
+
+Write A(x)=1_{x≥1}+1_{x≥3}+1_{x≥6}. In any induced subgraph of x≤10
+vertices there is an ambient-free set of size at least A(x). Indeed
+an edge-minimal nonsplitting subgraph here would have minimum degree
+eight, impossible by the K4-free Turán bound. Thus the edges split, and
+one color together with the ambient bare edges gives a triangle-free
+comparison. Apply R(3,2)=3 or R(3,3)=6. The same A bounds independence
+in every triangle-free graph of order at most ten.
+
+First test j=0,1,2,3. Pick a free j-set among the respectively 0,1,3,6
+lightest exterior vertices. The sum of the j largest of those crossing
+degrees bounds the number of core vertices to delete. On the remaining
+core vertices use Section 2 on the inherited matching to seek a free
+set of size 10−j. This proves the result whenever the residual test passes.
+
+Otherwise classify each crossing by whether its edge is supported in the
+original G. In a fiber of size q let s be the number of supported crossing
+edges. Their triangle witnesses lie in the same core fiber: the core
+endpoint already has its unique exterior neighbor. Thus s=0 or s≥2.
+The other q−s vertices are isolated in the ambient graph on the fiber.
+The graph on the s supported contacts is triangle-free and contains an
+independent set of size A(s). To adjoin its exterior center it is enough
+to delete q−A(s) members of its fiber, retaining an independent subset
+of the supported contacts. There is no triangle using two new exterior
+vertices and a core vertex because fibers are disjoint. Sort these
+reduced costs and repeat the preceding lightest-selection test.
+
+There is one more choice. The fiber has an independent subset of size
+q−s+A(s). Take such subsets from the two fibers with the highest scores.
+Their union is triangle-free. Every member already spends its spare
+incidence on its unique exterior neighbor, so no internal protected
+edge touches it. A free set from the other h−2 exterior vertices
+adjoins without contact. This gives at least the sum of the two highest
+scores plus A(h−2).
+
+The exact-rational standard-library verifier verify_core_31.py generates
+all sorted integer crossing profiles, and all supported counts when a
+refinement is needed. It verifies every branch. The columns count direct
+profiles, profiles needing supported counts, support refinements resolved
+by reduced deletion cost, and support refinements using two fibers.
+
+     c      direct    refined   reduced cost   two fibers
+    21        1616       0             0          0
+    22        1872       0             0          0
+    23        2032       0             0          0
+    24        2008       0             0          0
+    25        1723       1           167          1
+    26        1200       4          1580          6
+    27         615       7          1997         33
+    28         219       0             0          0
+    29          55       0             0          0
+
+This proves the order-31 statement for every larger order as well,
+since selecting h exterior vertices did not require exhausting them.
+Both verifiers run without graph catalogs or third-party libraries.

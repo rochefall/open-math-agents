@@ -1,0 +1,219 @@
+Opposite endpoints of two blockers
+
+Let S be a maximum induced triangle-free vertex set of a K4-free graph.
+Write m=|S| and d_s=|N(s)∩S|. A regular page has four neighbors in S
+inducing exactly two disjoint edges. Call endpoints from different edges
+opposite. Let L_s count the regular pages using s. The statements also
+hold if only an arbitrarily chosen subset of outside vertices is counted.
+
+A substitute at s is an outside vertex y adjacent to s whose old blockers
+(edges induced by N(y)∩S) all contain s. Write F for the old neighbors
+of y outside the closed neighborhood of s. It is independent because
+an edge inside F would be an uncovered blocker. Let f_{s,y} count the
+regular pages using s which are adjacent to y. Then
+
+  2 L_s ≤ m−1−d_s+|F|+f_{s,y}.                                      (1)
+
+If s has two distinct substitutes y,y' with remote sets F,F', then
+
+  2 L_s ≤ m−1−d_s+3|F△F'|+|F∩F'|.                                  (2)
+
+Both bounds follow from the same deletion. Suppose regular pages w,W
+have the opposite pair s,t. After deleting s,t, neither can create a
+triangle with any pair of remaining old vertices. A common surviving old
+neighbor of w,W is adjacent to s or t, so w,W cannot themselves be
+adjacent if they have one, by K4-freeness. Thus w,W cannot participate
+in an old-new-new triangle together. Similarly y and w (or y and W)
+cannot contribute such a triangle through a surviving neighbor of s.
+If neither page sees any member of F surviving the deletion, the
+larger set obtained by inserting w,W,y can fail only if w,W,y form
+a triangle. Therefore each repeated pair s,t in any such family occurs
+exactly twice and both pages neighbor y: three pairwise-adjacent pages
+would form a triangle in N(s).
+
+For (1), segregate the pages meeting F. Their opposite edge meets F at
+most once because F is independent; the other end of the s-edge
+neighbors s and is outside F. If that meeting point is t, the deletion
+s,t makes y safe with all pages in its group. A group of size k therefore
+satisfies 2k ≤ 2 + (# of its members adjacent to y), also if k≤1.
+Over the remaining pages, count occurrences of their opposite endpoints.
+There are m−1−d_s−|F| options. Repeated endpoints occur twice and consume
+two occurrences on pages adjacent to y. Each such page has two opposite
+endpoints, so the number of repeated endpoints is at most the number of
+these pages adjacent to y. Summing both groups proves (1).
+
+For (2), y and y' are adjacent: otherwise both could replace s. A
+repeated opposite endpoint among pages missing F∪F' would force both
+substitutes to neighbor both pages, making a K4 with s. Each t∈F∩F'
+can occur on at most one page with s: the opposite edge cannot meet
+either independent remote set a second time, so both substitutes work
+for this deletion too. If t belongs to just one remote set, that
+substitute bounds its group by two pages. Hence 2L_s is at most
+m−1−d_s−|F∪F'| + 2|F∩F'| + 4|F△F'|. This is (2).
+Finally the two substitutes must share some member of F∩F': inserting
+both after deleting s can fail only through a shared old neighbor,
+and if that neighbor were adjacent to s it would form a K4. Consequently
+if both remote sets have sizes 1+a and 1+b, then (2) implies
+2L_s ≤ m−d_s+3a+3b.
+
+A finite aggregate
+
+Suppose now S=N(v) has size m, so its vertices have degree at most m
+in the host. Count all O other outside vertices, omitting v. Let U
+count those with just one blocker, J the total blocker incidences, and
+E=J−(2O−U). Let e be the size of the old edge set, and x=Σ_s(m−deg(s)).
+Let Q be the graph of the U distinct unique blocker edges. If several
+vertices could each replace the same root s, they form a clique with s,
+so Q has maximum degree two. A closed substitute (F empty) excludes
+any second substitute at its root. Thus the p clean pages (only two
+old contacts) have disjoint bases which are isolated Q-edges. The r
+three-contact nonunique pages form two-edge paths in S with distinct
+closed centers, all Q-isolated. Every nonclean unique page has at least
+three contacts. If X is the number with at least four, let A be their
+total count of contacts beyond three, so A≥X. Write b=U−p, w for the
+number of nonclean path components, H for the Q-isolates without a
+closed center, and j=H+w. Hence m=2p+b+r+j. Write t for the number of
+four-contact two-blocker pages having intersecting blockers, so they are
+substitutes with exactly one remote at their common center. They can use
+only the 2w otherwise singly occupied endpoints (once each) or H uncovered
+roots (twice each); in particular t≤2j.
+
+Set K=m²−x−2e−4O. From summing the outside contacts at baseline 4,
+the total of contact excess above 3 for nonclean unique pages and
+above 4 for nonunique pages other than the r anchors is K−j. In
+particular the sum of all outside contacts at nonregular sites is at most
+
+  2p+3r+3b +5(K−j)−4A +4t+4E.                                    (3)
+
+Indeed the large nonunique sites collectively have at most
+5(K−j−A) contacts. The remaining four-contact nonregular sites besides
+the t have at least three blockers and each costs a unit of E.
+
+Apply (1) to clean endpoints and closed centers (F empty), and to every
+nonclean path endpoint with its single unique substitute. Apply (2)
+to each internal nonclean Q-vertex. The nonclean roots number b+w.
+Their remote allowances total at most b+w+6A: each incident extra
+contact of a unique page costs at most three at each of its two
+endpoints. The f-terms sum to at most p(m−2)+r(m−3)+2w(m−3).
+A regular page adjacent to a clean leaf cannot use both its two endpoints,
+because the leaf and page would share the old edge. Other bounds are the
+outside degree capacities of the selected substitutes. At each charged
+root one has L_s=m−1−d_s−(m−deg(s))−(# adjacent nonregular sites).
+Sum the inequalities and use Σd_s≤2e, the total deficit x, and (3).
+This proves
+
+  8E ≥ (m−4)p−4r+(m−8)b−(m−4)w−2e−2x−10(K−j)+2X−8t.             (4)
+
+For m≥18 the final penalty −8t can be replaced by −6H. Include all t
+pages as root substitutes in the summation just performed. At a nonclean
+Q-path endpoint that receives such a page, (2) removes a former f-term
+bounded by m−3, covering its penalty 8. At an uncovered vertex with
+one such page, the newly charged root contributes at least 2 after
+accounting for the single remote and its f-bound m−4. Thus its net
+cost is at most 6. With two pages at that vertex, (2) adds at least
+m−2, covering the penalty 16. The earlier allowance 6A already pays
+for any exceptional remote of an old endpoint promoted in this count.
+
+For a shape-independent corollary, use t≤2j, r=m−U−p−j, w≤j≤K in (4):
+
+  8E ≥ (m−4)U−4m−2e−2x−(m+8)K, for m≥4.
+
+All these estimates describe maximum open neighborhoods; the local
+statements (1) and (2) themselves hold for arbitrary maximum induced
+triangle-free sets.
+
+An occupancy bound for opposite pairs
+
+The estimates in this section dominate (4) at the order-181 boundary.
+For a fixed old nonedge st, at most two regular pages use s,t as opposites.
+In fact after deleting s,t, no pair of those pages can create a triangle
+with an old vertex, by the common-neighbor K4 argument above. Any three
+such pages themselves lie in the triangle-free neighborhood of s. They
+would therefore all enter at once, increasing |S|.
+
+Choose any available substitutes at the old roots. For an occurrence of
+an opposite pair s,t in a regular page w, call the occurrence safe at a
+substitute y of s when w contains no member of F_y surviving deletion
+of s,t. Such y is individually compatible with w after that deletion.
+At a root with one selected substitute there are at most 2|F_y| unsafe
+occurrences: if w contains a remote z, it lies on the opposite edge and
+makes only the pairing with the other endpoint of that edge unsafe. There
+are at most two pages per opposite pair s,z. At a root with two substitutes
+there are at most 2|F△F'|+|F∩F'| unsafe occurrences for both together.
+A common remote z has at most one associated page by the proof of (2);
+each occurrence unsafe for either substitute can be assigned to the
+distinct opposite endpoint which causes its failure. The latter allowance
+is at most 1+2a+2b for remote sets of sizes 1+a and 1+b. It is zero for
+a root having a single closed substitute.
+
+A doubled opposite pair s,t for which both pages are safe at all selected
+substitutes is impossible as soon as s and t together carry at least two
+distinct substitutes. Two at the same root give the K4 argument in (2).
+Otherwise take y_s and y_t, one at each endpoint. The three pages w,W,y_s
+would enlarge S after deleting s,t unless they form a triangle, and the
+same holds for w,W,y_t. The two substitutes must therefore be nonadjacent,
+since their adjacency would create a K4. But now w,y_s,y_t can enter
+together after the deletion. They have all old blockers covered; the
+pairs involving w are safe; and the two substitutes are nonadjacent.
+Substitutes at opposite old roots cannot be the same vertex, as its
+nonempty blockers would then have to include the edge st.
+
+Consequently, if h old vertices have no selected substitute, I have two,
+and the others one, then
+
+  4L ≤ binom(m,2)−e + h(2m−h−1)/2 − hI
+                      + sum of the root allowances for unsafe occurrences. (5)
+
+Indeed the first term bounds distinct opposite pairs; their endpoints
+are nonadjacent in S. Every repetition either costs an unsafe occurrence
+or it uses an empty root against an empty/single root. The exact count of
+unordered pairs of that last sort, before requiring nonadjacency, is
+h(2m−h−1)/2−hI. The inequalities are valid for arbitrary maximum S,
+without host degree assumptions.
+
+For a short sharp-in-form consequence suppose K=0. Then all old vertices
+carry a clean endpoint substitute or a three-contact closed substitute.
+This follows from the existing ordinary-cycle exchange: j=A=0 forces
+no nonclean component. There are p clean pages and r closed three-contact
+pages, with 2p+r=m. Every other counted page has four contacts. None has
+two blockers sharing a center, as all roots already have a closed
+substitute. No pair can double, giving L≤floor((binom(m,2)−e)/4).
+Counting the pages with at least three blockers yields
+
+  J ≥ 3O−m−floor((binom(m,2)−e)/4).                                  (6)
+
+This also holds for any chosen set of outside vertices with contact
+slack zero. At (m,O,e)=(27,153,58) it gives 359.
+
+Here is the complete small-K computation without component-word tables.
+Select all Q substitutes and the closed three-contact substitutes.
+Also select all t four-contact P3 substitutes. Denote by a the number of
+these at singly occupied nonclean Q endpoints. Among originally H empty
+vertices let c,d receive respectively one or two. Thus
+t=a+c+2d, h=H−c−d, I=b−w+a+d. The total unsafe allowance in (5)
+is at most
+
+  b+3w+4A−a+2c+d.
+
+Before promotion there are b−w doubly occupied Q roots (cost one each)
+and 2w singly occupied Q endpoints (cost two). The extra remote
+allowances of exceptional pages cost at most 4A across their endpoints.
+A P3 substitute, having a single remote, changes a singly occupied
+nonclean endpoint's baseline cost from two to one. New single/double
+roots cost two/one. Closed roots contribute zero.
+
+On the other hand L≥O−U−r−(K−j−A)−t−E. In (5) the A terms cancel.
+After fixing h there are H−h=c+d promoted old isolates, and minimizing
+over the unknown a,d requires minimizing (h−3)(a+d), with
+0≤a≤2w and 0≤d≤H−h. In conclusion
+
+  4E ≥ 4(O−U−r−K+j) − binom(m,2)+e−b−3w
+       + min over 0≤h≤H of
+         [−h(2m−h−1)/2+h(b−w)−6(H−h)+min(0,h−3)(2w+H−h)].        (7)
+
+The shape-independent verifier enumerates p,b,r,w,H,X under the
+previous necessary constraints 2p+b+r+j=m, w+H=j≤K, X≤K−j,
+w≤b and b≤4X+3w+5H. This gives valid relaxed lower bounds even
+when an enumerated tuple has no actual component realization. At n=181,
+m=27 and near-zero deficit, K=0,1,2,3,4,5 give J at least
+359,349,341,336,329,324 respectively.

@@ -1,0 +1,154 @@
+import Mathlib.Combinatorics.SimpleGraph.Clique
+import Mathlib.Tactic
+
+/-! The strict directed-pair exchange for maximum induced triangle-free sets. -/
+
+namespace Erdos151.SafePairExchange
+
+open Finset SimpleGraph
+open scoped Classical
+
+variable {V : Type*} [DecidableEq V]
+
+/-- An outside page sees both roots. Deleting them covers all its old
+blockers, and every surviving contact is a neighbor of a root. -/
+structure Admissible (G : SimpleGraph V) (S : Finset V) (s t p : V) : Prop where
+  outside : p ∉ S
+  first : G.Adj s p
+  second : G.Adj t p
+  cover : ∀ a ∈ S \ {s,t}, ∀ b ∈ S \ {s,t}, G.Adj p a → G.Adj p b → ¬ G.Adj a b
+  dominate : ∀ a ∈ S \ {s,t}, G.Adj p a → G.Adj s a ∨ G.Adj t a
+
+/-- A page is safe for a substitute at the first root when each
+surviving contact shared with that substitute neighbors the root. -/
+def SafeAt (G : SimpleGraph V) (S : Finset V) (s t y p : V) : Prop :=
+  ∀ a ∈ S \ {s,t}, G.Adj y a → G.Adj p a → G.Adj s a
+
+private theorem free_three_iff (G : SimpleGraph V) (U : Finset V) :
+    G.CliqueFreeOn (U : Set V) 3 ↔
+      ∀ a ∈ U, ∀ b ∈ U, ∀ c ∈ U, G.Adj a b → G.Adj a c → ¬ G.Adj b c := by
+  classical
+  constructor
+  · intro free a ha b hb c hc ab ac bc
+    apply free (t := {a,b,c}) ?_ (is3Clique_triple_iff.mpr ⟨ab,ac,bc⟩)
+    simp only [coe_insert, coe_singleton, Set.insert_subset_iff, Set.singleton_subset_iff]
+    exact ⟨ha,hb,hc⟩
+  · intro no t inside tri
+    obtain ⟨a,b,c,ab,ac,bc,rfl⟩ := is3Clique_iff.mp tri
+    exact no a (inside (by simp)) b (inside (by simp)) c (inside (by simp)) ab ac bc
+
+private theorem no_link_triangle {G : SimpleGraph V} (four : G.CliqueFree 4)
+    {r a b c : V} (ra : G.Adj r a) (rb : G.Adj r b) (rc : G.Adj r c)
+    (ab : G.Adj a b) (ac : G.Adj a c) : ¬ G.Adj b c := by
+  classical
+  have all : G.CliqueFreeOn Set.univ (3 + 1) := fun _ _ => four _
+  have link : G.CliqueFreeOn (G.neighborSet r) 3 := by
+    simpa using (CliqueFreeOn.of_succ G all (Set.mem_univ r))
+  intro bc
+  apply link (t := {a,b,c}) ?_ (is3Clique_triple_iff.mpr ⟨ab,ac,bc⟩)
+  simp only [coe_insert, coe_singleton, Set.insert_subset_iff, Set.singleton_subset_iff]
+  exact ⟨ra,rb,rc⟩
+
+private theorem free_union {G : SimpleGraph V} {O P : Finset V}
+    (old : G.CliqueFreeOn (O : Set V) 3) (pages : G.CliqueFreeOn (P : Set V) 3)
+    (twoOld : ∀ p ∈ P, ∀ a ∈ O, ∀ b ∈ O, G.Adj p a → G.Adj p b → ¬ G.Adj a b)
+    (twoNew : ∀ x ∈ O, ∀ p ∈ P, ∀ q ∈ P, G.Adj x p → G.Adj x q → ¬ G.Adj p q) :
+    G.CliqueFreeOn ((O ∪ P : Finset V) : Set V) 3 := by
+  apply (free_three_iff G _).mpr
+  intro a ha b hb c hc ab ac bc
+  rcases mem_union.mp ha with ao | ap <;>
+    rcases mem_union.mp hb with bo | bp <;>
+    rcases mem_union.mp hc with co | cp
+  · exact (free_three_iff G _).mp old _ ao _ bo _ co ab ac bc
+  · exact twoOld _ cp _ ao _ bo ac.symm bc.symm ab
+  · exact twoOld _ bp _ ao _ co ab.symm bc ac
+  · exact twoNew _ ao _ bp _ cp ab ac bc
+  · exact twoOld _ ap _ bo _ co ab ac bc
+  · exact twoNew _ bo _ ap _ cp ab.symm bc ac
+  · exact twoNew _ co _ ap _ bp ac.symm bc.symm ab
+  · exact (free_three_iff G _).mp pages _ ap _ bp _ cp ab ac bc
+
+/-- At a maximum induced triangle-free set, at most one admissible page
+distinct from a given substitute can use a directed pair safely. -/
+theorem no_doubling {G : SimpleGraph V} (four : G.CliqueFree 4)
+    (S : Finset V) {s t y u v : V} (hs : s ∈ S) (ht : t ∈ S) (hst : s ≠ t)
+    (old : G.CliqueFreeOn (S : Set V) 3)
+    (maximum : ∀ T : Finset V, G.CliqueFreeOn (T : Set V) 3 → T.card ≤ S.card)
+    (yo : y ∉ S) (sy : G.Adj s y)
+    (substitute : G.CliqueFreeOn ((insert y (S.erase s) : Finset V) : Set V) 3)
+    (au : Admissible G S s t u) (av : Admissible G S s t v)
+    (yu : y ≠ u) (yv : y ≠ v)
+    (su : SafeAt G S s t y u) (sv : SafeAt G S s t y v) :
+    u = v := by
+  classical
+  by_contra uv
+  let O := S \ {s,t}
+  let P : Finset V := {y,u,v}
+  have casesP {p : V} (hp : p ∈ P) : p=y ∨ p=u ∨ p=v := by
+    simpa [P] using hp
+  have as_page {p : V} (hp : p ∈ P) (hpy : p ≠ y) : Admissible G S s t p := by
+    rcases casesP hp with rfl | rfl | rfl
+    · exact (hpy rfl).elim
+    · exact au
+    · exact av
+  have near {p : V} (hp : p ∈ P) : G.Adj s p := by
+    rcases casesP hp with rfl | rfl | rfl
+    · exact sy
+    · exact au.first
+    · exact av.first
+  have os : O ⊆ S := sdiff_subset
+  have erase_sub {x : V} (hx : x ∈ O) : x ∈ insert y (S.erase s) := by
+    apply mem_insert_of_mem
+    refine mem_erase.mpr ⟨?_,os hx⟩
+    intro heq
+    exact (mem_sdiff.mp hx).2 (by simp [heq])
+  have common {x p : V} (hx : x ∈ O) (hp : p ∈ P) (hpy : p ≠ y)
+      (xy : G.Adj x y) (xp : G.Adj x p) : G.Adj s x := by
+    rcases casesP hp with rfl | rfl | rfl
+    · exact (hpy rfl).elim
+    · exact su x hx xy.symm xp.symm
+    · exact sv x hx xy.symm xp.symm
+  have union_free : G.CliqueFreeOn ((O ∪ P : Finset V) : Set V) 3 := by
+    apply free_union (CliqueFreeOn.subset G (show (O : Set V) ⊆ S from os) old)
+    · apply (free_three_iff G _).mpr
+      intro a ha b hb c hc
+      exact no_link_triangle four (near ha) (near hb) (near hc)
+    · intro p hp a ha b hb pa pb
+      by_cases py : p = y
+      · subst p
+        exact (free_three_iff G _).mp substitute _ (mem_insert_self _ _) _
+          (erase_sub ha) _ (erase_sub hb) pa pb
+      · exact (as_page hp py).cover a ha b hb pa pb
+    · intro x hx p hp q hq xp xq pq
+      by_cases sx : G.Adj s x
+      · exact no_link_triangle four sx (near hp) (near hq) xp xq pq
+      have py : p ≠ y := by
+        rintro rfl
+        exact sx (common hx hq pq.ne.symm xp xq)
+      have qy : q ≠ y := by
+        rintro rfl
+        exact sx (common hx hp pq.ne xq xp)
+      have tx := ((as_page hp py).dominate x hx xp.symm).resolve_left sx
+      exact no_link_triangle four tx (as_page hp py).second (as_page hq qy).second xp xq pq
+  have dis : Disjoint O P := by
+    apply Finset.disjoint_left.mpr
+    intro p ho hp
+    rcases casesP hp with rfl | rfl | rfl
+    · exact yo (os ho)
+    · exact au.outside (os ho)
+    · exact av.outside (os ho)
+  have larger := maximum _ union_free
+  rw [card_union_of_disjoint dis] at larger
+  have hp : P.card = 3 := card_triple_eq_three_iff.mpr ⟨yu,yv,uv⟩
+  have inside : ({s,t} : Finset V) ⊆ S := by
+    intro a ha
+    rcases mem_insert.mp ha with rfl | hat
+    · exact hs
+    · simpa [mem_singleton.mp hat] using ht
+  have deleted : O.card + ({s,t} : Finset V).card = S.card := card_sdiff_add_card_eq_card inside
+  rw [card_pair hst] at deleted
+  omega
+
+#print axioms no_doubling
+
+end Erdos151.SafePairExchange
