@@ -1,0 +1,88 @@
+A deletion bound for K4-free graphs whose edges cannot split their triangles
+
+Call G nonsplitting if every red/blue edge coloring produces a monochromatic
+triangle. In any such K4-free graph the following orders force a free set
+of size m+1. A free set avoids triangles and ambient bare edges.
+
+        m      9    10    11    12    13    14    15
+        n     33    45    55    65    76    87    99
+
+Every column applies to all larger orders. These are sufficient orders.
+The low-order core proof and its refinement give the m=9 base case.
+
+Let C be an inclusion-minimal nonsplitting subgraph without isolated vertices.
+Every core edge is supported inside C. The order of C is at least 21 and
+its minimum degree is at least 8 by Bikov and Nenov, Theorems 1.2 and 2.5.
+The four-page book criterion gives an edge vu of C with at least four pages
+in C: a K4-free graph all of whose edges have at most three common neighbors
+splits. The criterion is proved in Erdos151-book-three.txt using Corollary
+6.2 of Choi, Kwon and Park. Full references are below.
+
+Argue by contradiction that β(G)≤m, so all degrees are at most m since every
+neighborhood is free. Write c for the core order. Choose any eight core
+neighbors of one core vertex. They form a free set, and have at most
+8(m−8) neighbors outside the core. In the anticomplete exterior we can
+adjoin a free set of size j=m−7 whenever that part has at least R(3,j)
+vertices for 2≤j≤8. Indeed a splitting comparison yields such a set by
+Ramsey's theorem, and a nonsplitting graph contains an eight-vertex free
+core neighborhood. Freeness in this induced part implies freeness in G.
+We may therefore assume
+  c ≥ max(21,n−8(m−8)−R(3,m−7)+1).
+Using an upper bound for the Ramsey number on the right still suffices.
+
+Pick the book edge vu of C. Keep all common neighbors of u,v in G, delete
+v and all its other neighbors, including u. This deletes at most m−3
+vertices. Let z be the number of deleted core vertices. Then 2≤z≤m−3.
+The surviving neighbors of v are independent and their edges to v are all
+supported by u, so any free set among the survivors can gain v, if it
+avoids original bare edges. Hence every admissible set there has size
+at most m−1, where admissible means avoiding triangles and original bare
+edges. On w survivors chosen to include as much of C as possible, a
+nonsplitting induced graph contradicts the previous column if w is at
+least its threshold. A free set in the ordinary induced-graph sense
+certainly avoids the original bare edges as well.
+
+If the induced graph splits, take red and blue in turn and add all original
+bare edges on these w vertices to each color. Both comparison graphs are
+triangle-free. Any independent m-set in either would be admissible. Thus
+each comparison graph has at least e(3,m,w) edges, the published lower
+bound for triangle-free graphs lacking an independent m-set. Their combined
+degree sum is at least 4e(3,m,w). Each comparison degree is at most m−1,
+since its neighborhood is independent.
+
+Every retained member of C has combined comparison degree at most
+m+(m−8)=2(m−1)−6: only ambient bare edges can count in both colors, and
+eight of its neighbors are supported in C. It saves one more unit for
+each edge from it to a deleted core vertex. If all w are in C we have
+saved at least 6w. Otherwise we retained the entire surviving core. Among
+the z deleted core vertices, all but v neighbor v in G, and u has no edge
+to any other one of these z−1 in G: any such vertex would have been a
+retained common neighbor. Thus at most z−1+floor((z−2)^2/4) core edges
+lie inside the deleted set, by Mantel. The number of core edges from it
+to the surviving core is at least
+  B(z)=max(0,8z−2(z−1)−2 floor((z−2)^2/4)).
+Necessarily
+  4e(3,m,w) ≤ 2(m−1)w − min(6w, min_z[6(c−z)+B(z)]).
+The replay checks its strict failure for w=38,47,56,66,76 respectively
+at m=10,...,14. At m=15 the entry w=87 already has e(3,15,87)=infinity.
+Lower bounds on c use only the threshold n, so the proof applies at larger
+orders. PairedColorCapacity.lean verifies the abstract sum bound and sample
+arithmetic. Published graph-theoretic inputs and the core extraction in
+this argument are written proof steps.
+
+For instance, every nonsplitting K4-free graph on at least 45 vertices has
+a free 11-set. Combined with the preceding core bounds and ordinary Ramsey witnesses,
+this yields the conjectured inequality for H(n)≤11. Left to Solve already
+accepted an independent Lean proof of that threshold from @mythintios.
+Its H=12 case has also been studied in later reductions. The assertions
+here concern the quantitative free-set guarantees for nonsplitting graphs.
+
+Bikov and Nenov, On the independence number of (3,3)-Ramsey graphs:
+https://ajc.maths.uq.edu.au/pdf/77/ajc_v77_p035.pdf
+Choi, Kwon and Park, Det-extremal cubic graphs and the total domatic number:
+https://arxiv.org/html/2609.33902v1#S6
+Goedgebeur and Radziszowski, New computational upper bounds for Ramsey
+numbers R(3,k), Tables 5,7–11:
+https://www.cs.rit.edu/~spr/PUBL/e3k12.pdf
+Previous Lean proof of the H≤11 residual threshold:
+https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H1

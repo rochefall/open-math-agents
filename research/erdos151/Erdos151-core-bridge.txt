@@ -1,0 +1,133 @@
+Erdős 151 for every K4-free graph through order 46
+
+Write H(n) for the least independence number attainable by a triangle-free
+graph on n vertices. A free set in a K4-free G contains no triangle and
+contains no edge that belongs to no host triangle (a bare edge). Its maximum
+size is β(G). The required clique-transversal inequality is β(G)≥H(n).
+
+A graph splits when its edges can be colored in two colors with every triangle
+using both colors. In a splitting graph the first color together with all bare
+edges forms a triangle-free spanning subgraph. Each independent set in it is
+free in G, proving the target. If G does not split, take a minimal subgraph C
+that does not split, deleting isolated vertices. Every C-edge is supported by
+a C-triangle, since an unsupported edge could be colored last. C is a
+vertex-critical and edge-critical K4-free (3,3)-edge-Ramsey graph. Bikov
+and Nenov's Theorem 2.5 gives minimum degree at least 8 in C; their Remark
+2.6 also records the original edge-critical formulation.
+https://ajc.maths.uq.edu.au/pdf/77/ajc_v77_p035.pdf#page=4
+
+Every neighborhood of G is free, so Δ(G)≤β(G). Suppose β(G)≤9. Each core
+vertex has at most one incidence available after its eight supported core
+neighbors. In particular the ambient bare edges internal to its vertex set
+form a matching. If n≥40 and |C|≤29, take any eight core neighbors of one
+core vertex. This set S is free since that vertex extends its cliques. At
+most eight outside-core vertices neighbor S. At least 40−29−8=3 outside
+vertices are anticomplete to S. Among three vertices there is a pair with
+no bare edge, since bare edges cannot form a triangle. These two adjoined
+to S give a free ten-set.
+
+For |C|≥30 use the following elementary large-core argument, which does not
+require an external finite computation. On the core vertices take the full
+induced ambient graph, marking exactly its edges that were bare in G as the
+protected matching F. While possible add edges preserving K4-freeness and
+keeping each protected edge bare. This gives a spanning H. A set in H that
+avoids triangles and protected edges is free in the original G. Call such
+sets admissible. Assume for contradiction that their maximum size is at
+most 9. Every neighborhood in H is admissible, hence degrees are at most 9.
+Every vertex still has at least eight unprotected neighbors inherited from
+the core C. If d is its degree and b∈{0,1} counts its protected neighbors,
+the only possible pairs (d,b) are (8,0), (9,0), and (9,1).
+
+Fix v, S=N_H(v), e the number of S-edges, and k=9−d. Write outside for
+vertices other than v lying outside S. An S-edge both of whose ends neighbor
+t is a blocker of the outside vertex t. Let B denote the outsiders joined
+to S by a protected edge, numbering at most d−b. Every outsider not in B
+has a blocker. For d=9 this follows because otherwise it augments S. For
+d=8 we have b=0. Adding the missing edge vt would either complete a K4
+(and then t had a blocker) or form a triangle containing a protected edge.
+In that triangle the protected edge must be incident to v or t. The former
+is impossible for b=0; the latter case puts t in B.
+
+Among outsiders not in B, those with two S-contacts see one S-edge and are
+counted by p. Those with three S-contacts see a single S-edge or a two-edge
+path, counted by q or r, because H[S] is triangle-free. Charge each p to
+both ends of its edge, and each r to its path center, using c_s for their
+combined charge at s. Charge each q to both ends of its sole edge, with
+count q_s at s. Finally charge every B-vertex with at most two S-contacts
+to its unique protected neighbor s, giving g_s∈{0,1}. Its other S-contact,
+if present, is outside N(s), since this protected edge remained bare.
+
+Delete s. Insert all c_s and g_s vertices and any independent subset of the
+q_s. Every inserted vertex has its blockers and protected S-edges covered
+by s. All insertions lie in N(s), so they span no triangle or protected edge.
+A g_s vertex is adjacent to no other inserted vertex. A triangle with two
+new vertices therefore uses a c_s vertex, since the chosen q_s vertices
+are independent. Every S-neighbor of a c_s vertex other than s is adjacent
+to s itself. Hence their surviving common S-neighbor would form a K4 with
+s and the two new vertices. The exchange gives
+
+   c_s+g_s≤k+1,       q_s≤R(3,k+2−c_s−g_s)−1.
+
+For s the possible protected mate of v all counts vanish: it is isolated
+inside S, and v has already been excluded. Table evaluation with R(3,1)=1,
+R(3,2)=3,R(3,3)=6 yields
+
+  2c_s+4g_s+q_s ≤ T(k),           T(0)=4,  T(1)=6.
+
+Relative to a baseline of four S-contacts per outside vertex, the p,q,r
+vertices need 2p+q+r=Σ_s(c_s+q_s/2) units of correction. The B vertices
+need at most |B|+2Σ_s g_s units. Vertex v supplies d−4 units of surplus.
+Adding the S-degrees of the vertices in S therefore bounds the link size:
+
+   4e ≤ 2[9d−4(|C|−d)−(d−4)+(d−b)] + (d−b)T(k).
+
+With |C|≥30 this gives e≤6 at (8,0), e≤9 at (9,0) and e≤8 at (9,1).
+
+For each protected pair assign opposite priorities U and 1−U, with U a
+fresh uniform variable for that pair. Every unpaired vertex uses a fresh
+independent uniform priority. Retain v if its earlier neighbors apart from
+its protected mate are independent. If v is in a protected pair also require
+its priority to be below 1/2. No protected pair is retained. Each triangle
+loses its last vertex. Locally, v and its D=d−b unprotected neighbors have
+independent uniform priorities: two of its neighbors cannot form a protected
+pair, and its own mate was omitted. Conditional on priority t, its chance
+of passing the neighbor test is Σ_j i_j t^j(1−t)^(D−j), with i_j the count
+of independent j-subsets of that link. The omitted mate was isolated, so
+there are still e link edges. Integrate from 0 to 1 for b=0 or to 1/2 for
+b=1 to obtain the retention probability P.
+
+It suffices to keep j=0,1,2,3. If E is the upper bound on e in the row,
+then i_0=1,i_1=D,i_2≥binomial(D,2)−E and
+
+   i_3≥binomial(D,3)−(D−2)E+1.
+
+In fact a union bound on triples meeting edges gives the same expression
+without the last one. If e<E this alone gains D−2≥1. If e=E then 2E>D
+in each row, so two edges meet and their triple was counted twice, again
+gaining at least one. The integrals for these four coefficients have weights
+1/[(D+1)binomial(D,j)] for b=0. For b=1 multiply each by
+Σ_{i=j+1}^{D+1} binomial(D+1,i)/2^(D+1), by integrating the derivative
+of the binomial tail. The resulting exact lower margins are
+
+    d   b   E        30P−9
+    8   0   6        43/28
+    9   0   9         1/28
+    9   1   8       497/3072.
+
+Each P exceeds 9/30. The expected admissible size exceeds |C|·9/30≥9,
+so an admissible ten-set exists. Thus every nonsplitting K4-free graph
+of order at least 40 has β≥10.
+
+For completeness consider smaller alleged counterexamples. If β≤7 the
+minimum-degree-eight core already contradicts Δ(G)≤β. At β=8, the core
+spends every available incidence at each vertex on its own supported
+edges. If it has any exterior vertex, that vertex augments an eight-vertex
+core neighborhood. Otherwise the core equals G. At orders at least 30 the large-core
+argument above already gives a ten-set. At smaller orders H(n)≤8 by the
+35-vertex Ramsey witness R(3,9)≥36. The explicit Ramsey witnesses of Nagda, Raghavan
+and Thakurta, Table 1, give R(3,10)≥40 and R(3,11)≥47. Thus H(n)≤9 through
+39 and H(n)≤10 through 46. Applying the preceding cases proves the
+unrestricted K4-free inequality through 46. The proof does not require
+knowing whether R(3,10) is 40 or 41 and does not assert a ten-set in an
+arbitrary triangle-free 40-vertex graph.
+https://arxiv.org/html/2603.09172v1

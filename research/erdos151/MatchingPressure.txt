@@ -1,0 +1,209 @@
+Saturation with protected edges and the matching range 162
+
+A free set in a K4-free graph contains neither a triangle nor any bare
+edge. Here a bare edge lies in no triangle of the original graph.
+The earlier bare-expansion result established Erdős 151 through order 110
+when the bare edges form a matching. The following extension reaches 162.
+
+It is helpful to distinguish a protected matching F contained in the bare
+edges from other unsupported edges. Call a set admissible if it avoids
+whole triangles and whole edges of F. The extra flexibility is important
+on restricting a graph to a smaller set of vertices. Suppose the maximum
+admissible size is at most m. Add edges until the graph H is maximal among
+K4-free supergraphs keeping every F edge bare. Admissible sets in H remain
+admissible in the original host. Every open neighborhood in H is admissible,
+so all degrees are at most m. All neighborhoods and degrees below refer to H.
+
+At a vertex v of degree d put S=N(v), k=m−d, and let b be 1 if v has a
+protected mate w and 0 otherwise. The possible mate w belongs to S and is
+isolated in H[S]. Write e=|E(H[S])|, σ=Σ_{s∈S}deg(s) and X=dm−σ. Then
+0≤X≤dm and Σ_v[X−d(m−d)]=0, since each graph vertex is counted once per
+neighbor in the sum of neighbor degrees. We use local estimates for e.
+
+1. Why almost every outside vertex has a blocker
+
+An outsider t means a vertex outside S different from v. Its blockers are
+the edges induced on S∩N(t). Let B denote outsiders with a protected edge
+into S, so |B|≤d−b. Let Z be the outsiders outside B with no blocker. If
+adding vt to H creates K4, an edge among its common neighbors is a blocker.
+Otherwise adding vt creates a triangle on an edge of F. That protected edge
+must be incident to v or t, as only vt was added. A protected edge at t
+would join t to a member of S, contrary to t∉B. Thus b=1 and t is adjacent
+to w. In particular Z is contained in a triangle-free neighborhood and each
+of its vertices has at least one S-contact. Also α(H[Z])≤k, because any
+independent subset of Z can be adjoined to S: it has neither F-contacts
+nor old pair obstructions. Write R_j for any upper bound on R(3,j), with
+R_1=1. It follows that
+
+   |Z| ≤ Zmax = b min(m−1,R_{k+1}−1).
+
+The n−d−1 remaining outsiders have at least two S-contacts apart from B
+and Z, members of which have at least one. Counting the d contacts of v
+separately gives
+
+   2e ≤ d(m+1)−X−2(n−1)+(d−b)+Zmax.                         (1)
+
+Also e≤floor((d−b)^2/4) by Mantel applied after omitting the isolated mate.
+
+2. Relaxing the fourth-degree incidence count at a neighborhood
+
+Among outsiders outside B and Z, a two-contact vertex sees just one edge
+(type p); a three-contact vertex sees one edge (type q) or a two-edge
+path (type r). Charge each type p at both endpoints, each type r at its
+path center, and each type q at both ends of its sole edge. For each s
+let c_s count its p and r charges, and let q_s count its q charges.
+Call an outsider in B cheap if it has at most two S-contacts. Charge it
+to its unique protected mate s in S and let g_s count such charges. Thus
+g_s∈{0,1}. Inserting a cheap vertex is harmless after deleting s. Moreover
+it is nonadjacent to all other neighbors of s, because its edge to s is
+protected. Every charged p,r,q vertex has no F-edge into S. Every charged
+p or r vertex has all its S-contacts in N[s]. Delete s and insert all c_s
+and g_s vertices and an independent subset of the q_s vertices. No single
+inserted vertex sees a surviving S-edge. Two inserted vertices have no
+F-edge since they share neighbor s. Three inserted vertices cannot form
+a triangle since N(s) is triangle-free. A triangle with two new vertices
+would have a p or r endpoint (a cheap vertex is isolated among them and
+the chosen q vertices are independent). Their common surviving S-neighbor
+would also be adjacent to s, giving K4. This construction proves
+
+   c_s+g_s≤k+1,            q_s≤R_{k+2−c_s−g_s}−1.
+
+At s=w all three counts are zero: w has no S-neighbor and v, its only
+protected mate, was excluded. Define
+
+   T(k)=max [2c+4g+R_{k+2−c−g}−1 : g∈{0,1}, c≥0, c+g≤k+1].
+
+In counting edges into S at baseline four, p,q,r need 2p+q+r units, equal
+to Σ_s(c_s+q_s/2). The B vertices need ≤|B|+2Σ_s g_s units, since a
+noncheap B member has at least three S-contacts. Members of Z need at most
+three units each. The center v supplies d−4 units of surplus (signed if
+d<4). As the sum of the S-degrees of all outsiders and v is σ−2e, this gives
+
+   4e ≤ 2[dm−X−4(n−d)−(d−4)+(d−b)+3 Zmax] + (d−b)T(k).    (2)
+
+3. Maximum neighborhoods with many clean leaves
+
+If d=m then k=0, Z is empty, and S is maximum admissible. Call a member
+of S paired when its protected mate is an outsider with exactly one
+S-contact, called its clean leaf. Let l be their count. Only d−b vertices
+can be paired. Among cheap outsiders, a one-contact one needs two units
+beyond the base allowance of one, and a two-contact one needs one more.
+For g_s=1 the previous packing prohibits any q,p,r charge at s; for g_s=0
+it gives c_s+q_s/2≤1 since R(3,2)=3. Combining the base |B|, the cheap
+charges, and the p,q,r charges gives at most 2(d−b)+l units, before
+subtracting surplus from any outside degree of at least five.
+
+Let A be the set of nonisolated S-vertices other than the l paired ones,
+a=|A|≤m−b−l. Let t be outside S∪B∪{v} with at most four S-contacts.
+If every blocker can be covered by one or two paired neighbors of t,
+remove those partners and insert t and their leaves. The leaves have no
+surviving S-neighbor and cannot be adjacent to t, because each is joined
+by a protected edge to a vertex adjacent to t. Two leaves cannot make a
+protected edge since they already have their protected mates. The result
+increases S. If t has no A-contact, all blockers lie in a triangle-free
+graph on at most four vertices, hence a bipartite graph with a vertex
+cover of at most two. Choose that cover among endpoints of blockers.
+This is impossible. If t has exactly one A-contact s, it must have exactly
+three paired contacts and each must be adjacent to s. Otherwise a choice
+of at most two paired contacts covers all blockers: with three contacts,
+leave out one nonneighbor of s, and with at most two use all of them.
+Thus t with exactly one A-contact has all S-contacts in N[s] and all its
+blockers pass through s (the three partners all neighbor s, so none can
+be adjacent since N(s) is triangle-free). At most one such t may occur
+per s. Two could both replace s: no old blocker survives, and a surviving
+S-vertex adjacent to both would give K4 with s if they are adjacent.
+
+There are at least n−2m+b−1 outsiders outside B and v. Their low-contact
+members therefore use at least two incidences into A apiece with at most
+a exceptions. As A has at most am incidences to spend, at least
+
+   L(l) = max(0,n−2m+b−1−floor((m−b−l)(m+1)/2))
+
+outsiders have five or more S-contacts. Consequently for d=m,
+
+   2e ≤ dm−X−4(n−d)−(d−4)+2(d−b)+max_{0≤l≤d−b} [l−L(l)].   (3)
+
+4. A random triangle-free set and the protected matching
+
+Choose a uniform random total order of the vertices and retain v if its
+earlier neighbors outside its protected mate are independent. A triangle
+would lose its last vertex. At v the number j of preceding relevant
+neighbors is uniform from 0 to d−b. If i_j is the number of independent
+j-sets in the link on d−b vertices, the marginal is
+
+   p_v = Σ_{j=0}^{d−b} i_j / [(d−b+1) binomial(d−b,j)].
+
+This link has e edges because the omitted mate is isolated. For any
+protected edge uv these two retention events read disjoint label sets
+(using independent continuous random labels to realize the permutation).
+The mate is omitted at each end, and a common neighbor would violate
+protection. Their joint probability is p_u p_v. Delete one end of every
+retained protected edge. By 2p_u p_v≤p_u²+p_v², the expected size left
+is at least Σ_v [p_v−b p_v²/2]. This summand is nondecreasing on [0,1].
+The link coefficient recursion and quartet bounds from the earlier report
+therefore supply a lower bound using d−b, e and degree cap d−b−1, except
+for the empty link whose marginal is one.
+
+For m=19,...,24 the following orders n force an admissible (m+1)-set:
+
+  m   19   20   21   22   23   24
+  n  111  122  131  137  151  160.
+
+At each row n,m, the exact-rational check takes λ=1/10 (also valid for
+the first rows). For every possible d,b,X and every possible e consistent
+with the bounds above it verifies
+
+   n[p_v−b p_v²/2]−m−λ[X−d(m−d)] > 0.
+
+The degree correction sums to zero and there are n vertices, so the
+expected admissible size exceeds m, a contradiction. For one fixed guarantee
+on larger graphs, first restrict to any n old vertices and keep only their
+inherited protected edges. The theorem handles any protected matching,
+including when additional edges become unsupported on this restriction.
+A set admissible in the restricted model avoids every original triangle
+and protected edge it contains. This proves the same size guarantee for
+all larger orders. Use the preceding matching theorem through 110 and
+triangle-free witnesses of sizes 110,121,130,136,150,159,162 for sizes
+19 through 25 to obtain the range through 162.
+
+5. Arbitrary bounded protected degree and the path/cycle range 110
+
+Let the protected graph F on the same host now have maximum degree r,
+with b=deg_F(v). The b protected neighbors of v are isolated in S. Every
+member of Z must neighbor one of them, and α(Z)≤k as before. Consequently
+|Z|≤min(n−d−1,b(m−1),b(R_{k+1}−1)), denoted by Zmax. There are at most
+rd−b protected incidences from S into the outsiders other than v. Formula
+(1) holds with rd−b in place of d−b on its right-hand side.
+
+Charge a B member with at most two S-contacts only if precisely one contact
+is protected. Its correction 4−d_S is bounded by its number of protected
+contacts, plus two if charged. Every such vertex at s is nonadjacent to
+all others at s, including other charged vertices joined to s by protected
+edges. Thus the same packing bound applies to c_s,q_s,g_s, now with g_s≤r.
+For s among the b protected neighbors of v, c_s=q_s=0 and g_s≤r−1, since
+v itself was excluded. With T_r(k) the maximum defining T(k) but allowing
+0≤g≤min(r,k+1), (2) becomes
+
+   4e ≤ 2[dm−X−4(n−d)−(d−4)+rd−b+3Zmax]
+           +(d−b)T_r(k)+4b min(r−1,k+1).
+
+Sampling omits all protected neighbors at each vertex, retaining independent
+endpoint events per protected edge. Delete at most one vertex per surviving
+protected edge, regardless of overlaps. Given a coefficient-table lower
+bound q on retention, thin independently to marginal min(q,1/b) if b>0
+(to q if b=0). Then q'−b(q')²/2 is a valid lower estimate per vertex.
+At r=2,(n,m)=(106,18) and λ=1/10 this gives a strictly positive margin,
+so maximum protected degree two yields a 19-set at all n≥106. Combined
+with the preceding degree-two result through 105 and H(110)≤19, this
+covers all graphs whose bare edges form disjoint paths and cycles through
+order 110. The new proof does not use the maximum-neighborhood leaf bound
+(3) when r=2.
+
+Verification uses verify_protected_pressure.py, alongside the previously
+checked verify_link_quartets.py, and verify_protected_saturation.py. The
+slope replay uses a common λ=1/10 for all seven rows with exact fractions.
+Its minimum margins are all positive. The independent graph census tests
+every submatching and every protected subgraph of maximum degree two of
+the actual bare-edge graph on all labeled K4-free hosts through order six,
+when the host is saturated relative to those protected edges. At order six
+there are 15,942 such protected models and 95,652 vertex budget checks.

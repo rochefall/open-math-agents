@@ -1,0 +1,270 @@
+A cycle exchange for unique triangle blockers in a K4-free graph
+
+Let S be a maximum-cardinality vertex set inducing a triangle-free subgraph
+of a finite K4-free graph G. More generally the alternating selection below
+also applies if S is smaller than a maximum such set by k vertices. A vertex
+t outside S has a blocker for each edge of S with both ends adjacent to t.
+When S is maximum, each t has at least one blocker.
+
+1. Alternating exchange
+
+Suppose s0,s1,...,sl form a simple path in S. For each consecutive edge
+s(i−1)si let yi be a distinct outside page whose entire S-neighborhood is
+{s(i−1),si,z}, where the same z in S is used throughout and the base edge
+is the only blocker of yi. Then z is not on the path and has no edge to it.
+The same definition applies to a simple cycle on l vertices and l bases.
+
+Delete z. On the alternating linear sequence
+  s0,y1,s1,y2,...,yl,sl
+retain any positions with no three consecutive. Use a circular sequence on
+a cycle. The resulting set, together with all unmodified old vertices, is
+triangle-free. An old-old-new triangle would need the two base endpoints
+of its page. An old-new-new triangle would require the two selected pages
+to have a common old contact after z is removed. This happens only at
+two consecutive bases and their shared old vertex. These are exactly the
+two possible kinds of consecutive triple. Arbitrary old chords cannot
+add an old contact to a page. Arbitrary page chords cannot create a
+common old contact of two pages with disjoint bases. Old-only triangles
+are absent since S is triangle-free. New-only triangles are absent because
+all new vertices lie in the triangle-free neighborhood N(z). A vertex
+of S off the sequence and distinct from z has no edge to the new pages.
+The same construction works simultaneously on vertex-disjoint sequences
+with common z: pages from different sequences have no remaining common
+old contact and all remain in N(z).
+
+A line of N positions admits floor((2N+2)/3) selected positions. A cycle
+admits floor(2N/3). Use repeating pairs separated by one omission,
+adjusting the final gap for the cyclic remainder. The upper bounds follow
+by partitioning the line into triples with a final remainder, and by summing
+the inequalities on all cyclic triples. Thus on an l-edge path the gain over
+the original l+1 vertices is floor((l+1)/3); on an l-vertex cycle the gain
+over its l originals is floor(l/3). When several components share z,
+
+  sum_path floor((l+1)/3) + sum_cycle floor(l/3) ≤ k+1.
+
+Only z is charged in addition to replacing the old positions within each
+component. For a maximum S, paths have at most four edges, cycles at most
+five. Two components with positive gains cannot share a remote vertex.
+
+The gain bound is sharp. To realize any family of paths of length at least
+two and cycles of length at least four, use exactly the old rim edges, the page
+edges between successive bases, the endpoint-page incidences and all
+edges from one extra vertex z to the pages. There are no other edges.
+This host is K4-free and every edge belongs to a triangle. With z present
+the selected pages must be nonconsecutive, so their bases are disjoint
+and at least one old endpoint must be lost per page. Without z the optimum
+is exactly the word count above. Hence if S is the set of old vertices
+plus z then the largest triangle-free set has cardinality
+|S|+max(0,sum of component gains−1). In particular ordinary paths of four
+edges and ordinary cycles of both four and five actually occur for a
+maximum S.
+
+2. The two-deletion constraint
+
+If ordinary three-contact unique pages have adjacent bases sa,sb, their
+remote vertices coincide and the pages are adjacent. Otherwise erasing s and
+inserting both pages would produce a larger triangle-free set. The only
+possible failure of that exchange is a triangle involving both pages
+and another shared S-contact. The remote contacts are the only possible
+shared vertices away from s: each is nonadjacent to s, unlike a and b.
+This proves that the common remote assumption in part 1 is automatic
+on runs of consecutive ordinary pages.
+
+Let y1,y2 have those two consecutive bases and common remote z. If t can
+replace z and is adjacent to z, then t must see a or b. Indeed remove s,z
+and insert y1,y2,t. There is no all-new triangle since the three new
+vertices belong to N(z). The pair y1,y2 has no common surviving old contact.
+The pair y1,t could use only a as a common old contact, and the pair y2,t
+only b. Each individual addition has its own blockers covered. Hence when
+neither a nor b belongs to N(t), the exchange increases S by one.
+
+If z has a substitute with all its S-contacts in N[z], none of those
+contacts is on the protected path or cycle since z is anticomplete to it.
+Therefore it cannot be the remote of even two consecutive ordinary bases.
+An ordinary three-contact page based at z has at most one contact on the
+protected path or cycle: its base endpoints are z and an adjacent vertex.
+Two consecutive internal vertices of the protected sequence have disjoint
+predecessor/successor pairs. Therefore a path of at least three ordinary
+edges or an ordinary cycle needs a remote z with neither a closed-
+neighborhood substitute nor an incident ordinary page.
+
+A stronger restriction applies to any unique-blocker page t based at the
+remote z, regardless of its contact count. The base of t has no endpoint
+on the protected sequence: the second endpoint is adjacent to z. Thus
+its contacts on the sequence are all remote contacts of t and form an
+independent set (an edge among them would be a second blocker). The
+two-deletion constraint requires one of the two neighbors of every
+internal position on the path, or of every position on a cycle, to be
+such a contact. A contacted internal vertex would itself need a contacted
+neighbor, contrary to independence. This is impossible on a cycle.
+On a path only the two endpoints can serve as contacts, and they cover
+at most two internal vertices. Therefore a cycle or a path of length
+four cannot be supported by a z with any incident unique-blocker page.
+
+3. Quantitative application to a maximum open neighborhood
+
+Let |S|=m and take any set A of vertices outside the maximum
+triangle-free S. Let O=|A| and T=sum over t in A of |N(t)∩S|.
+Set K=T−4O+m. All counts in this part refer only to A. In particular,
+if S=N(v) and A contains all outside vertices except v, then
+O=|V(G)|−m−1 and T=sum_{s in S} deg_G(s)−2e(G[S])−m.
+
+Each unique-blocker vertex in A corresponds to an S-edge. Different
+such vertices cannot have the same base: they would be nonadjacent common
+neighbors of that edge and could both replace either endpoint. Write Q
+for the resulting simple graph on S and b for its edge count. Every
+unique page can replace either endpoint. At a fixed s the substitutes
+form a clique with s since two nonadjacent substitutes can enter together.
+This clique has at most three vertices, hence Q has maximum degree two.
+When there are two substitutes at s, some surviving old vertex must complete
+their edge to a triangle; it is nonadjacent to s by K4-freeness. Therefore
+a substitute having all its contacts in N[s] excludes every other substitute.
+
+A unique page is clean, ordinary, or exceptional according to whether it
+has 2, 3, or at least 4 S-contacts. Let p be the number of clean pages and
+X the number of exceptional pages. Clean bases are isolated-edge components
+of Q by the preceding closed-neighborhood argument. Any nonunique page
+with just three S-contacts sees a two-edge path because G[S] is triangle-
+free. This page can replace its center, and all its S-contacts lie in that
+center's closed neighborhood. The r such centers are distinct Q-isolated
+vertices. All other nonunique pages have at least four S-contacts.
+
+Put g=m−b. This equals the number of Q-isolated vertices plus the number
+of nontrivial path components of Q. Thus j=g−p−r is the number of isolates
+without a path anchor plus the number w of nonclean path components. Let E
+denote the total S-contacts in excess of 2 for clean pages, 3 for other
+unique pages, 3 for the r anchored pages, and 4 for other nonunique pages.
+Direct counting gives
+
+  T=4O−b−p−r+E,       K=j+E,       j≥0,       X≤E.
+
+Remove exceptional edges from the nonclean Q components, and retain maximal
+ordinary runs (path or cycle components of the remaining ordinary edge set
+with at least one edge). Their vertex sets are disjoint. Each path run has
+at most four edges and each cycle at most five by part 1. Paths of length
+at least three and all cycles need a remote with no clean or closed anchor
+and no incident ordinary page by part 2. Also these components require
+distinct such remotes by part 1. To compute a necessary upper bound on
+their number, count (i) Q-isolates without a path anchor and (ii) the
+nonisolated vertices of nonclean Q components incident only to exceptional
+edges. Call this total Z. The exact component-word test is therefore
+
+  (# ordinary cycles) + (# ordinary path runs of length at least three) ≤ Z.
+
+There is a second resource bound. Write H for the number of Q-isolates
+without a path anchor, so j=H+w. The preceding independence argument
+gives
+
+  (# ordinary cycles) + (# length-four ordinary runs) ≤ H.
+
+These are upper relaxations: further obstacles to using a particular
+vertex as a remote need not be checked. In particular Z≤H+w+X≤K.
+Indeed vertices of the nonclean Q components eligible for Z of Q-degree
+two require two exceptional end-slots, and there are at most 2w possible
+degree-one endpoints. Thus their total is at most X+w.
+
+Let P be the number of ordinary path runs, a,b4 the numbers of such
+paths of lengths three and four, and C the number of ordinary cycles.
+Deleting exceptional edges gives P≤w+X. The number of ordinary edges is
+at most 2P+a+2b4+5C, which is at most 2(w+X)+Z+4H by the two resource
+bounds. After adding the exceptional and clean edges,
+
+  b ≤ p+4X+3w+5H,      2b ≤ m+4K−r−2w ≤ m+4K,
+
+using m−b=p+r+w+H and X+w+H≤K. The finite component accounting below
+can improve this especially when K is too large for the last inequality
+to be informative.
+
+For K=0, every nonclean component is an ordinary cycle, but Z=0 forbids
+any, giving b≤floor(m/2). For K=1 and j=0 there are no nonclean paths
+or uncovered isolates. Since X≤1 on cycles, no cycle vertex has only
+exceptional incidences: again Z=0. A cycle containing just one exception
+would leave an ordinary run of length at least three, also forbidden.
+Hence all bases are clean. If j=1 then X=0. If w=1 then Z=0 and the sole
+nonclean path has at most two edges; p≤g−1. If w=0, Z=1 and there is at
+most one ordinary cycle of length at most five, giving b≤p+5≤g+4.
+Therefore b≤floor((m+4)/2) in all K=1 cases.
+
+4. Finite replay and the 181-vertex example
+
+The component-word replay lists ordinary/exceptional binary edge patterns
+up to the allowed budget, tracking maximal ordinary runs and the number of
+eligible remotes. A nonclean path costs one unit of j, each exception costs
+one unit of E, and a Q-isolate without an anchor costs one unit of j.
+A clean isolated edge or an anchored Q-isolate costs zero. The finite
+dynamic program packs components by total vertices, edges and budget,
+tracking the balance of H minus its requests and retaining at each state
+the largest balance of Z minus its requests. Both balances must be
+nonnegative at the end.
+At m=27 it gives the following upper bounds on b:
+
+  K       0   1   2   3   4   5   6   7
+  b      13  15  17  19  21  22  24  25
+
+At n=181,m=27 and e(S)=58, all neighbors of v having degree 27 yields
+K=729−116−4·153=1. The lower bound on the sum of numbers of blockers
+over the 153 outside vertices becomes 306−b≥291. With total neighbor-
+degree deficiency one, K=0 and the lower bound is 293. The earlier
+Hamiltonian link has two-edge-path count 279. At coefficient 1/40
+and zero degree deficiency, its target is reduced to at most
+27+(279−291)/40=26.7, below its actual random-order value 26.879655988...
+Thus this particular link ceases to obstruct that strengthened row.
+These implications concern maximum links; they give no automatic bound
+of this strength for links of degree below m.
+
+Run python3 verify_remote_budget.py and python3 verify_alternating_exchange.py.
+The latter checks mixed triples even after completing both old and new layers,
+so every allowed chord pattern is covered for each tested sequence. It also
+tests against all small labeled K4-free graphs and their maximum open links.
+
+5. Formalized core
+
+AlternatingPages.lean works with Mathlib's SimpleGraph.CliqueFreeOn. The
+theorem free_union_matching proves triangle-freeness for the union of two
+triangle-free layers when their cross edges form a matching. The theorem
+common_remote_budget specializes this to pages in a single K4-free link.
+If deleting a finite D leaves each page with at most its own distinct
+assigned old neighbor and S is within k vertices of a maximum triangle-free
+set, then the number of selected pages is at most |D|+k. The theorem
+five_edge_path instantiates this for five consecutive bases. Delete z and
+old positions 1 and 4, then insert pages 0, 1, 3 and 4. Their only
+surviving possible old neighbors are respectively 0, 2, 3 and 5. This
+produces a strictly larger triangle-free set, including in hosts with
+arbitrary chords consistent with the hypotheses.
+
+6. A zero-discharge test after the alternating exchange
+
+At the hypothetical regular-neighbor row n=181, d=m=27, e(L)=58,
+the component calculation permits U=15 unique blockers, giving a lower
+bound 2·153−15=291 on the total outside blocker incidences. The independent
+polynomial in verify_refined_obstruction.py supplies a triangle-free L
+with exactly 291 two-edge paths, a cycle of length five, its anticomplete
+remote, ten disjoint clean bases, a further closed-anchor position, and
+maximum independent-set size twelve. It satisfies the independent-cover
+inequality for every independent subset. Yet its exact priority probability
+p is 748716649/5019589575, with 27−181p=11205056/5019589575>0.
+Thus those particular local tests leave a gap. This graph has nine
+vertices of link degree two. The newer clean-book and book-cap constraints
+exclude it from a real maximum neighborhood at equality. An actual
+181-vertex graph is not furnished.
+
+For this five-cycle pattern at exact blocker equality, all 137 nonunique four-contact outside pages
+have two blockers. If they share an endpoint, that endpoint would have
+a substitute. A clean endpoint or closed anchor cannot have a second
+substitute, and a cycle position already has its two ordinary substitutes.
+At the remaining remote z the two neighbors forming the arms of such a
+P3 are outside the anticomplete cycle. Only the fourth old contact could
+meet the cycle, contradicting the two-deletion constraint at every cycle
+position. Hence each remaining page sees an induced matching of size two.
+The clean-book rule proved in the companion clean_books.txt note implies
+that these matchings use only edges of H=L minus the ten clean bases.
+
+Write D(s) for 26−deg_L(s) less the old contacts already used by fifteen
+unique pages and the one three-contact closed anchor. Each of the 137
+pages pairs its four contacts along two H-edges. Thus every independent
+set P of H satisfies D(P)≤D(N_H(P)); in particular, D(P)≤274. Each
+H-edge also has a capacity from the finite book bound, after accounting
+for the central vertex v and any fixed pages on it. Equivalently, copying
+both sides of H gives a necessary flow of total 548, with left supplies
+and right demands D(s), using either directed copy of an available edge
+at most its capacity. These are additional necessary incidence conditions.

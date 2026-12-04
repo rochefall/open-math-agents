@@ -1,0 +1,71 @@
+Repairing a random priority set in two stages
+
+Let G be K4-free, let γ be the maximum size of an induced triangle-free set,
+and suppose γ≤27 on 181 vertices. The earlier order-170 theorem gives a
+27-set on every 170 vertices. Each neighborhood L_u in G must have vertex
+cover number at least 11: if at most ten neighbors cover its edges, delete
+that cover and u, find a triangle-free 27-set in the rest, and adjoin u.
+
+There is a separate restriction at a maximum neighborhood S=N(v), |S|=m.
+Let C cover all edges of S, h=e(S), N=n−m−1, and D bound the host degrees.
+Each outsider different from v sees an edge in S, since S is maximum.
+An outsider seeing just one vertex s of C can replace s. At most two such
+outsiders use any fixed s: all are neighbors of s, and two nonadjacent ones
+could replace s together. Thus these outsiders form a clique in N(s),
+which is triangle-free. Counting contacts into C gives
+  (D+1)|C| ≥ 2N+h+e(C)+sum over s in C of (D−deg(s)).
+Here the internal sum of link degrees on C is h+e(C), and the original
+center v uses one incidence per vertex of C. At m=27,n=181,D=27,h=58,
+an independent 14-set in S forces its complementary 13-set to have no
+edge, hence forces the entire link to be bipartite. An independent 15-set
+is impossible at this row.
+
+Give the host independent uniform priorities on [0,1]. Ordinarily a vertex
+passes if its earlier neighbors are independent. Fix c=1/8. For labels at
+most c, apply this rule and permanently remove its failures. In the remaining
+graph apply the ordinary rule to labels greater than c, taking account of
+the retained early vertices. Every triangle loses its last vertex or an
+earlier corner. Every original success still passes, providing a pointwise
+gain over the original retention probability at every vertex.
+
+Here is a lower bound on the gain at a fixed v with link L of h edges.
+For each L-edge ab put A=deg_L(a), B=deg_L(b). Conditional on v's time t>c,
+consider exactly this edge being present among its earlier neighbors. We
+will arrange that one endpoint has been permanently removed. Pick the
+endpoint with the largest priority z among a,b with priority below c;
+also require the other endpoint to be earlier than t. With a as this
+chosen endpoint, the other label must be in [0,z) or (c,t). Their total
+length is z+t−c. The analogous event choosing b is disjoint.
+
+For ab to be the sole earlier edge, exclude the A+B−2 other link neighbors
+of a,b from the earlier set. These vertices are distinct by triangle-freeness.
+On all remaining link vertices use the lower bound (1−t²)^(h−A−B+1)
+for the probability of getting no edge. Indeed each of the remaining
+edge-avoidance events is decreasing in independent Bernoulli labels.
+Decreasing events are positively associated: condition on one coordinate,
+use induction on the other coordinates, then use the nonnegative covariance
+of two monotone functions of a single binary coordinate. The actual number
+of remaining edges is at most the displayed exponent.
+
+For a to have failed in the early stage, use the link at a outside the
+closed neighborhood of v. If its edge-covering vertex set has minimum
+size τ, then τ≥11−A: the A common neighbors of a,v cover all remaining
+edges of the link at a that involve v or another neighbor of v. A maximal
+matching has at least ceil(τ/2) edges. Conditional on a's time z, at least
+one such edge has both ends earlier with probability at least
+  1−(1−z²)^max(0,ceil((11−A)/2)).
+All the labels in this test are outside the closed neighborhood of v. Thus
+its conditional probability multiplies the previous bound. This proves
+the formula in verify_priority_recovery.py by integration over z and t
+and summation over the unique earlier link edge. The verifier restricts
+to t<3c and uses rational lower rectangles of width 1/64. Every factor
+is evaluated at its smaller endpoint value; no numerical quadrature
+assumption enters the proof.
+
+For the explicit 27-vertex link in verify_refined_obstruction.py,
+the original value of 181 times retention is 135517713469/5019589575,
+short of 27 by 11205056/5019589575. The repair adds at least
+2033/100000 on the same scale, which exceeds this gap. This applies
+to the retention estimate in any hypothetical host with the stated
+cover lower bound. Realizability of this link with all the surrounding
+host parameters is not needed for the test. Other link rows remain.

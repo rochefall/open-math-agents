@@ -1,0 +1,43 @@
+The neighborhood one vertex below the maximum
+
+Let G be saturated K4-free on n vertices and have maximum induced
+triangle-free order m. Write S=N(v) and suppose d=|S|=m−1≥5. Let e be its
+number of edges, and t_s the degree of s in S. Let M=Σ binomial(t_s,2).
+The maximum degree of G is at most m. When a 1-to-2 substitution at s
+is compatible, its resulting triangle-free set T has size m. Every
+outsider sees an edge of T. The ordinary two-contact/three-contact
+closed-charge bound for a maximum set gives 2p+q+r≤m. The old center v
+is outside T and sees exactly d−1 of its members. Counting crossing
+edges of T at baseline four gives
+
+    e(T) ≤ L = floor((m²−4(n−m)+m−(d−1−4))/2).
+
+For the old cut S fix s. Let p_s count closed pages with two contacts
+based at s, r_s closed three-contact path centers, and q_s other
+unique-blocker pages whose bases use s. In this paragraph q_s also
+includes those unique pages with at least four contacts. Put c=p_s+r_s.
+The substitution proof for closed charges shows c≤2 and that their union
+with any independent subset of q_s pages can replace s. Hence q_s≤5,2,0
+for c=0,1,2 respectively, by R(3,3)=6. Each closed p_s member contributes
+one surviving old incident edge upon insertion, each other contributes at
+least two. For a compatible pair with total contribution j, its new set
+has at least e−t_s+j edges, forcing e−t_s+j≤L. A pair exists among two
+closed charges, among a closed and any other unique page, and among any
+three of the other unique pages since N(s) is triangle-free. These give
+exactly the necessary local conditions in choices(t,e,L).
+
+Write E_s=2c+q_s and U_s=p_s+q_s. We have 2U=ΣU_s for unique pages U,
+while ΣE_s/2 bounds the total shortage from the baseline-four crossing
+count. In particular x=Σ_(s∈S)(m−deg(s)) is at most ΣE_s/2−δ, where
+δ=4(n−d−1)−(dm−2e−d). For integer nonnegative A,B we may majorize
+A E_s+B U_s by a tabulated function f(t_s), maximizing over all local
+choices. For every quadratic a+b t+c binomial(t,2) ≥ f(t) at integer
+t=0,...,book, summation gives
+
+    A x+B U ≤ floor((da+2eb+cM)/2)−Aδ.
+
+The checker uses rational planes through all triples of integer degrees
+and keeps every plane majorizing the full table. Each retained plane is
+a separate valid bound. The unconditioned integer degree-sum recurrence
+in substitution_cap.py gives e≤60 for d=26, n=181, m=27, where the older
+star cut allowed 62. The replay uses the conservative cap of 17. At e=60, M=300 even deficit zero is incompatible.

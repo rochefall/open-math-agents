@@ -1,0 +1,99 @@
+Clean leaves force additional blockers at the 181-vertex boundary
+
+Use the notation in remote_cycle_exchange.txt and clean_books.txt. Suppose
+S=N(v) has 27 vertices in a hypothetical K4-free graph with γ≤27 on 181
+vertices, all neighbors of v have degree 27, and S has 58 edges. Write
+N=153, U for the number of outsiders seeing just one edge of S, and J for
+the total number of edges in their common neighborhoods with v, summing
+over all 153 outsiders. Every outsider has a blocker. Put E=J−(306−U);
+this counts the total contribution above one blocker per unique outsider
+and two per remaining outsider.
+
+At this row K=1. The component accounting gives U≤15. For U≥14 it forces
+one ordinary cycle of length g=4 or 5, one uncovered remote, p=U−g clean
+pairs and r=27−2p−g−1 closed three-contact anchors. All other outsiders
+have four contacts. Indeed all slack is spent on the remote of the cycle.
+If the only nonclean component were a path instead, a run of length at
+least two would need a remote outside the path without a closed charge,
+and none is available. A path of length one cannot bring U above 13.
+With K spent on one exceptional edge and no uncharged isolate or path,
+an exceptional cycle would leave an ordinary run of at least three with
+no eligible remote. This rules out the other large-U configurations.
+
+Call the p two-contact outside vertices clean leaves. A clean leaf attaches
+only to the two ends of its clean pair in S. Let R be the 27−2p remaining
+old vertices, the cycle vertices, its remote and the r closed anchors.
+If a four-contact outsider w sees just two blockers, these form an induced
+matching of size two. If they shared a center, w could replace that center.
+Every clean endpoint and each anchor already has a closed substitute and
+cannot have another. A cycle vertex already has two substitutes. At the
+remote, the two other ends of w's blockers are neighbors of the remote
+and miss the cycle. Its fourth contact cannot meet the two neighboring
+positions for every vertex of the cycle, as required by the two-deletion
+lemma. Thus all L such four-contact outsiders see two disjoint edges. At
+most E other four-contact outsiders occur, so L≥153−U−r−E.
+
+Count adjacencies from these L outsiders to the clean leaves. If both
+blockers of w contain a clean endpoint, fix any clean contact a and a
+clean contact b on the opposite blocker. Their clean pairs are distinct,
+as the two blockers form an induced matching. Delete a,b from S and try
+to insert w and both corresponding clean leaves. Each addition's old
+blockers are covered. The leaves have no common remaining old contact.
+If w sees a surviving mate of a chosen endpoint, it shares that entire
+clean base with its leaf, precluding adjacency to the leaf by K4-freeness.
+Thus only an all-new triangle can obstruct the exchange. Maximality forces
+w adjacent to each chosen leaf. A whole clean base cannot occur in this
+case, so different clean contacts give different forced leaves.
+
+Consider instead a blocker entirely in R and a clean contact a on the
+opposite blocker. An R-edge avoiding the closed anchors must be an
+ordinary cycle edge: the remote misses the cycle and the cycle is induced.
+For such an edge xy remove x,a and insert w, the ordinary page of xy,
+and the clean leaf of a. The former two pages share the edge xy, so are
+nonadjacent. The ordinary page sees only vertices in R, hence has no
+common remaining old contact with the clean leaf. The mate argument
+handles the remaining pair. This strict augmentation is impossible.
+
+Consequently any loss of a clean demand can be assigned to an anchor t
+on the R-blocker. Suppose its closed substitute is z, with other S-contacts
+t1,t2 both adjacent to t. Delete t,a and insert z,w and the clean leaf of a.
+An old triangle using z and w could only use the other endpoint of the
+R-blocker: the opposite blocker misses t's neighborhood. Such a triangle
+would give a K4 together with t. The pair w and the leaf is safe as before.
+Unless the surviving mate of a is t1 or t2, the leaf and z also have no
+common surviving old contact. Failure of the augmentation then forces w
+adjacent to the leaf. Thus at most two possible clean endpoints can lose
+a demand at each assigned anchor t.
+
+The anchor sees at most 23 of the L outsiders because it already sees v,
+at least two old neighbors, and its own closed substitute. At most one
+assigned outsider can lose two demands: its two clean endpoints must be
+the particular two bad partners a,b of t1,t2, and its opposite blocker
+must be ab. If two such outsiders existed they would be nonadjacent pages
+of ab. Delete a,t and insert both outsiders and the clean leaf of a. Each
+outsider has both blockers covered and misses a's mate, a clean vertex
+outside its R-blocker and different from b. No triangle is possible.
+This proves the bound of 24 lost incidences per anchor. If the opposite
+blocker is itself a whole clean pair, its leaf misses w. Both contacts must
+then be bad at the assigned anchor to permit this page; this is impossible
+since a,b are nonneighbors of t but t1,t2 are neighbors of t. In particular
+counting contacts does not double-count any forced clean-leaf adjacency.
+
+Let T_R denote the number of contacts of the L outsiders into R. Its
+upper bound starts at 26|R| after allowing for v, subtracts at least
+2g+2r internal link degrees, and subtracts at least 3g+r fixed contacts
+of ordinary and anchored outside pages. A clean leaf has at most 25
+neighbors available after its two old neighbors. Hence
+  25p ≥ 4(153−U−r−E) − [26(27−2p)−5g−3r] − 24r.
+
+  U    g     p     r    minimum E    minimum J
+ 15    4    11     0        42           333
+ 15    5    10     1        30           321
+ 14    4    10     2        24           316
+ 14    5     9     3        12           304
+
+For U≤13 the base count already gives J≥293. Therefore J≥293 throughout
+this local row, with J≥304 if U≥14 and J≥321 if U=15. The preceding
+alternating-exchange bound alone gave 291. These bounds apply to the stated
+58-edge, zero-deficit row. The localization theorem also allows other rows.
+Run python3 verify_clean_leaf_demand.py for the arithmetic and local checks.

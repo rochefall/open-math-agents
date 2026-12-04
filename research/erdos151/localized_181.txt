@@ -1,0 +1,51 @@
+The local structure of a possible 181-vertex counterexample
+
+Suppose a 181-vertex K4-free graph has no induced triangle-free set on
+28 vertices. Saturate it by adding as many edges as K4-freeness allows.
+In every such saturation there must be a vertex v of degree 27 for which
+
+    2 e(N(v)) + Σ_{s∈N(v)} (27−deg(s)) ≥ 112.
+
+Equivalently, among the 153 nonneighbors of this maximum-degree v, if
+T is the total number of contacts with S=N(v), then its contact slack
+K=T−4·153+27 is at most five. The earlier component exchange proof also
+gives K≥0. This narrows the possible tight configuration even when the
+host has vertices of degree 27.
+
+Indeed every vertex neighborhood is triangle-free, so degrees are at
+most 27. The book cap 17 is elementary: for an edge ab begin an
+independent set with a, then greedily choose four more independent
+vertices. All pages of ab were removed by the first choice. At least
+181−5·28=41 vertices survive, so R(4,5)≤35 supplies five further
+independent vertices. Their union with the first five is independent,
+and their union with the independent set of pages is bipartite. There
+can be at most 27−10=17 pages on ab.
+
+Suppose the displayed conclusion fails. At a vertex of degree d write
+e for its neighborhood edge count, x for its total neighbor-degree
+deficit, M for its neighborhood two-edge-path count, and J for a lower
+bound on the number of edge obstructions in the common neighborhoods
+with its nonneighbors. Use all the cut and substitution bounds from the
+163-vertex proof and the path-conditioned priority recurrence. For d=27
+intersect the old bound on x with x≤111−2e. For this maximum neighborhood
+the alternating cycle-and-path argument gives 2U≤d+4K, where U counts
+single-obstruction nonneighbors and K=d·27−x−2e−4(181−d−1). We may
+therefore increase J to 2(181−d−1)−min(U_previous,floor((d+4K)/2)).
+No tabulated component search enters this version of the statement.
+
+Use slope 4/25 for the neighbor-degree charge and 1/50 for the two-path
+charge. The local probability p_v strictly satisfies
+
+    181 p_v > 27 + 4[x−d(27−d)]/25 + (M−J)/50.
+
+The two correction terms have sums zero and nonnegative, respectively,
+and the random-priority set is triangle-free. Its expected size therefore
+exceeds 27, a contradiction. The finite check enumerates (d,e,M) and
+maximizes the local right-hand side over every allowed integer x. It
+uses the same literature-backed R(3,t) comparisons as the previous
+170-vertex certificate and only integer or rational calculations.
+
+The standalone replay verifies 275,827 relaxed (d,e,M) rows. Its smallest
+strict rational margin is 11/678300, at d=20, e=75, M=939. Combining the
+slack conclusion with the independent component-word table gives at most
+22 single-obstruction nonneighbors at the forced degree-27 vertex.

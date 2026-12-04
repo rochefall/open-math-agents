@@ -1,0 +1,150 @@
+Antithetic priorities for disjoint paths and cycles of protected edges
+
+With maximum bare degree two the Erdős 151 bound holds through order 136.
+Use the protected saturation and incidence bounds in MatchingPressure.txt,
+including the bounded-degree version in its final section. The new rows
+are 111,122,131 for m=19,20,21, and the witness orders are 121,130,136
+for independence numbers 20,21,22. Here m is a hypothesized upper bound
+on the largest triangle-free set avoiding whole protected edges.
+
+1. Coupling pairs of priorities
+
+Fix any matching M of the protected graph F. For each of its edges choose
+one independent uniform label U in [0,1], setting its endpoints' priorities
+to U and 1−U, in any fixed orientation. Every unpaired vertex gets a fresh
+independent uniform priority. At v ignore all b=deg_F(v) protected
+neighbors, and require its earlier remaining neighbors to be independent,
+as in the original sampling. At a vertex matched by M, require in addition
+that its own priority be ≤1/2. Ties have probability zero. The retained set
+contains no triangle, since its last corner would fail its neighbor test,
+and no whole edge of M. The relevant coordinates at each v are distinct:
+no two neighbors of v can be a protected pair, and v's protected neighbors
+are omitted. Thus they are independent uniform labels at every individual v.
+
+Conditional on v's priority t, its probability of passing the neighbor
+test is f_v(t)=Σ_j i_j t^j(1−t)^(D−j), where D=d−b and i_j counts independent
+j-subsets of its remaining neighbors. At unmatched v integrate from zero to
+one for p_v. At matched v integrate from zero to one half for q_v. The j-th
+coefficient of this second integral is
+
+  [Σ_{i=j+1}^{D+1} binomial(D+1,i)] / [2^(D+1)(D+1)binomial(D,j)].
+
+For example integrate the derivative of the binomial tail
+Σ_{i=j+1}^{D+1} binomial(D+1,i)t^i(1−t)^(D+1−i), whose sum telescopes.
+Every coefficient is positive, so the original link coefficient bounds supply
+both p and q lower bounds.
+
+For an edge vw of F outside M the two retention events have joint probability
+at most the product of their marginals. Their coordinate sets as graph
+vertices are disjoint, since vw is bare and protected neighbors are omitted.
+An independent underlying random variable read by both must correspond to a
+member of M. Neither endpoint of that matched edge can be v or w: e.g. the
+M-mate of v cannot neighbor w, as that would put the protected edge vw in
+a triangle. Thus the two coupled labels always occur at noncentral neighbors,
+one in each event. Increasing a noncentral neighbor priority only helps the
+independence condition. Orient each shared variable so that the endpoint
+read at v increases, hence its mate read at w decreases. After integrating
+out their disjoint private variables the joint probability is the mean of
+a product of two functions, one nondecreasing and the other nonincreasing
+in every shared independent coordinate. Their covariance is nonpositive.
+For one coordinate apply the sign of (f(T)−f(T'))(g(T)−g(T')) to two
+independent copies. For several coordinates condition on one coordinate and
+induct on the rest, then apply the one-coordinate statement to the two
+conditional means. Independent thinning of the events preserves this bound.
+
+Let A_c(t)=t'−c(t')²/2 for t'=min(t,1/c) when c>0, and A_0(t)=t. Given
+lower bounds p and q from the coefficient table, thin to the corresponding
+t' values. Deleting at most one end of each retained edge of F outside M,
+and bounding its endpoint-marginal product by half the sum of their squares,
+gives a per-vertex score A_b(p) if unmatched, A_{b−1}(q) if matched.
+
+Give M a distribution as follows. On each path and even cycle, take one of
+its two alternating edge sets uniformly. On an odd cycle of length 2h+1, take
+a uniformly rotated maximum matching. The shortest odd cycle has length at
+least five, because all protected edges are bare; hence its edge inclusion
+probability h/(2h+1) lies in [2/5,1/2]. Thus the vertex matching probability
+π lies in [2b/5,b/2]. A valid local lower score is the lesser of the two
+endpoint values of (1−π)A_b(p)+π A_{b−1}(q); for b=0 it is p alone.
+
+2. A fourth-contact exception when d=m
+
+Suppose S=N(v) has maximum admissible size m, F has maximum degree two,
+B is the set of outsiders apart from v with a protected S-contact, and Z
+is empty since k=0. As before a clean leaf has a sole S-neighbor s joined
+to it by a protected edge. Its partner s is unique: two different clean
+leaves could replace the same s. Write l for the number of these partners,
+which can include a protected neighbor of v when that neighbor has a second
+protected edge. Between the leaves themselves the only possible protected
+edges form a matching, each leaf having spent one of its two incidences on
+its partner. Set A to the nonisolated S-vertices other than the l partners;
+here a=|A|≤m−l is always a valid bound.
+
+If an outsider t outside B has at most four S-contacts and none in A, every
+blocker endpoint is a clean partner. If its blockers can all be hit by at
+most two such partners whose leaves do not make a protected pair, replace
+the partners by t and those leaves. The leaves have no remaining S-contact
+and are nonadjacent to t, as the latter touches their partners. The resulting
+larger admissible set is impossible. If all blockers share a single vertex,
+one partner suffices. Otherwise two disjoint blockers ab,cd exist, since a
+triangle is impossible. Across these edges, any further blockers form a
+matching, as meeting both ends of either edge would give a triangle. With
+at most one further edge, at least three of the four ways to choose one
+partner from each blocker cover all edges, while at most two combinations
+are forbidden by protected leaf pairs. With two further edges the four
+contacts form a C4. Its two opposite pairs are vertex covers. Both pairs'
+leaves must be protected pairs, or the above exchange applies.
+
+Each such possible C4 is determined by two blocks of partners, a block
+consisting of two S-vertices whose leaves are a protected pair. These
+blocks are disjoint, so different such cycles use disjoint groups of four
+S-edges. There are at most floor(e/4) cycles. Moreover at most one outsider
+with these four contacts can realize each cycle. Two outsiders would be
+nonadjacent because they share a blocker edge. Delete one side of the C4,
+insert the two outsiders and just one of the deleted vertices' leaves.
+The leaf is nonadjacent to both outsiders. Both have all their blockers
+covered and no protected adjacency to the surviving S-vertices, so this
+increases S. Thus all nonB outsiders with ≤4 contacts, apart from at most
+floor(e/4), use an incidence into A. At most am such incidences exist. At
+least L(l,e)=max(0,n−3m+b−1−m(m−l)−floor(e/4)) outsiders contribute a
+fifth-degree surplus.
+
+To use that surplus in the budget, keep c_s,q_s,g_s from MatchingPressure.
+At k=0 each g_s≤1. Outside the b protected neighbors of v the joint charge
+c_s+q_s/2 is zero when g_s=1, and at most one when g_s=0. At the b protected
+neighbors both c_s and q_s are zero. The B terms cost at most 2m−b base
+units (one per protected incidence), plus g_s per charged outsider and one
+additional unit per clean leaf. This gives ≤3m−b+l when all charges are
+combined. The resulting supplementary local inequality at d=m is
+
+  2e ≤ m²−X−4(n−m)−(m−4)+3m−b+max_l [l−L(l,e)].
+
+The exact-rational replay uses λ=1/10 at all three new rows and the earlier
+bounded-degree constraints. It checks (111,19),(122,20),(131,21) and sums
+the degree corrections to zero as before. Using the verified 136-vertex
+triangle-free witness with α≤22 avoids any dependence on a larger witness.
+
+3. Protected maximum degree three through order 105
+
+The same antithetic construction works for a subcubic protected graph.
+By Vizing's theorem its edges admit a proper coloring with four colors.
+Choose a color class uniformly as M, allowing empty classes. Each vertex
+of protected degree b is matched with probability b/4. The surviving
+protected edges still obey the negative-correlation argument in Section 1.
+Only the distribution producing M has changed.
+
+For this range improve Zmax once more. Independently of how the members
+of Z split among neighborhoods of protected neighbors, H[Z] itself is
+K4-free and has independence number at most k=m−d. Hence
+|Z|≤R(4,k+1)−1. Use the minimum of the bounds. For R(4,t) start with
+R(4,1)=1, R(4,2)=4, R(4,3)=9; from t=4 onward the elementary recurrence
+R(4,t)≤R(4,t−1)+R(3,t) suffices.
+
+The exact-rational replay at slope 1/10, using this sharpened Zmax and
+without the degree-two C4 exception lemma, certifies the structural rows
+(65,13), (73,14), (82,15), (92,16), (100,17). Combine the earlier
+subcubic range through 64 with the verified triangle-free witness orders
+64,72,81,91,99,105 for independence caps 13 through 18. This proves
+Erdős 151 for maximum bare degree three at every order through 105.
+The edge coloring input is V. G. Vizing, On an estimate of the chromatic
+class of a p-graph, Diskret. Analiz 3 (1964), 25–30; an English translation
+is in Appendix A.1 at https://www.tu-ilmenau.de/fileadmin/Bereiche/MN/komgra/BackMatterWiley.pdf.

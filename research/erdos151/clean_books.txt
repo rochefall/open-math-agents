@@ -1,0 +1,125 @@
+A global charge using two-page books
+
+Let S=N(v) be maximum triangle-free, let A be the nonneighbors of v, and
+let U be the number of members of A seeing a single edge in S. For an
+edge e of G let t_e be its number of common neighbors. At every v define
+L2(v)=#{u∈N(v):t_uv=2} and P2(v) to count edges ab in S with t_ab=2 and
+a nonneighbor y of v with N(y)∩S={a,b}. Use the latter definition also
+when S is smaller than a maximum triangle-free set. Each book-two edge
+appears among the P2 charges only at some of its two pages, but it
+appears exactly twice in ΣL2, once at each endpoint. Hence
+
+    Σ_v [L2(v)−P2(v)] ≥ 0.
+
+A clean base is an edge ab in S carried by a page y with exactly two
+contacts in S, namely a,b. Consider another page w of ab, distinct from
+v and y. It belongs to A by K4-freeness. Write blockers for edges in its
+S-contact set. It cannot have a sole blocker ab, as w,y are independent
+and could replace a. If it has two blockers sharing an endpoint a of ab,
+again w,y can replace a. Suppose it has two disjoint blockers ab and ct
+and exactly four contacts. If c carries a closed charge z (its blockers
+all use c and its other contacts all neighbor c), delete a,c and insert
+y,z,w. Neither y nor w can form a triangle with the other, since they are
+nonadjacent pages of ab. In the remaining old set y sees only b; z does
+not see b because c and b are nonadjacent in the induced matching. The
+only remaining neighbor of w besides b is t, which is adjacent to c.
+If z and w were adjacent and both saw t, they would form a K4 with c,t.
+Thus the insertion is triangle-free, impossible. The same holds at t.
+
+Furthermore the other blocker ct of any two-blocker w cannot itself be
+a unique base, even if w has more than four contacts. Let z be the
+unique page of ct. It cannot contact both a,b because that would give a
+second blocker. Choose b as an endpoint it misses. Delete a,c and add
+y,z,w. The w,y pair is nonadjacent as before, and the w,z pair are
+nonadjacent pages of ct. The pair y,z has no common remaining old
+contact, since y sees only b. This proves the claim.
+
+At the 181-vertex d=m=27, e=58, x=0 row the cut slack K is one. When
+U≥14 every nonclean base lies on a single ordinary C4 or C5, and all
+vertices besides that cycle and its remote carry closed charges. To
+check the exceptional path alternative when K=1, a path of two ordinary
+edges would need a remote outside the path and incident to neither a
+closed page nor a closed anchor. All vertices outside the only nonclean
+path would be closed, so this path cannot occur. A path of one edge plus
+clean edges gives at most floor(27/2) bases. The cycle alternative uses
+all K on its uncovered remote, so every outside vertex has at most four
+contacts. The only edges among unclosed vertices are the cycle edges,
+since C4 and C5 are induced and the remote is anticomplete to its cycle.
+Therefore every additional page w of every clean base has ≥3 blockers.
+Write p for the number of clean bases, with p≥U−5, and define
+
+    W_v = Σ_{ab∈E(S)}(t_ab−1),     E_v = W_v−(2|A|−U) ≥ 0.
+
+Each page w with ≥3 blockers contributes at least one to E_v and, among
+its at most four contacts, contains at most two clean bases because they
+form a matching. Every clean base whose t_ab>2 has at least one such w.
+Consequently P2(v)≥p−2E_v. At this row |A|=153. For any 0<2ρ≤η we get
+
+                     −η·291−ρ·10       if U=15,
+    −ηW_v−ρP2(v) ≤   −η·292−ρ·9        if U=14,
+                     −η·293            if U≤13.
+
+In the global priority comparison use η(M_v−W_v)+ρ(L2(v)−P2(v)),
+which sums to a nonnegative number. For the explicitly constructed
+27-vertex triangle-free link with M_v=291, degree histogram containing
+nine degree-two vertices, and 181p_v=135517713469/5019589575, take
+η=1/40 and ρ=3/1000. The maximum of the three resulting corrections is
+−3/1000. Its exact priority excess above 27−3/1000 is positive. This
+verifies that this concrete graph ceases to obstruct a local inequality
+when both global terms are used. It does not certify all links or hosts.
+
+In fact degree-two vertices give a quantitative local surplus at K=1
+and U≥14. A four-contact outsider with two blockers cannot induce a
+two-edge path and an isolated contact. Its two blockers could then be
+covered by the path center s, permitting a replacement of s. A closed
+s has no second substitute. At an ordinary-cycle vertex the two ordinary
+pages are already substitutes, so a third would make a triangle in
+N(s): any two nonadjacent substitutes could be inserted together. At
+the only remaining vertex, the cycle remote z, the two leaf contacts
+of the alleged path are adjacent to z, hence outside its cycle. Its lone
+isolated contact cannot be a neighbor in the cycle of every cycle
+vertex. This violates the two-deletion condition for a substitute at z.
+Thus all such outsiders induce two disjoint blockers. Every four-contact
+outsider with three or more blockers has no isolated contact, since a
+triangle-free graph on the other three vertices has at most two edges.
+
+It follows that every clean endpoint s meets an old blocker incident
+with s at every outsider adjacent to s. The clean and anchored pages
+meet that requirement, and an ordinary page's only contact outside its
+base is the cycle remote. In the x=0 row s has degree 27 in the host.
+Besides v and its t_s old neighbors it has 26−t_s outside neighbors.
+Counting them along the blockers through s gives
+
+    26−t_s ≤ Σ_{sc∈E(S)}(t_sc−1),  or  Σ_{sc∈E(S)} t_sc ≥ 26.
+
+If t_s=2 and ab is the clean base using s, then t_ab≥26−B, where B is
+the upper bound on every host edge book. There are L2(v) degree-two link
+vertices and at most 27−2p vertices outside the clean endpoints. At least
+h=ceil(max(0,L2(v)−(27−2p))/2) distinct clean bases must meet a
+degree-two endpoint. The preceding proof actually bounded the sum over
+clean bases of their additional pages: Σ_clean(t_ab−2)≤2E_v. Therefore
+
+    W_v ≥ 306−U+ceil((24−B)h/2).
+
+The α=12 example has L2(v)=9. If U=15 then p≥10, h≥1, and even the
+elementary cap B=17 gives W_v≥295. For U=14 one always has W_v≥292
+and for U≤13, W_v≥293. Hence if the example occurs as a link one has
+W_v≥292 in every case. Already the single path coefficient η=1/40 gives
+a positive margin above 27−1/40. This deduction does not require the
+additional global book charge; its global identity remains available.
+
+The factor two in the surplus bound can be removed. A triangle-free
+graph on at most four vertices is bipartite. If a four-contact page w
+contains two clean bases ab and ct, its four contacts are partitioned
+into two color classes, each containing one endpoint of both edges.
+Delete one class and insert w and the two clean pages. The deleted
+vertices cover every blocker of w. The page w is nonadjacent to both
+clean pages, and the clean pages have disjoint old contact sets. Thus
+this insertion is triangle-free, impossible. This also works when ct
+has an arbitrary unique page: choose the color class that leaves a clean
+endpoint missed by that page. Therefore each surplus page uses at most
+one clean base, proving Σ_clean(t_ab−2)≤E_v. The stronger lower bound is
+
+    W_v ≥ 306−U+(24−B)h.
+
+At U=15, L2(v)=9 and B=17 this gives W_v≥298.

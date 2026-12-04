@@ -1,0 +1,139 @@
+Erdős 151: finite ranges from alternating exchanges and protected edges
+4 December 2026
+
+A bare edge is an edge in no triangle of the original graph. Write β(G) for
+the largest vertex set containing neither a triangle nor a bare edge in a
+K4-free graph. The target inequality is β(G)≥H(n), where H(n) is the least
+independence number of any n-vertex triangle-free graph. Write γ(G) for the
+largest induced triangle-free set, which may contain bare edges.
+
+1. Guaranteed induced triangle-free set sizes
+
+For every K4-free graph, the following order T suffices for γ≥m+1.
+Each row extends to all larger orders by induced restriction.
+
+  m     19   20   21   22   23   24   25   26   27   28   29
+  T     97  107  117  124  137  146  158  170  182  195  209
+
+The 170 entry is from the preceding pass. No optimality is claimed.
+At order 181, every saturated K4-free graph of maximum degree at most
+26 also has γ≥28. More sharply, every saturated completion of any
+181-vertex K4-free graph with γ≤27 has a vertex v of degree 27 satisfying
+  2e(N(v)) + sum over u adjacent to v of (27−degree(u)) ≥112.
+At this vertex, at most 22 of its 153 nonneighbors have just one edge in
+their common neighborhood with v. See localized_181.txt. In the 58-edge
+row with zero degree deficit, the total common-neighborhood edge count is
+at least 293, and rises to at least 321 when the number of unique blockers
+is 15. See Erdos151-clean-leaf-demand.txt.
+
+Proof of the order table. If γ≤m, complete the graph to a maximal K4-free
+graph. This preserves that inequality. Write D for an upper bound on its
+degrees, ordinarily m. For vertex v put d=deg(v), h=e(N(v)), N=n−d−1,
+and x=sum_{u adjacent to v}(D−deg(u)). Let M be the two-edge path count
+in N(v), and J the sum over the N nonneighbors y of e(N(v) intersect N(y)).
+These obey sum M=sum J by counting induced diamonds in two ways. The
+neighbor degree identity gives sum [x−d(D−d)]=0. The link bounds and
+priority-polynomial recurrence are established in Erdos151-link-discharging.txt,
+Erdos151-link-quartets.txt and Erdos151-conditioned-links.txt.
+
+Let U count nonneighbors of v with precisely one common-neighborhood edge.
+Saturation forces each remaining nonneighbor to see at least two edges.
+Hence J≥2N−U. At d=m the graph of unique blocker bases has maximum degree
+two. Alternating exchanges on its paths and cycles prove
+   2U ≤ d+4K,     K=dD−x−2h−4N ≥0.
+The proof, which allows chords and keeps track of shared remote vertices,
+is in remote_cycle_exchange.txt. This inequality is the only additional
+maximum-link bound needed for the order table; it always applies together
+with the earlier upper bounds for U. For d<m only those earlier bounds
+are used.
+
+For each (d,h) and each permitted x let J0 be this lower bound for J.
+The replay maximizes the following right side over x and proves, with
+the stated positive rational multipliers λ and η, that
+   n p_v > m + λ[x−d(D−d)] + η[M−J0].
+Here p_v is the probability that the earlier neighbors of v in a uniform
+random order induce no edge. It is computed from lower bounds on counts
+of independent sets of each size in the link. When the ordinary recurrence
+does not certifiably exceed the right side, the recurrence conditioned on
+M is used. Summing cancels the degree correction and leaves a nonnegative
+sum of the M−J0 terms. The random retained set is triangle-free and has
+expected size greater than m. All scalar comparisons in the replay use
+integers or exact rationals. Unattained parameter tuples are permitted in
+the relaxation. Passing a tuple is sufficient; failing one would not be
+a counterexample.
+
+The upper bounds on the pages of any one book used in this replay are
+12,13,14,14,14,15,15,17,17,18 respectively at the ten new unrestricted
+orders. For a book on ab, start a disjoint independent set at a, remove
+its closed neighborhood, and continue greedily. After g choices at least
+n−g(m+1) vertices remain. If this number is at least R(4,t), t further
+independent vertices are available. The pages and this (g+t)-set form
+two independent sets, hence their union is triangle-free. The page cap
+m−g−t follows. Use (g,t)=(3,4) for m=19..21, (3,5) at m=22,
+(4,5) at m=23,24, (4,6) at m=25, (5,5) at m=27, and (4,7) at m=28,29.
+The upper bounds R(4,4)≤18, R(4,5)≤32, R(4,6)≤50 and R(4,7)≤73
+follow from the Ramsey recurrence and the standard small triangle Ramsey
+bounds 9,14,18,23. The same 17-book estimate applies at n=181.
+
+Run python3 verify_exchange_ranges.py. The default command checks each
+reported row and its recorded minimum margin. The 182, 195 and 209 rows
+check 273451, 319559 and 409230 nonexcluded parameter tuples respectively.
+Run python3 verify_localized_181.py for the stronger localization at 181.
+
+2. Translation to clique transversals
+
+If c vertices meet every ambient bare edge, deleting them leaves n−c
+vertices on which every induced triangle-free set is free in the original
+graph. Use the preceding table and ordinary triangle-free witnesses to
+obtain the following sufficient conditions for the target inequality.
+
+  host order       maximum sufficient size of a bare-edge cover
+  through 162      13 throughout; 14 also works except possibly at 137
+  163..171         n−158
+  172..180         n−170
+  182..193         n−182
+  195..198         n−195
+  209              0
+
+For the first range an alleged counterexample with β=m≤10 is already
+excluded. Indeed in the nonsplitting case the critical-core bounds force
+a free ten-set at n≥33 and an eleven-set at n≥45. At smaller relevant
+orders use the Ramsey witnesses and the low-β argument in
+Erdos151-core-bridge.txt. In the splitting case the comparison is
+immediate. Alternatively use the existing low-threshold results together
+with the older region bounds where applicable.
+
+For m=11,...,24, the following pairs give a triangle-free witness order
+W_m with independence number ≤m, and the order T_m guaranteeing γ≥m+1.
+  m       11  12  13  14  15  16  17  18  19  20  21  22  23  24
+  W_m     52  57  63  72  78  91  97 105 110 121 130 136 150 159
+  T_m     38  44  50  57  65  73  81  90  97 107 117 124 137 146
+If m<H(n), then n≥W_m+1. The difference W_m+1−T_m is at least 14 in
+every column except m=22, where it is 13. At n≥138 that column likewise
+allows 14. The witness W_25=162 ensures there is no larger m through 162.
+The established witnesses at m=26,27,28,29,30 are 171,180,193,198,209.
+These give each remaining interval. The 181 and 194 boundaries are open
+for this induced-set comparison.
+
+For a different hypothesis, the bare edges can be dispersed over the
+whole graph. MatchingPressure.txt and AntitheticPressure.txt establish the
+bound through 162 if the bare edges form any matching, through 136 at
+maximum bare degree two, and through 105 at maximum bare degree three.
+All these ranges are continuous from order zero.
+
+3. Status and sources
+
+The general K4-free conjecture remains open. The quantitative statements
+here are written proofs with reproducible exact computations. The Lean
+files formalize particular exchanges, protected saturation and arithmetic.
+Left to Solve already accepted an independent Lean proof of the H=10,11
+residual step. The critical-core derivation in this package is independent
+and its nonsplitting guarantee is stated separately.
+
+Ramsey constructions and sources for the earlier W_m and T_m are listed
+in Erdos151-diamond-ranges.txt. For the construction on 52 vertices and
+the small Ramsey bounds see Table 1 of Nagda, Raghavan and Thakurta,
+https://arxiv.org/html/2603.09172v1 . For the recent large constructions
+see https://fabiofurini.github.io/ramsey-number-lower-bounds/results.html .
+For the existing Lean proof of the low threshold see
+https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four.R2.H2.R2.H1 .

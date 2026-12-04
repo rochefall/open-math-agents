@@ -1,0 +1,93 @@
+Every nonsplitting K4-free graph of order at least 33 has a free ten-set
+
+Here nonsplitting means every red/blue edge coloring has a monochromatic
+triangle. An edge is bare if it lies in no triangle of the original graph.
+A free set contains no triangle and no bare edge. In particular this
+conclusion compares the two notions of independence even at orders where
+a triangle-free graph can have independence number less than ten.
+
+Assume for contradiction that a nonsplitting graph G on n≥33 vertices
+has no free ten-set. Each neighborhood is free, so all degrees are at
+most nine. Choose an inclusion-minimal nonsplitting subgraph C and remove
+isolated vertices. Every C-edge belongs to a C-triangle. Bikov and Nenov,
+Theorem 2.5 and Remark 2.6, give minimum degree at least eight for this
+K4-free critical graph. It follows that each core vertex has at most one
+incidence left after its supported C-neighbors. In particular the ambient
+bare edges internal to V(C) form a matching.
+https://ajc.maths.uq.edu.au/pdf/77/ajc_v77_p035.pdf#page=4
+
+Write c=|C|. For c≥30 use the three-row argument in Erdos151-core-bridge.txt.
+For c≤22, any eight C-neighbors of a core vertex form a free set and touch
+at most eight exterior vertices. Of at least 33−22−8=3 exterior vertices
+anticomplete to that set, two are not joined by a bare edge (otherwise
+three bare edges would form a triangle). They enlarge the set to ten.
+
+For 23≤c≤29 fix ANY 33−c exterior vertices. Write their numbers of core
+neighbors in increasing order q1≤...≤q_(33−c). Each qi≤9 and their sum is
+at most c. Each internal protected pair consumes two of the leftover core
+incidences, so there are at most f=floor((c−Σqi)/2) of them. We can take
+no exterior vertices, the first, or a non-bare pair among the first three.
+Their core neighbors number at most a_0=0, a_1=q1, or a_2=q2+q3,
+respectively. For choice j retain any c−a_j core nonneighbors, marking
+only the inherited ambient bare edges. A set avoiding triangles and marked
+edges there can be enlarged by all j exterior vertices. Thus it suffices
+to find one j∈{0,1,2} for which EVERY K4-free graph on w=c−a_j vertices
+with at most f protected bare matching edges has an admissible (10−j)-set.
+The next small certificate tests only degrees, edges and rational bounds.
+
+Local certificate. Write m=9−j. Assuming there is no admissible (m+1)-set,
+saturate while preserving the bare protected matching and K4-freeness.
+Admissible sets in this supergraph work in the original graph. At v let
+d=|S| with S=N(v), b∈{0,1} its protected degree, D=d−b, e=|E(S)|,
+k=m−d. Since S is admissible, d≤m. The two contact estimates in Sections
+1–2 of MatchingPressure.txt apply with these refinements. Write
+
+  B=min(D,f−b),
+  Z=min(w−d−1,b(m−1),b(U(k+1)−1)),   U(t)=t(t+1)/2,
+  T_g=max{2x+4g+U(k+2−x−g)−1 : 0≤x≤k+1−g}, g=0,1,
+  L=D T_0+B max(0,T_1−T_0).
+
+Here U(t)≥R(3,t) by the elementary Ramsey recursion from U(1)=1.
+An outsider with a protected edge into S consumes one distinct matching
+edge other than the potential mate of v, and therefore their number is
+at most B. At most B of the D relevant s in the charge sum can have
+g_s=1, giving L. All vertices outside S∪{v} that have neither a blocker
+nor a protected edge into S must see the protected mate of v by the
+saturation argument. Each such vertex has an S-contact. Their induced
+graph is triangle-free and its independent sets augment S, so there are
+at most Z. Summing outsider contacts with baseline two or four gives
+
+  2e ≤ d(m+1)−2(w−1)+B+Z,
+  4e ≤ 2[dm−4(w−d)−(d−4)+B+3Z]+L.
+
+See MatchingPressure.txt for the exchange proving the single-contact
+and triple-contact budgets. In both inequalities we dropped the
+nonnegative deficit Σ_{s∈S}(m−deg(s)). Mantel gives 4e≤D², since the
+protected mate is isolated in S.
+
+For each feasible d,b,e, bound the same priority probability as in
+Erdos151-core-bridge.txt, again retaining only coefficients through degree
+three. The four coefficients are 1, D, binom(D,2)−e, and at least
+max(0, binom(D,3)−(D−2)e+1_{2e>D}), omitting j>D. The last improvement
+holds since two incident edges force a repeated forbidden triple.
+Multiply coefficient i by 1/[(D+1)binom(D,i)]. For b=1 also multiply by
+the tail 2^(−D−1) Σ_{t=i+1}^{D+1} binom(D+1,t). Sum to get a lower bound
+P for retention. If wP>m in every feasible row the expected admissible
+size exceeds m. Absence of local rows likewise precludes a counterexample.
+
+The standard-library program verify_core_33.py checks these exact
+inequalities and recursively generates all the sorted integer profiles.
+Counting by the smallest j for which it certifies the residual gives
+
+     c      j=0    j=1    j=2
+    23        0   2332   1312
+    24        0   3550    376
+    25        0   3783    122
+    26        0   3461      8
+    27      454   2162      0
+    28      169   1395      0
+    29      434    254      0
+
+Every profile is covered. The conclusion holds for all n≥33 because
+the proof already allowed arbitrarily many vertices in addition to the
+33−c selected exterior vertices. Replay with python3 verify_core_33.py.
