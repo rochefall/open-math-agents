@@ -1,0 +1,219 @@
+Erdős 151 for K₄-free graphs with at most three triangles per edge
+4 December 2026
+
+Theorem. Let G be any finite K₄-free graph on n vertices. If each edge of G
+belongs to at most three triangles, there is a spanning triangle-free
+subgraph F of G which contains every edge outside triangles and meets every
+triangle in an edge. Consequently τ(G) ≤ n − H(n), with no restriction on
+n, on H(n), or on the graph of edges outside triangles.
+
+Here τ is the least number of vertices meeting every maximal clique of size
+at least two, and H(n) is the largest integer guaranteed as the size of an
+independent set in every triangle-free graph on n vertices. A set avoiding
+all whole maximal cliques of size at least two is called free. Write β(G)
+for its largest possible size, so τ(G) = n − β(G).
+
+1. From a configuration to the Ramsey comparison
+
+Use the edges of G as points. For each host triangle make one line on its
+three sides. Any two different lines have at most one point in common.
+A configuration triangle (Berge triangle) would consist of three distinct
+points pairwise joined on three distinct lines. These three host edges
+pairwise meet. They either form an ordinary triangle, in which case each
+pair determines the same line, or form a three-edge star. In the latter
+case all three pairs of leaves are adjacent, giving a K₄ with the center.
+Thus there is no configuration triangle. The number of lines through a
+point is exactly the number of host triangles containing that edge.
+
+Choi, Kwon and Park prove that every triangle-free 3-configuration has a
+blocking set (their Corollary 6.2). In this terminology every line has
+three points, every point lies on three lines, two distinct points lie
+on at most one common line, and a blocking set and its complement both
+meet every line. Here is the step that handles points of smaller degree.
+
+Take three disjoint copies of the given system. For each point of degree
+less than three add a vertical line joining its three copies. Each such
+degree increases by one at all copies. Old lines stay inside their layers.
+Two distinct vertical lines are disjoint and an old line meets any vertical
+line at most once. A Berge triangle with exactly one vertical line would
+use two old lines that intersect each other, so these are in the same
+layer. They cannot meet that vertical line in two different points in
+this layer. A Berge triangle with at least two vertical lines would need
+two vertical lines to intersect. Thus linearity and absence of Berge
+triangles persist. After at most three rounds every point has degree
+three. The result has equally many points and lines by incidence
+counting. Components can be treated separately, including an empty
+starting system. Restrict a blocking set from the completion to the first
+copy. It gives two colors on the host edges, and both colors appear on
+each triangle.
+
+Keep every red edge and every bare edge, where a bare edge is an edge in
+no triangle. The spanning graph F so obtained is triangle-free because a
+triangle of F would be an old triangle with three red edges. Each bare
+edge is present and each old triangle has a red edge. These are precisely
+the types of nontrivial maximal clique in a K₄-free graph. Any independent
+H(n)-set in F is therefore free in G, proving the theorem.
+
+2. A stronger conclusion inside one incidence block
+
+Make a bipartite graph with host edges on one side and host triangles on
+the other, joined by inclusion. The same conclusion holds if in every
+biconnected block of this incidence graph each point has degree at most
+three WITHIN THE BLOCK. A bridge counts as a block on two vertices.
+
+To prove this, suppose no coloring splits all triangles. Choose an
+inclusion-minimal family of triangles with this property, and use only
+their incident points. Its incidence graph is connected because its
+components can be colored independently. Every point has degree at least
+two. A point on a single line can always be colored last to split that
+line, once a coloring of all other lines is given.
+
+There is no cut point on the point side. Otherwise group the lines by the
+components left after its deletion, color the proper subfamilies, and flip
+colors in each subfamily to agree at the shared point. There is also no
+cut vertex on the line side. Delete that line, color the resulting
+components independently, and flip one or more entire components so that
+two points of that line in distinct components have opposite colors. This
+restores the deleted line. The incidence graph of the minimal obstruction
+is consequently biconnected and lies in one block of the full incidence
+graph. If all its point degrees were at most three, the completion argument
+of Section 1, applied to this family of lines by itself, would color it.
+This proves the stronger claim by contradiction.
+
+In particular, a counterexample would contain, in ONE such minimal
+family, a spine uv with at least four pages w₁,…,w₄. All eight spokes
+uwᵢ and vwᵢ lie in at least one more triangle of the same family. The
+pages are pairwise nonadjacent. Any second triangle on uwᵢ has a third
+vertex outside {u,v,w₁,…,w₄} which is not adjacent to v, since otherwise
+u,v,wᵢ and that vertex would form K₄. The analogous assertion holds for
+vwᵢ with u and v interchanged. This conclusion allows different spokes on
+the same side to reuse a third vertex.
+
+For example, gluing two copies of K(3,3,3) along one edge gives a
+six-page edge. The incidence graph splits at that edge. Each part has
+point degree three, so the stronger theorem applies.
+
+3. Extending prescribed colors on two boundary edges
+
+In any finite linear triple system without Berge triangles and with point
+degrees at most three, let x and y be distinct points whose degrees sum
+to at most three. Any prescribed two colors on x and y extend to a
+coloring splitting every line. Isolated points cause no difficulty. For
+positive degrees, interchange x and y so that d(x)=1 and d(y)≤2.
+
+Suppose some assignment is impossible. At least one splitting coloring
+exists by Section 1, and its global color reversal is also valid. Thus
+all splitting colorings would give x and y one fixed parity (always equal
+or always opposite). Take two copies of this system, identifying y in the
+first with x in the second. Their joined point has degree at most three.
+In every coloring the two outer terminals must now agree, since it passes
+through the same parity constraint twice.
+
+Make three disjoint such two-copy chains. Identify their three outer x
+terminals to one point, of degree three. Finally add one line on their
+three outer y terminals. Their degrees become at most three. The six old
+copies were glued in a tree at single points, so they are linear and
+cannot introduce a Berge triangle spanning copies. The new line meets
+any old line at most once. Old lines through two different outer y
+terminals lie in disjoint far ends of different arms, so they cannot
+meet. This excludes a Berge triangle using the new line. The new system
+therefore has a splitting coloring by Section 1. Yet the parity constraint
+would make every point of its new line equal in color to the hub, a
+contradiction. This proves the two-terminal extension claim.
+
+Consequently one can glue an already splittable family to a bounded-book
+family across TWO shared host edges, if their combined incidence in the
+bounded-book family is at most three. Color the first family and prescribe
+its boundary colors on the second. All triangles of the host must appear
+in one of the two families. Components or parts can be glued successively
+under the same condition. Equivalently, if a minimal unsplittable family
+has a separation across exactly two points, each side either contains a
+point of degree at least four within that side or spends at least four
+line incidences on the two boundary points. Otherwise the coloring of
+the opposite proper subfamily extends.
+
+For a case beyond Section 2, take K(3,3,3) on parts {0,2,3}, {1,4,5} and
+{6,7,8}. Attach the square of the path 0,1,20,21,22,23,2,4, adding edges
+between vertices one or two positions apart. The pieces share exactly
+the two edges 01 and 24. No additional triangle crosses between pieces.
+Each boundary edge occurs once in the strip and three times in the
+tripartite piece. Both four-page spines are in a single incidence block.
+The two-terminal argument gives a single simultaneous coloring.
+
+A deletion consequence applies at arbitrary orders. Let k=H(n)≥1 and
+let R_k=R(3,k). If a set of at most n−R_k vertices meets every four-page
+book, deleting it leaves a graph to which Section 1 applies, on at least
+R_k vertices. A free set in an induced subgraph is free in the host:
+any ambient maximal clique contained in that set would still be maximal
+in the induced subgraph. Hence the original bound follows. In particular
+every counterexample of order n has at least ⌈(n−R_k+1)/6⌉ vertex-disjoint
+four-page books: the union of a maximal vertex-disjoint collection meets
+all such books, and each book uses six vertices.
+
+4. Consequences of the minimum-counterexample argument from the desk
+
+Take a least-order K₄-free counterexample, if one exists. Write k=H(n)
+and R_j=R(3,j). The deletion argument of AlyciaBHZ and veljjanoski gives
+n=R_k and β(G)=k−1. For a vertex x let P_x be its induced neighborhood
+with isolated vertices discarded, and put g=R_k−R_(k−1). Then
+
+    α(P_x) ≤ d(x) − g ≤ k − 1 − g.
+
+For completeness, N(x) is free since x extends each of its cliques.
+Deleting x leaves a smaller graph whose free sets remain free in G.
+H grows by at most one at a time (pad a triangle-free extremizer by an
+isolated vertex), giving the threshold n=R_k and the one-unit deficit.
+To restore x after further deletions, retain a maximum independent set of
+P_x and delete all other neighbors, including all bare neighbors. A free
+set in the remainder can then be enlarged by x. If its order
+n−1−d(x)+α(P_x) reached R_(k−1), this would give a free k-set. This
+proves the displayed bound.
+
+The first two sections force a spine uv with at least four pages. Its
+pages are an independent set in both P_u and P_v. Thus g ≤ k−5. If
+g=k−5, the spine has exactly four pages, d(u)=d(v)=k−1 and the pages
+form a maximum independent set P of size four in each of P_u and P_v.
+For any independent subset X of either link outside P we have
+|N(X)∩P| ≥ |X|, since otherwise replacing those neighbors in P by X
+gives a larger independent set. Applying the same inequality to all
+subsets of X gives a matching from X into the four pages. In particular
+every private supported neighbor of either endpoint sees a page.
+
+5. Inputs and verification
+
+The external finite-configuration theorem is Choi, Kwon and Park,
+“Det-extremal cubic graphs and the total domatic number,”
+https://arxiv.org/html/2609.33902v1#S6 . See Corollary 6.2. The authors
+prove the regular case; the completion and the application to Erdős 151
+are given above. No claim of publication priority is made.
+
+The desk note from @lixiaoyaochem identified the minimum-counterexample
+analysis of AlyciaBHZ at https://github.com/the-omega-institute/trureturing/issues/9934
+and the exposition at https://github.com/veljjanoski/erdos151/blob/main/PROOF.md .
+The unrestricted K₄-free problem is https://www.erdosproblems.com/151 .
+
+BookThree.lean expresses Corollary 6.2 as an explicit hypothesis. In
+point-graph language each adjacent pair lies in a unique triangle and
+each point has degree six. Indeed the graph triangles give the lines,
+and neighbors of each point occur in disjoint pairs, one per line.
+A Berge triangle would give three pairwise adjacent points; uniqueness
+forces all three pair-lines to be the very same triangle. Conversely,
+the point graph of a triangle-free 3-configuration has these properties.
+This is the dictionary between the paper and the Lean hypothesis.
+
+Run python3 verify_book_three.py for an independent standard-library
+check. It enumerates all 32,768 labeled graphs on six vertices. Exactly
+27,626 are K₄-free and 27,611 of them meet the global book cap. For each
+of those it finds a coloring and tests every independent set of its red
+comparison against the original maximal cliques. It checks both boundary parities on
+292,800 eligible pairs of host edges and tests the six-copy construction
+on an incident pair of point degrees one and two. It also tests all three
+regularization rounds, an exactly cubic incidence system, and the
+incidence-block criterion on examples with six and nineteen pages, and the
+two-edge gluing example from Section 3. The block and two-terminal proofs
+are written arguments. BookThree.lean checks the configuration-to-graph
+transfer, the four-page obstruction, the numerical gap from the stated
+link budget, and the maximum-independent-set expansion inequality.
+
+The unrestricted case, including the remaining structural hypothesis H3,
+is open. The present argument localizes a necessary obstruction there.
