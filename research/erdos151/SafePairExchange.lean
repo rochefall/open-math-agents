@@ -205,4 +205,75 @@ theorem remote_packing {G F : SimpleGraph V} (four : G.CliqueFree 4)
 
 #print axioms remote_packing
 
+/-- Simultaneous use of an opposite pair after deleting one shared remote.
+At a maximum set, two ordinary substitutes with the same remote therefore
+leave room for at most one other admissible page; if the partner is the
+remote itself, no other page fits. -/
+theorem shared_remote_pair_capacity {G : SimpleGraph V} (four : G.CliqueFree 4)
+    (S Y P : Finset V) (s t z : V) (hs : s ∈ S) (ht : t ∈ S) (hz : z ∈ S)
+    (old : G.CliqueFreeOn (S : Set V) 3)
+    (maximum : ∀ A : Finset V, G.CliqueFreeOn (A : Set V) 3 → A.card ≤ S.card)
+    (anchors : ∀ y ∈ Y, y ∉ S ∧ G.Adj s y ∧
+      ∀ a ∈ S \ {s,z}, G.Adj y a → G.Adj s a)
+    (pages : ∀ p ∈ P, Admissible G S s t p) (separate : Disjoint Y P) :
+    Y.card + P.card ≤ ({s,t,z} : Finset V).card := by
+  classical
+  let D : Finset V := {s,t,z}
+  let O := S \ D
+  let A := Y ∪ P
+  have os : O ⊆ S := sdiff_subset
+  have noPair {a : V} (ha : a ∈ O) : a ∈ S \ {s,t} := by
+    rcases mem_sdiff.mp ha with ⟨ha, outside⟩
+    exact mem_sdiff.mpr ⟨ha, fun h => outside (by simp_all [D])⟩
+  have noRemote {a : V} (ha : a ∈ O) : a ∈ S \ {s,z} := by
+    rcases mem_sdiff.mp ha with ⟨ha, outside⟩
+    exact mem_sdiff.mpr ⟨ha, fun h => outside (by simp_all [D])⟩
+  have near {p : V} (hp : p ∈ A) : G.Adj s p := by
+    rcases mem_union.mp hp with hy | hq
+    · exact (anchors p hy).2.1
+    · exact (pages p hq).first
+  have tri : G.CliqueFreeOn ((O ∪ A : Finset V) : Set V) 3 := by
+    apply free_union (CliqueFreeOn.subset G (show (O : Set V) ⊆ S from os) old)
+    · apply (free_three_iff G _).mpr
+      intro p hp q hq u hu
+      exact no_link_triangle four (near hp) (near hq) (near hu)
+    · intro p hp x hx y hy px py
+      rcases mem_union.mp hp with hY | hP
+      · have h := anchors p hY
+        exact no_link_triangle four h.2.1 (h.2.2 x (noRemote hx) px)
+          (h.2.2 y (noRemote hy) py) px py
+      · exact (pages p hP).cover x (noPair hx) y (noPair hy) px py
+    · intro x hx p hp q hq xp xq
+      by_cases sx : G.Adj s x
+      · exact no_link_triangle four sx (near hp) (near hq) xp xq
+      · have inP (u : V) (hu : u ∈ A) (xu : G.Adj x u) : u ∈ P := by
+          rcases mem_union.mp hu with hy | h
+          · exact False.elim (sx ((anchors u hy).2.2 x (noRemote hx) xu.symm))
+          · exact h
+        have ap := pages p (inP p hp xp)
+        have aq := pages q (inP q hq xq)
+        have tx := (ap.dominate x (noPair hx) xp.symm).resolve_left sx
+        exact no_link_triangle four tx ap.second aq.second xp xq
+  have dis : Disjoint O A := by
+    apply Finset.disjoint_left.mpr
+    intro u hu hA
+    rcases mem_union.mp hA with hY | hP
+    · exact (anchors u hY).1 (os hu)
+    · exact (pages u hP).outside (os hu)
+  have cover : D ⊆ S := by
+    intro a ha
+    rcases mem_insert.mp ha with rfl | ha
+    · exact hs
+    rcases mem_insert.mp ha with rfl | ha
+    · exact ht
+    · simpa [mem_singleton.mp ha] using hz
+  have size := maximum _ tri
+  rw [card_union_of_disjoint dis] at size
+  have asize : A.card = Y.card + P.card := card_union_of_disjoint separate
+  have dsize : O.card + D.card = S.card := card_sdiff_add_card_eq_card cover
+  change Y.card + P.card ≤ D.card
+  omega
+
+#print axioms shared_remote_pair_capacity
+
 end Erdos151.SafePairExchange

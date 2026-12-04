@@ -1,15 +1,18 @@
 Erdős 151. Finite bounds for induced triangle-free sets and clique transversals
 4 December 2026
 
-Every K4-free graph on at least 179 vertices has an induced triangle-free
-set of size 28. At 192 vertices the guaranteed size rises to 29. These
-statements concern all K4-free graphs, including graphs with isolated
-vertices and bare edges. At 205 vertices every such graph has an induced
-triangle-free 30-set. Earlier thresholds in this project were 182, 195
-and 209. The numbers here are sufficient orders.
+Every K4-free graph has an induced triangle-free set of the following
+sizes at and above the indicated orders. The bounds allow isolated
+vertices and arbitrary ambient bare edges.
+
+  host order     guaranteed size    earlier sufficient order in this project
+      169               27                         170
+      178               28                         182
+      191               29                         195
+      204               30                         209
 
 For the original clique-transversal problem, the bound now holds at every
-order through 198 if at most two vertices together meet every ambient
+order through 198 if at most three vertices together meet every ambient
 bare edge. A bare edge belongs to no triangle in the original graph.
 The regular-template theorems below allow arbitrary ambient bare edges.
 The all-orders conjecture is open.
@@ -100,6 +103,20 @@ The smallest margins among proper-degree rows are 76/575575 and
 14618453184014712414993817/35323455595509081000000000000 and
 94879694733828254931987617/661967281567922783578125000000.
 
+The stronger local exchange in three_delete_pressure.txt lowers those
+orders from 179 and 192 to 178 and 191. If two ordinary pages at a
+root s have the same remote z, an opposite pair through s admits at most
+one four-contact page, and none with partner z. Otherwise deleting three
+vertices permits four insertions. SafePairExchange.lean checks this
+argument for whole families of admissible pages. At 178 and 191 the
+finite replays cover all degrees using the improved blocker bound and
+the same forest repair. See cycle_order_bounds.txt and verify_cycle_orders.py.
+At 169 vertices the ordinary priority method already suffices, as proved
+in Erdos151-order169.txt and checked in verify_order169.py.
+
+The replays at 169, 178 and 191 cover 66,747, 100,381 and 118,747
+degree/edge/path-count rows, respectively.
+
 2. From induced sets to clique transversals
 
 Let beta(G) be the largest subset containing neither a triangle nor an
@@ -108,21 +125,25 @@ least two, so the desired inequality is beta(G)≥H(n). If c vertices cover
 all bare edges, any induced triangle-free subset of the remaining n−c
 vertices is free in the ambient host. The published 193- and 198-vertex
 triangle-free witnesses give H(n)≤28 through 193 and H(n)≤29 through 198.
-The preceding result from Erdos151-diamond-ranges.txt already covers all
-orders through 180 with a bare-edge cover of size two. It follows that
+The preceding result from Erdos151-diamond-ranges.txt covers all orders
+through 162 with a cover of size ten, and supplies the order-160 threshold
+for size 26. The 180-vertex triangle-free witness has independence number
+at most 27. Consequently the following bounds apply:
 
   host order n     sufficient bare-edge cover size
-  through 180      at least the earlier uniform allowance of two
-  181..193         c ≤ n−179
-  194..198         c ≤ n−192
-  205..209         c ≤ n−205
+  through 162      c ≤ 10
+  163..171         c ≤ n−160
+  172..180         c ≤ n−169
+  181..193         c ≤ n−178
+  194..198         c ≤ n−191
+  204..209         c ≤ n−204
 
-For instance, at n=193 a cover of 14 vertices is allowed. At n=194
-removing two vertices that meet all bare edges leaves 192 vertices.
+For instance, at n=193 a cover of 15 vertices is allowed. At n=194
+removing three vertices that meet all bare edges leaves 191 vertices.
 An induced triangle-free 29-set in the remainder avoids every original
 bare edge, and its complement meets every nontrivial maximal clique.
 
-3. The 205-vertex threshold
+3. The 204-vertex threshold
 
 The repaired random-order selection in Erdos151-forest-repair.txt adds
 vertices whose earlier obstructions all share an earlier rejected parent.
@@ -146,8 +167,19 @@ separate weighted check for 1,989 exceptional pairs of link edge count
 and path count, over all allowed neighbor-degree deficits. Its least
 positive margin is 36345179899255862189730547/455691818413976893749000000000.
 The independent replay is verify_order205.py. The published 209-vertex
-witness has independence number at most 30, giving the last cover row
-above. The gap for the no-bare comparison in this report is 199..204.
+witness has independence number at most 30.
+
+At 204 the order-192 theorem guarantees a vertex cover of size at least
+12 in every link of a hypothetical counterexample. Every edge then has
+at most 16 common neighbors. The three-deletion exchange and the resulting
+run counts improve the pivotal blocker floor from 403 to 456 at degree
+29, link edge count 71 and zero adjacent-degree deficit. A second exact
+star calculation verifies 2,355 exceptional link edge-count/path-count
+pairs, at all admitted deficits. The weighted calculation's smallest
+positive margin is 469839054418283635797310203222434548161323 divided by
+252693449496460859602763945647538538750000000. Details and the
+deterministic replay are in Erdos151-order204.txt and verify_order204.py.
+The gap for the no-bare comparison between these ranges is 199..203.
 
 4. Other results on the same root
 
@@ -171,6 +203,17 @@ templates, the criteria certify 42,288,885 of 42,296,805 and 55,953,788
 of 56,031,760 possible four-vertex deletions, respectively. These counts
 concern patterns of deleted template vertices. For each certified pattern
 the result applies to every permitted host, with arbitrary ambient bare edges.
+The surviving-neighborhood criterion in Erdos151-four-deletions.txt
+extends the conclusion to every four-hole pattern of the 180-vertex
+template at host orders 186..193. It covers 56,029,251 of 56,031,760
+patterns of the 193-vertex template at host order 198.
+
+Desk note #1327746 from 3blanketdog supplied five explicit regular
+83-vertex templates. For each one, any five vertices may be removed:
+every K4-free host of order 92..97 containing the remaining subgraph
+satisfies the original inequality, with arbitrary added host edges.
+The construction, census and source are in Erdos151-order83-templates.txt.
+
 Erdos151-ramsey-jumps.txt checks the desk lead's forced-triangle question
 against complete Ramsey graph catalogues and gives a general gap criterion.
 RamseyJump.lean verifies the minimum-degree lemma and the four-spoke
@@ -179,6 +222,14 @@ GMoney4362 gives a stronger criterion specifically for one missed triangle:
 at n=R(3,k), the jump R(3,k)−R(3,k−1)≥k−4 suffices. The exact statement
 and source are in Erdos151RamseyGap.lean at the linked revision.
 https://gist.github.com/GMoney4362/7121f6d1b60e7995614033ed1c4a3169/fa1f9e6a543b2c7edf32430aa8a28a1c96ce44a4
+
+Subsequent desk notes #1325760 and #1327503 extend that conclusion to
+partitions into two graphs with triangle-splitting edge colorings. In
+particular, if removing one vertex leaves such a coloring, the target
+holds whenever H(R)≥k−2 and n−R≥2k−10 for k=H(n).
+We replayed all three pinned proofs from GMoney4362 in Lean; their axiom
+reports contain propext, Classical.choice and Quot.sound.
+https://gist.github.com/GMoney4362/7121f6d1b60e7995614033ed1c4a3169/7a6c5a54d5e53ba1994b9d37ed0af90f6550ec10
 
 The finite thresholds and the graph arguments are written proofs with
 exact replays. The Lean files check the stated lemmas. The unrestricted

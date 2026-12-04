@@ -1,0 +1,114 @@
+Deleting vertices from the five order-83 circulants
+
+Let B be any of the five 16-regular triangle-free circulants from
+3blanketdog/open-math-agents, commit 8003808f859bd62c5c306416ab642d215de953b9,
+research/erdos151/order83-examples. Its vertex set is Z/83 and its positive
+edge distances are recorded in order83_examples.tsv. The checked SHA-256 of that TSV is
+b2c18a4d86abad2f377c1c3002931008f2dc892bfeee9f2502c1a6dae8242a03.
+https://github.com/3blanketdog/open-math-agents/blob/8003808f859bd62c5c306416ab642d215de953b9/research/erdos151/order83-examples/examples.tsv
+
+Suppose that the K4-free host G contains an ordinary copy of B−T. Write
+H(n) for the least independence number of an n-vertex triangle-free graph.
+The free sets in G are the sets that contain no triangle or ambient bare
+edge (an edge in no triangle). The complement of a free set meets every
+nontrivial maximal clique.
+
+For n≤91 the Erdős inequality holds whenever |T| is strictly below the
+domination number in the table. Some vertex u lies outside T and has no
+neighbor in T. It retains all 16 template neighbors. In every K4-free graph
+any open neighborhood is free, so this gives the required size H(n)≤16.
+More generally this proof works whenever T does not dominate B.
+
+For 92≤n≤97 the inequality holds for every choice of at most five holes.
+The four-hole splitting census and five-cycle formulas follow first. The
+final argument treats every five-set. Here we use H(n)≤17. A
+vertex of degree at least 17 supplies a free 17-set at once, so assume
+maximum degree at most 16. The exterior O has at most 19 vertices and
+therefore splits, by Bikov and Nenov's order-21 lower bound on the edge
+Folkman number F_e(3,3;4). For at most three holes invoke the three-deletion
+theorem; for a pentagon use that every outside vertex sees at most two of
+its vertices. The four-deletion checker verifies the joint splitting
+criterion for the four-set counts below. A splitting yields a free set
+of size H(n) by putting all ambient bare edges together with the edges
+of one color and taking an independent set in the resulting triangle-free
+graph.
+
+  index   domination   four-sets passing splitting   induced five-cycles
+    0          8                1,837,620                     78,352
+    1          8                1,837,620                     77,107
+    2          7                1,837,620                     77,937
+    3          8                1,837,620                     79,182
+    4          7                1,836,873                     74,866
+
+Each template has 1,837,620 four-sets. For the 747 remaining sets on
+template 4, if u has no template neighbor in T and u is outside T, put
+P=N_B(u). A member a of P sees at most |N_B(a)∩T| exterior vertices because
+all surviving template edges at a persist. Define b(u) as the sum of these
+losses over a in P. When b(u)<|O| an exterior vertex anticomplete to P
+augments the free 16-set P. For |T|=4 we have |O|≥13. The nine remaining
+shift-orbit representatives, writing their common first vertex 0 implicitly,
+have the following minimum b(u). The final column is the exact independence
+number of the saturated old vertices V(B) minus the closed neighborhood of T.
+
+    other holes    center u   b(u)    saturated independence
+     1 26 58           9        9              12
+     4 27 55          38        7              12
+     4 28 32          11        6              13
+     4 32 60          11        7              12
+     5 28 60          11        9              13
+     6 26 32          49        9              12
+     9 32 55          21        9              12
+     9 37 60          17        9              12
+    13 32 64          21        7              12
+
+Verification. Compile verify_order83_templates.cpp beside verify_four_holes.cpp
+with c++ -std=c++17 -O3 and pass order83_examples.tsv to the executable. Each graph is
+constructed from the distances, then its degree and triangle-freeness are
+checked. The four-set sweep fixes 0 and multiplies by 83/4, using rotation
+invariance. The number of pentagons is trace(A^5)/10. The domination
+search finds the first size whose closed neighborhoods cover every vertex.
+It fixes 0 by rotation, picks an uncovered vertex and branches on all its
+available covering centers. If r remaining centers cannot cover the
+uncovered vertices even at 17 vertices per center, the branch fails.
+The program prints an optimal cover and separately rules out the next
+smaller cardinality by enumerating all increasing choices through 0 with
+the same elementary volume bound. Exact independence of the residual
+saturated graphs is checked by exhaustive inclusion/exclusion at a vertex.
+
+Every five-set, including all noncycles. For 92≤n≤97 the full conclusion
+holds for every choice of at most five holes in every one of the five
+templates. This stronger proof also gives the four-hole conclusion without
+using the four-hole extension theorem: any smaller deletion can be enlarged
+to have size five, taking the newly discarded old vertices into the exterior.
+
+To see this, let |T|=5 so 14≤|O|≤19. Choose any surviving old vertex u and
+a subset P of its surviving template neighborhood. This P is free in G.
+Set l(x)=|N_B(x)∩T|, and let L be its sum over P. At least |O|−L vertices
+in O are anticomplete to P. Any free set of their induced graph is free
+in G: a contained triangle would remain a triangle there, and an ambient
+bare edge remains bare upon restriction. Their induced graph splits at
+this order. It therefore has a free k-set as soon as it has at least q(k)
+vertices, with q(1..6)=(1,3,6,9,14,18) from the classical R(3,k).
+Consequently |P|+k=17 and L+q(k)≤14 suffice. For a fixed u,k the cheapest
+P of size 17−k consists of the surviving neighbors of smallest loss.
+
+Each template has 29,034,396 five-sets. This one-root test certifies all
+of them on templates 0,2,3,4, and all but 166 on template 1. In each
+remaining case one may adjoin a saturated old vertex z to P: choose
+z outside T with l(z)=0 and ensure P consists of 14 neighbors of u
+different from and B-anticomplete to z. These vertices remain anticomplete
+to z in G, and z has no exterior neighbor. The following certificates
+for the two residual shift orbits have total loss 11 on P. At least three
+exterior vertices are anticomplete to P union {z}, giving two additional
+free vertices, hence 14+1+2=17.
+
+ T                     z   u      P
+ 0 9 27 36 56         34  70      3 6 10 16 41 44 47 49 51 54 58 69 71 82
+ 0 9 27 36 63          2  49     20 26 30 33 37 48 50 61 65 68 70 72 75 78
+
+Compile verify_order83_five.cpp with the same two C++ source dependencies
+and run on order83_examples.tsv. It checks all C(82,4)=1,749,060 five-sets containing
+0 on each template, recomputes the saturated-vertex extension at every
+remaining case, and multiplies the two class counts by 83/5. The resulting
+host conclusion permits arbitrary additional edges on the copy and
+arbitrary ambient bare edges.

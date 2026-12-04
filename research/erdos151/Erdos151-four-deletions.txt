@@ -167,3 +167,47 @@ Run python3 verify_four_spokes.py. Compile verify_four_holes.cpp with
 c++ -std=c++17 -O3 and pass either original red DIMACS file as its sole
 argument. The standalone program asserts all five reported four-set
 counts and the five-cycle count for each dataset.
+
+An independent criterion from surviving neighborhoods
+
+Write l(a)=|N_B(a)∩T| and let u be a surviving template vertex. Choose
+any subset P of its surviving template neighbors. P lies in N_G(u), so
+it is free. Each a in P has at most l(a) neighbors outside the copy,
+because its surviving template edges already occupy r−l(a) of its at
+most r incident slots. Thus at least |O|−sum_{a in P} l(a) exterior
+vertices have no neighbor in P. Any free set on an induced subgraph of
+these vertices remains free in G and can be united with P. To justify
+the ambient statement, an ambient bare edge or triangle contained in
+the set would already be a forbidden clique in that induced subgraph.
+
+Here the target size is r+1. Start with all r−l(u) surviving neighbors,
+then omit j of the neighbors with greatest loss. This minimizes the
+bound on exterior neighbors for fixed j. It suffices to find l(u)+j+1
+free exterior vertices. For target sizes 1,2,3,4,5 the sufficient
+exterior orders are 1,3,6,9,14. Each of these small K4-free graphs
+splits, and the stated free sizes follow from the triangle Ramsey
+numbers. This argument gives the Erdős bound without needing to color
+the whole host.
+
+Applying this test to the four-hole patterns left by the splitting
+test gives the following total counts for the original inequality.
+
+  180-vertex template     four-hole patterns certified out of 42,296,805
+    host 181 or 182                        42,288,885
+    host 183                               42,291,045
+    host 184                               42,294,465
+    host 185                               42,296,445
+    hosts 186 through 193                  42,296,805
+
+  193-vertex template     four-hole patterns certified out of 56,031,760
+    host 194                               55,953,788
+    host 195                               55,954,174
+    host 196                               55,963,052
+    host 197                               56,004,933
+    host 198                               56,029,251
+
+For each pattern the guarantee holds for every permitted host with
+arbitrary ambient bare edges. Compile verify_template_neighbors.cpp with
+c++ -std=c++17 -O3 and pass one of the two original DIMACS files. The
+checker independently recounts each sum of losses using common-neighbor
+counts and by visiting each surviving template neighbor.

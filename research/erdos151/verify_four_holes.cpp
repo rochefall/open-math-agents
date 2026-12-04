@@ -278,6 +278,7 @@ std::uint64_t pentagons(const Graph& graph) {
     return n*walks[0]/10;
 }
 
+#ifndef ERDOS151_FOUR_HOLES_LIBRARY
 int main(int argc,char** argv) {
     require(argc==2);
     Graph graph=read_complement(argv[1]);
@@ -300,3 +301,4 @@ int main(int argc,char** argv) {
     for (auto count : totals) std::cout << ' ' << count;
     std::cout << "; five-cycle count " << cycles << '\n';
 }
+#endif

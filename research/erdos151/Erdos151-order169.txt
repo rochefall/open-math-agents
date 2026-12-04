@@ -1,0 +1,46 @@
+An induced triangle-free 27-set on 169 vertices
+
+Every K4-free graph on 169 vertices has an induced triangle-free set of
+at least 27 vertices. The conclusion extends to larger orders by restriction.
+
+Suppose that the maximum induced triangle-free order is at most 26.
+Adding edges to saturation preserves this hypothetical upper bound.
+Every open neighborhood is triangle-free, so the maximum degree is at
+most 26. Every host edge has at most 16 common neighbors. Indeed start
+an independent set with an endpoint a of the edge, then greedily choose
+four more vertices after successive closed-neighborhood deletions. All
+pages of the edge disappear at the first deletion. At least
+169−5·27=34 vertices survive all five deletions. The standard Ramsey
+recursion gives R(4,5)≤R(3,5)+2R(3,4)≤14+18=32, using the same small
+triangle Ramsey values as the proper-link verifier. Choose five further
+independent vertices among the survivors. The resulting independent
+ten-set is disjoint from the independent set of pages. Their union
+is bipartite, so their combined size is at most 26.
+
+Use the ordinary random-priority selection, keeping each vertex if its
+earlier neighbors are independent. It always induces a triangle-free
+subgraph. At a link of order d, write e for its edges, M for its
+two-edge paths, x for its neighbor-degree deficit relative to 26, and
+J for a lower bound on blocker incidences at the 168−d nonneighbors
+of the center. Apply the established exact independent-set recurrence
+and the same discharging slopes 4/25 and 1/50 as at the neighboring
+orders. The local inequalities are
+
+    169 p_v > 26 + (4/25)[x−d(26−d)] + (M−J)/50.
+
+The first correction sums to zero, and the second has nonnegative sum.
+Their sum therefore implies an expected set size exceeding 26.
+
+For d<26, the published proper-contact verifier gives 56,908 rows.
+Its smallest exact margin is 1189/2523675 at (d,e,M,x,J)=(24,48,609,0,192).
+At d=26 the open neighborhood is maximum, O=142, and its contact slack
+K=108−2e−x is nonnegative. Thus e≤54. Impose the existing bound
+U≤min(e,26,floor((26+4K)/2)) on unique blockers and the two mixed-pair
+scalar lower bounds on J. For each e maximize 8x−J over every integral
+x between zero and 108−2e. The finite check covers the full permitted
+two-edge-path interval. It verifies 9,839 realizability-relaxed rows with
+smallest margin 19/9450 at (26,53,228,0,331). The 13,449 conditioned
+recurrence calls include infeasible rows eliminated by the recurrence.
+
+Run verify_order169.py next to verify_conditioned_links.py,
+verify_mixed_pair_pressure.py and verify_proper_contact.py.

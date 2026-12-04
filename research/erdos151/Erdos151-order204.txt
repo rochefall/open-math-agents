@@ -1,0 +1,102 @@
+Every 204-vertex K4-free graph contains an induced triangle-free 30-set
+4 December 2026
+
+In a saturated 204-vertex K4-free graph suppose every induced triangle-free
+set has size at most 29. The 192-vertex theorem in the same packet implies
+that every vertex link has vertex cover number at least 12: otherwise
+remove that vertex and a cover of at most 11 neighbors, choose 29 vertices
+in the remaining triangle-free induced set and adjoin the removed vertex.
+Every degree is at most 29 because its link is itself triangle-free.
+
+The earlier independent-book argument already supplies book cap 17, since
+204−4·30=84≥R(4,8). A vertex of degree 29 has O=174 nonneighbors and, in
+its link with e edges, J≥2O−29 and J≤16e, hence e≥20. The cover-complement
+inequality therefore gives 30|C|≥348+e>360, or |C|≥13. The independence
+number of this link is at most 16. A proper-degree link also has independence
+number at most 28−12=16. Every ambient book is independent within an
+endpoint's link, proving the sharper book cap 16.
+
+Use slope 1/8 and diamond coefficient 9/500. The local forest score at v,
+times 204, must exceed
+        29 + [x−d(29−d)]/8 + (9/500)(M−J)
+with the same notation and cancellation identities as in Erdos151-order205.txt.
+The ordinary forest estimate uses the book cap 16. At proper degrees use
+the shared-remote charge in the crossing budget. At d=29 the maximum degree
+inside the link is at most 29−ceil((348+e)/30), by taking the complements of
+its independent neighborhoods as covers. The advanced estimate on the remaining
+rows uses the same forest telescope and four-parameter affine minorants as the
+205 proof, here with q=12 uniformly. All parents meet this cover condition,
+so the weights require no degree-deficit correction. The all-degree contact
+inequality gives every host link at most floor((29²−4·174)/2)=72 edges.
+For each vertex of local degree t its additional page mass is at most
+min(15t,72−max(t,12)), by the same exterior-cover count as in the 205 proof.
+One can keep all 2J0 units for any guaranteed J0≤J, decreasing individual
+loads if necessary. In the incremental book integral replace the previous
+exponent 16 by 15, since an edge within the link has at most 15 pages other
+than the root. The probability term includes half the difference between
+the combined book-and-cover lower bound and the cover-only lower bound.
+
+Local three-vertex exchange. If two ordinary unique pages have consecutive
+bases at s and their common remote is z, write their contact sets as {s,a,z}
+and {s,b,z}. The old neighbors a,b are distinct, and s,z are nonadjacent.
+Suppose a nonedge {s,t} is an admissible pair at two four-contact nonunique
+pages V,W. Admissible means the pair consists of contacts, covers the page's
+blockers, and dominates its other contacts. When t differs from z, delete
+s,t,z, and insert the two ordinary pages and V,W. Each individual insertion
+has lost all its blockers. For the two ordinary pages there is no common
+surviving old contact. With either ordinary page its sole possible surviving
+contact is a or b, adjacent to s, so a mixed triangle would give a K4.
+For V,W a common surviving contact is adjacent to s or t and again forces
+a K4 if the two pages are adjacent. All four insertions lie in N(s).
+This augments the 29-set to 30. If t=z, deleting s,z and inserting one
+nonunique page and the two ordinary pages already augments. Thus internal
+ordinary roots enforce capacity one at every admissible old pair, and
+capacity zero at the pair with their own remote.
+
+These forbidden pairs are distinct. A coincidence at two different
+internal roots would make each root the remote of the other. Delete these
+two roots, insert both ordinary pages of the first and one ordinary page of
+the second. Each insertion has exactly one surviving old contact. Those
+of the first two are its two rim neighbors, to which its remote is
+nonadjacent. The third surviving contact is adjacent to that remote, and
+therefore distinct from both. All three new pages belong to the first
+root's neighborhood. This would augment the maximum triangle-free set.
+
+In the notation of the full remote-cycle proof, let m=29 and let F be the
+number of internal ordinary roots. If L of the H initially available isolates
+must stay uncovered, the combined two incidence bounds have numerators
+ 8(O−U−r−K+j−2w)−m(m−1)+2e−(m−1)H−b−w+6X
+            +3F+min_((L≤h≤H))[(m−18)(H−h)+h(m−b−j+F)]
+for 6E, and
+ 4(O−U−r−K+j+X)−6j−binom(m,2)+e−binom(b+j−F,2)+6L+F
+for 2E. Here J=2O−U+E. These are the directed and unordered safe-pair counts
+with the three-vertex exchange applied, as proved in the remote-cycle note.
+
+The index uses aggregate run lengths, valid for all configurations. If P
+positive ordinary path runs and c pure cycles occur, let n_i count the positive
+runs of length i (1 through 4), and let c5 pure cycles have length five;
+the others have length four. Thus
+  n2=b−X−P−3n4−2n3−4c−c5;   n1=P−n2−n3−n4.
+There are w+X−P nonclean Q-vertices without an ordinary incident edge:
+the b−X ordinary edges occupy exactly b−X+P vertices, among a total b+w.
+Distinct cycles and runs of length at least three use distinct remote
+witnesses, from those eligible Q-vertices and the H isolates. Cycles and
+four-edge runs require an isolate. Three-edge runs served by isolates also
+lock them for the four-contact count (see the remote-cycle proof). Hence
+  c+n4≤H,  c+n3+n4≤H+w+X−P,
+  L≥c+n4+max(0,n3−(w+X−P)),     F=b−X−P.
+Enumerating this relaxation, treating L as its lower bound, and retaining
+the minimum over all shapes gives a lower bound for the actual J. Taking the
+maximum with the older incidence bounds remains valid. For fixed K, each shape
+contributes a maximum of three affine functions of (O,e), with integer ceiling;
+verify_204_page_bounds.py removes coordinatewise dominated triples before
+evaluating them. The additional bound is used for K≤16.
+
+The 204 checker and JSON file accompany the earlier forest, conditioned-link,
+rooted-index and repaired-order modules. Run python3 verify_order204.py.
+
+The deterministic weighted check covers all 2,355 (e,M) pairs in the
+residual intervals for e=58 through 72, for every possible neighbor deficit.
+The least margin in this check is 469839054418283635797310203222434548161323/252693449496460859602763945647538538750000000
+at (e,M,x,J)=(70, 311, 0, 435). Restriction to 204 vertices gives the result
+for every larger order as well.

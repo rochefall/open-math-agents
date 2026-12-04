@@ -1,0 +1,127 @@
+Two further order bounds from ordinary-run substitutions
+
+Use the notation and the forest proof in repair_boundary_notes.txt.
+An internal ordinary root s of Q has two ordinary pages y,Y on bases
+sa,sb, with a≠b and common remote z. Thus the contacts of the pages
+are respectively {s,a,z}, {s,b,z}. The old vertices a,b are nonneighbors
+of z. Let s,t be an admissible pair, meaning two nonadjacent contacts of
+a site that cover all its blockers and dominate its other contacts.
+
+If t≠z there is at most one four-contact nonunique site at s,t. Given
+two such sites W,W', delete s,t,z, and insert y,Y,W,W'. All four
+additions lie in N(s), which is triangle-free. Their old blockers are
+gone. The two ordinary pages have no common surviving old contact.
+A surviving old contact of either ordinary page is its base endpoint
+a or b and therefore neighbors s. A surviving old contact shared by
+W,W' must neighbor s or t. In each case the possible triangle with
+two adjacent new vertices and an old vertex would force a K4. This
+contradicts maximality. If t=z, delete s,z and insert y,Y and a single
+site W to reach the same contradiction. The pair s,z has no site.
+
+The forbidden pairs {s,z_s} are distinct over all F internal ordinary
+roots. Repetition would require two roots s,t with z_s=t and z_t=s.
+A substitute at t must meet a or b, by deleting s,t and inserting the
+two ordinary pages at s and this substitute; here all additions lie in
+N(t). An ordinary page at t has contacts t,s,c where c neighbors t,
+while both a,b are nonneighbors of t. That page misses both, impossible.
+
+These observations sharpen both page counts. In the directed bound in
+mixed_pair_pressure.txt choose one ordinary page at each internal root.
+Its one-remote allowance can be removed: a regular page containing its
+remote would admit the zero pair at that root. The P4 and C4 admissions
+were already safe. Besides those F removed allowances, the two baseline
+directions of each distinct forbidden nonedge never occur, giving
+a gain of 3F. Only h uncovered roots can admit a second directed page
+for a nonedge, and its opposite root can neither be closed nor internal.
+There are at most b+j−F−1 candidates, instead of m−1, for each h. Retaining h in
+the previous directed lower bound instead of replacing it by H improves
+that bound by (m−18)(H−h). With the new multiplicity saving this gives
+the increase
+
+          3F + min_{locked≤h≤H}[(m−18)(H−h)+h(m−b−j+F)].
+
+For unordered pairs the number of eligible endpoints for a duplicate
+falls from b+j to b+j−F. The F distinct forbidden pairs remove baseline
+slots as well. In the four-contact site count, each of the locked roots
+must remain empty, saving two possible P3-with-isolate or claw pages.
+Thus the increase over the previous 2E numerator is
+
+       6 locked + F + binom(b+j,2)−binom(b+j−F,2).
+
+The run enumeration and the reason the roots stay locked are as follows.
+Write P for the number of positive ordinary path runs after deleting
+the X exceptional edges in the w nonclean path and the remaining cycle
+components. Write c for the number of fully ordinary cycles (length
+four or five), c5 of which have length five. For path runs let ni count
+those of length i=1,2,3,4. Then P=n1+n2+n3+n4 and
+
+          n2 = b−X−P−3n4−2n3−4c−c5,        F=b−X−P.
+
+All internal roots of a fully ordinary cycle are counted in F. There
+are precisely Z=w+X−P nonisolated nonclean Q-vertices incident solely
+to exceptional edges: each exceptional-edge endpoint is counted once,
+using the empty gaps between successive exceptional edges and any empty
+terminal gaps on paths. Every fully ordinary cycle and every run of
+length four needs a distinct uncovered Q-isolate as remote. Every
+three-run needs a distinct vertex among those isolates and the Z
+eligible nonisolated roots, by the two-deletion constraints in
+remote_cycle_exchange.txt. Moreover none of the selected isolates can
+be promoted using a claw or a P3 with isolate: it is anticomplete to
+the run, whereas a prospective substitute must meet the neighbor pairs
+of two consecutive internal roots. Those neighbor pairs are disjoint and
+the prospective substitute has at most one remote. At least
+locked=c+n4+max(0,n3−Z) uncovered isolates therefore remain empty.
+The verifier takes the minimum over a superset of the resulting profiles;
+verify_204_page_bounds.py indexes the three affine bounds once per K.
+
+At orders n=178,191 the book cap is 17 by the argument in
+repair_boundary_notes.txt (there are respectively at least 38 and 75
+remaining vertices at the final Ramsey step). The global link cover
+lower bounds are respectively 8 and 12, from the proved orders 170 and
+179 in the previous dimension. At 178 a neighbor a of ambient degree
+27−delta actually has cover at least 12−delta. To see this write O' for
+the number n−deg(a)−1 and e' for the edge count of its link. Its at
+most (delta+1)e' unique sites and its book cap imply
+
+             16e' ≥ J' ≥ 2O'−(delta+1)e'.
+
+For delta=0,1,2,3 this gives e'≥18,17,16,16 respectively. In the
+vertex-cover inequality (B) of repair_boundary_notes.txt, with Ramsey
+values 3,6,9,14, the lower bounds on the cover are consequently
+12,11,10,9. For delta≥4 the global 8 suffices. The unusually high
+edge counts at order 178 use q=12 and the same rigorously bounded
+degree-deficit loss as in the 179 proof. The other counts use q=8.
+
+For the local book-mass coordinate b_a, the outside edge count f' in
+the ambient link of a satisfies k+f'≥tau(link(a)): choose the k
+common neighbors with v and a cover formed from one endpoint per
+remaining edge. Hence b_a≤emax−max(k,q0), where q0 is the valid global
+cover lower bound. Replacing an old cap by this smaller one is certified
+by linear interpolation between the already rounded-down endpoint costs,
+then another downward rounding. Every resulting plane remains a lower
+bound. The dual slopes are the existing repaired_order_planes.txt rows
+at the preceding certified order and at max(0,e−2) edges; their exact
+intercepts are recomputed for the new data.
+
+The two integer discharging rates are (133/1000,1/50) at order 178
+and (4/25,1/50) at 191. All assumptions, conditional independent-set
+coefficients, nonnegative forest contributions, and cancellation on
+summing are those in repair_boundary_notes.txt. The finite replay is
+
+       python3 verify_cycle_orders.py 178 191
+
+Exact final results in the unified replay:
+
+   n   type       rows     minimum margin
+  178  proper     87494    457/2390850                         d26 e49 M177 x26 J237
+  178  maximum    12887    4003006147347169/
+                           9419588158802421600                 e24 M182
+  191  proper    103177    9001/24864840                       d26 e58 M527 x8 J224
+  191  maximum    15570    320577564852717649080530864611/
+                           533810415856372932677400000000000   e58 M213
+
+Thus every K4-free graph on at least 178 vertices contains an induced
+triangle-free 28-set; at 191 vertices the guaranteed size rises to 29.
+Restriction to the stated order gives these conclusions at every larger
+order. The graph arguments and the exact arithmetic replay together
+prove these thresholds; full-problem Lean formalization is separate.

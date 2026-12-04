@@ -1,0 +1,93 @@
+Three deletions at an internal ordinary root
+
+Let S be a maximum induced triangle-free set of size m in a K4-free
+graph, and use the ordinary unique-page graph Q of rooted_pages.txt.
+At an internal point s of an ordinary run, its two pages have precisely
+the old contacts {a,s,z} and {s,b,z}. Here a,b are distinct old
+neighbors of s, the common remote z is adjacent to neither, and sz is
+absent. For two old nonneighbors s,t an outside page uses their pair
+when it sees both, they cover its old blockers, and every remaining old
+contact of that page neighbors at least one of them.
+
+For each t other than z at most one four-contact page can use {s,t}.
+Indeed, delete s,t,z. Insert both ordinary pages and two alleged
+four-contact pages using {s,t}. Each new vertex has lost its blockers.
+Two of the latter pages sharing a surviving old neighbor cannot also
+be adjacent: that neighbor sees s or t and the four would form a K4.
+The two ordinary pages have no surviving common old contact. A surviving
+old contact shared with an ordinary page must be a or b, hence neighbors
+s and again excludes adjacency by K4-freeness. Finally all four new
+vertices lie in the triangle-free neighborhood of s. This would gain
+one vertex. For t=z the same argument deletes just s,z and inserts
+both ordinary pages and one alleged four-contact page. Thus no such
+page uses {s,z}. SafePairExchange.lean checks the general family-size
+bound shared_remote_pair_capacity.
+
+The forbidden unordered pairs {s,z} for the different internal positions
+are distinct. Repetition could only come from two internal positions
+s,t that are each other's remote. The vertices a,b from the run at s
+are anticomplete to t. An ordinary substitute at t on a base tc with
+remote s sees neither a nor b, since c neighbors t. Deleting s,t and
+inserting the two ordinary pages of s and this substitute is impossible
+by the two-deletion constraint of remote_cycle_exchange.txt. Equivalently,
+the three inserted vertices lie in N(t) and have no old obstruction.
+
+Here are the resulting bounds in the notation of repair_boundary_notes.txt
+and mixed_pair_pressure.txt. Write p for the clean unique edges, b for the
+other unique edges, r for the closed three-contact centers, w for the
+number of nonclean path components, H for the initially vacant isolates,
+j=H+w and X for the exceptional unique edges. In the maximum link S=N(v),
+write O for the number of nonneighbors other than v, e for the link edge
+count, K for contact slack, U=p+b and E=J−2O+U. Write F for the number of
+internal ordinary positions. If there are P ordinary path runs after
+removing the exceptional edges, F=b−X−P, including every vertex of each
+completely ordinary cycle.
+
+Every ordinary cycle and ordinary four-edge run requires a distinct
+H-remote that cannot have a substitute. A substitute at z would have to
+see one of the two rim neighbors of each internal position, by the
+two-deletion constraint. Its contacts on the run form an independent
+set, so an internal position cannot be one of these contacts. On a
+cycle no positions remain, and on a four-edge run the two endpoints
+cannot cover its three internal positions. An ordinary three-edge run
+requires both of its endpoints as contacts. If its remote is an H-isolate,
+neither a claw substitute nor a P3-plus-isolate substitute can be promoted
+there: both require at most one contact outside the remote's closed
+neighborhood. Let L be any lower bound on the resulting count of still
+vacant H-positions. Distinct runs of length at least three and cycles use
+distinct remotes by the simultaneous alternating exchange.
+
+The previous unordered numerator for 2E was
+
+    A = 4(O−U−r−K+j+X)−6j−binom(m,2)+e−binom(b+j,2).
+
+Initially closed roots and all F internal roots admit no doubled
+opposite pair. Only pairs among the remaining b+j−F roots can double;
+the F forbidden pairs have no occurrence at all. The exceptional
+four-contact stars and P3-plus-isolates together number at most
+2(j−L). Therefore
+
+    2E ≥ A + binom(b+j,2)−binom(b+j−F,2)+F+6L.
+
+The previous directed numerator for 6E was
+
+    D = 8(O−U−r−K+j−2w)−m(m−1)+2e−(m−1)H−b−w+6X.
+
+If h positions remain vacant after promoting four-contact substitutes,
+the derivation of (5) in mixed_pair_pressure.txt retains the term
+(m−18)(H−h) on top of D before minimizing. A vacant root can double
+only with the other b+j−F−1 initially nonclosed, noninternal positions.
+This removes at least h(m−b−j+F) possible excess charges. In addition
+both base directions of each forbidden pair disappear. Each internal
+position's single unsafe regular-page allowance also disappears: its
+only remote is z, and a regular 2K2 page seeing both s and z would have
+them on opposite edges, hence would use their forbidden pair. Thus
+
+    6E ≥ D + 3F + min over L≤h≤H of
+                      [(m−18)(H−h)+h(m−b−j+F)].
+
+The proposed degree and incidence tables use these integer inequalities
+as lower bounds on J. For example at n=204,m=29,O=174,e=71 and zero
+neighbor-degree deficit, the former usable lower bound was 403. The new
+bound is 456. This is a local conclusion about all hosts realizing the
+parameters. It does not assert that such a host exists.
