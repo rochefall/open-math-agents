@@ -1,0 +1,381 @@
+Erdős 151 from the three book sizes of a triangle
+4 December 2026
+
+Theorem A. Let G be a finite K₄-free graph on n vertices. For each
+triangle, write a≤b≤c for the numbers of triangles incident with its
+three sides, including the triangle itself. If every triangle satisfies
+one of the following conditions, then τ(G) ≤ n − H(n).
+
+    c ≤ 3
+    b ≤ 2                        with c arbitrary
+    a ≤ 2, b = 3, c ≤ 6
+    a ≤ 2, b = c = 4
+
+In particular, if every edge has book size at most four, it suffices that
+each triangle containing a four-page edge have a side of book size at
+most two. Other triangles may have three sides of book size three.
+The criterion also allows unbounded book size. For example it contains
+all K(2,2,m) and K(2,3,6), without removing any private pages.
+
+Theorem B. There is a second uncapped criterion. Suppose each triangle
+with c≥4 satisfies a≤2 and b≤3. Then the same Erdős bound holds, and all
+edges of residual book size at least four can be given the same color
+before solving the residual constraints. This includes K(2,3,m) for
+arbitrarily large m. There is no restriction on triangles having c≤3.
+Theorems A and B are separate sufficient hypotheses; each is applied to
+a whole triangle family, not chosen independently per triangle.
+
+The proof first handles the case where all books have at most four pages
+and every triangle has a side of size at most two. Section 3 proves
+Theorems A and B while also retaining triangles without such a side.
+
+Here H(n) is the guaranteed independence number of a triangle-free graph
+on n vertices. The number τ(G) is the least size of a set meeting all
+maximal cliques of order at least two. The number of triangles on an edge
+is its book size. Section 4 treats a single four-page edge inside an
+incidence block.
+
+1. Exact elimination of shared sides
+
+Give a variable to each host edge and a three-variable constraint to each
+triangle, requiring both colors among its sides. Two distinct triangles
+share at most one side. Three different triangles cannot pairwise share
+three distinct sides: the shared sides would form either a host triangle,
+which already determines the same constraint from any two sides, or a star
+whose three leaves are pairwise adjacent, giving a K₄.
+
+Peel off any triangle with a side occurring just once in the current
+family. At reconstruction, process these triangles in reverse. Give its
+private side a color opposite one of its other sides, first setting any
+still uncolored side arbitrarily. The private side has not been used in a
+triangle restored earlier. An empty remaining family is already solved.
+
+In the remaining family every triangle has a side occurring exactly twice:
+its original side of multiplicity at most two can only have lost occurrences.
+Join the two triangles at each such side. The resulting auxiliary graph has
+no isolated vertex. Start with all its edges and remove an edge whenever the
+remaining edges still cover all vertices. In this inclusion-minimal cover
+every edge has an endpoint of degree one; otherwise it could be removed.
+Thus the cover is a disjoint union of stars. Each has one, two, or three
+leaves, since each triangle has only three sides.
+
+A selected shared side is a connector private to its two triangles. Every
+other side in a star is a boundary variable. These boundary occurrences
+are distinct within the star. A center and leaf cannot share a second
+side; two leaves sharing a further side would give the prohibited family
+of three triangles described above. A star of t triangles therefore has
+3t−2(t−1)=t+2 boundary variables, at least four.
+
+Form a signed row on those variables. Read a center boundary side in its
+original color and a leaf boundary side in the opposite color. The
+connectors can be filled exactly when both colors occur in that signed row.
+Indeed, a leaf with outer colors a,b permits either of the connector
+colors 1−a and 1−b. A fixed center boundary side permits only its given
+color. There are three nonempty sets of possible colors for the three
+center slots. A mixed choice across these slots exists whenever both
+colors occur in their union. If both colors are available only in the
+same slot as witnesses, select a color at a different slot first and put
+the opposite color in the flexible slot. This proves necessity and
+sufficiency. Connectors of different stars can be filled independently.
+
+2. Signed rows, distinct representatives and Thomassen's theorem
+
+Consider rows of signed literals on distinct variables in each row.
+A literal has value c(x) XOR s, where s is its sign bit. If each row has
+at least four variables and each variable occurs at most four times, all
+rows can be split simultaneously, for arbitrary signs.
+
+For every collection of m rows there are at least 4m incidences with at
+most four per variable, giving at least m distinct variables. Hall's
+theorem assigns each row i a different representative x. Draw an arc from
+x to each other variable y in i, with bit weight
+
+    w(x,y) = 1 XOR s(i,x) XOR s(i,y).
+
+Setting c(x) = c(y) XOR w(x,y) gives the row two opposite literal values.
+An unmatched variable has no outgoing arc. Take a sink strongly connected
+component C, meaning no arc leaves it. If it contains an unmatched vertex,
+it consists of just this vertex; give it either color. Otherwise its |C|
+matched rows have all their variables inside C. Counting the incidences
+again forces four variables per row, four occurrences per variable, and
+no occurrence of a variable in C in any external row. Each vertex in the
+resulting simple digraph has three incoming and three outgoing arcs.
+
+Thomassen's weighted even directed cycle theorem gives a directed cycle
+in C of total weight zero modulo two. Fix a bit on one vertex and propagate
+the equations around the cycle. The zero sum makes them consistent.
+Every vertex has a directed path to a chosen cycle or an unmatched sink.
+Color all other vertices backward along shortest paths to the colored set,
+using one successor at each vertex. The row matched to each colored
+representative now has two opposite literals. This proves the signed-row
+claim and applies to the projected stars in Section 1.
+
+Restore the connectors and peeled triangles. Keep all red edges and all
+edges outside triangles as a spanning graph F. A triangle in F would be a
+monochromatic triangle in the original coloring. Each nontrivial maximal
+clique of G is a triangle or a bare edge, and F contains an edge of each.
+Thus an independent H(n)-set in F contains no whole nontrivial maximal
+clique of G. Its complement witnesses the asserted bound.
+
+3. Mixed book sizes and precolored edges
+
+For the full theorem, join triangles across the two-page edges after
+peeling, as before. Include isolated vertices of this auxiliary graph as
+singleton rows; an edge cover is taken only on its nonisolated vertices.
+Singletons keep their three unsigned host variables. Each point x that
+remains on the boundary occurs once per incident surviving row in which
+it appears. Write d(x) for this residual count. Charge 1/d(x) per
+occurrence; every used column then has total weight exactly one.
+
+All allowed triangle profiles persist if multiplicities decrease. In a
+singleton all sides occur at least three times before grouping, so the
+hypotheses force all three to have multiplicity three. Its weight is at
+least one, with equality possible only on three degree-three points.
+
+In a leaf, the two boundary sides pay at least one half between them.
+A side of degree at most two already pays one half, with a positive
+contribution from the other. For the remaining allowed pairs,
+1/3+1/6 and 1/4+1/4 both equal one half. Equality can occur only for
+the unordered pair of degrees (3,6) or (4,4). The same pair estimate
+applies to a center with just one leaf. A two-triangle star pays at
+least one. A center with two leaves receives at least one from the
+leaves and one more positive term of its own. Three leaves contribute
+at least three halves.
+
+Hall again gives a row matching. In a closed matched sink, equality of
+row and column counts forces all rows to weigh exactly one and all
+incidences of its points to stay in the sink. A tight singleton uses
+only degree-three points. A tight diamond has a boundary variable of
+degree at least four on EACH side of the diamond: either of the two
+possible half-weight pairs has such a variable. These two sides carry
+opposite signs. Set all degree-four-or-higher variables of the sink to
+zero; every diamond row now has both signed values. The singleton rows
+form an unsigned subfamily of original host triangles on degree-three
+points, disjoint from these fixed variables. Their incidence is
+triangle-free in the configuration sense of Section 1 and has maximum
+degree three. The cubic completion from the preceding research note,
+together with Choi, Kwon and Park, Corollary 6.2, splits them. Assign any
+remaining sink variables arbitrarily and extend backward outside the
+sinks. This proves Theorem A, including the mixed (3,6) equality case.
+
+More generally, the actual-weight test works when every row weighs at
+least one and all tight rows either are unsigned original triangles on
+degree-three points or contain both literal signs on variables of degree
+at least four. Keeping the same condition on tight singleton rows,
+suppose instead that every tight nonsingleton row has width at least
+four and all its variables have degree at least four. The two sorts of sink
+cannot mix; use Thomassen's theorem in the latter. These two tests rely
+on different ways of coloring whole sinks.
+A simpler weighted sufficient condition is independent of signs.
+For each residual variable x, with occurrence count d(x), attach weight
+1/max(4,d(x)) to each of its incidences. If every row has total weight
+at least one, Hall still holds because every column has weight at most
+one. In a matched sink with no unmatched variable, the total internal
+weight must equal both the number of rows and columns. Each row and
+column is saturated and no column has an external incidence. Each row
+has at least four entries since weights are at most 1/4; each column has
+at least four since its total is one. Thus the internal digraph has
+minimum in- and out-degree at least three, which is all Thomassen needs.
+This test uses residual multiplicities after peeling and projection, so
+can handle large ambient books. For example K(2,4,4) projects to an
+exactly 4-regular square system of 16 rows on 16 variables. Adding
+seventeen new private pages on a four-page edge gives a 21-page edge
+and the same residual system.
+
+Proof of Theorem B. In the star system fix every boundary variable of
+residual degree at least four to zero. If a row already has both literal
+values, it is finished. If it has one fixed literal value, it is now an
+ordinary clause asking for at least one remaining literal of the opposite
+value. A row with no fixed values still asks for two different values.
+
+A singleton involves only degree-three variables. In every constituent
+triangle of a nonsingleton star there was at most one high-degree side,
+and any selected connector has degree two. For a one-leaf star, two
+fixed variables would have to occur on opposite sides of the diamond,
+with opposite signs; that row is finished. An unfinished one-leaf row
+therefore has at least three free variables. A two-leaf row has five
+variables, and an unfinished row can have at most two fixed ones on its
+leaf side or one on its center side. A three-leaf row has six variables
+and at most three fixed ones. Hence all unfinished rows have at least
+three distinct free variables, each appearing in at most three rows.
+
+Hall matches those rows to distinct free representatives. For an ordinary
+clause set its representative immediately to the value that satisfies the
+clause; this representative is a colored root with no outgoing arcs.
+Other matched rows get the signed arcs of Section 2. In a closed sink
+without any colored root or unmatched vertex the same tight count, now
+with three, forces every row to have exactly three free variables and
+every variable to occur internally three times. Such a row must be an
+original unsigned singleton: it is not an ordinary clause and every
+unfixed nonsingleton has width at least four. Split these cubic sinks by
+the configuration theorem. Extend all other colors backward and restore
+the connectors and private sides. If a peeled triangle contained a side
+of originally high degree that has since disappeared from the core, the
+reconstruction is unrestricted on that side. The uniform prescription
+above is on the residual high variables.
+
+This test also applies to any proposed collection of precolored variables
+for which each unfinished row has at least three free variables of
+remaining occurrence at most three and every remaining NAE
+row of width exactly three is an original unsigned triangle. Fully
+satisfied rows may be discarded before computing these counts. For
+K(2,3,19) there are 57 diamond rows and only 44 residual variables
+before fixing the high edges. The prescribed-color proof works even
+though a matching of those 57 rows into distinct variables is impossible.
+
+There is also an exact decision once the rows admit distinct
+representatives, even when the weighted test fails. With any fixed row
+matching, every sink containing only matched variables must contain an
+even-weight directed cycle. The preceding construction proves sufficiency.
+Conversely, in an existing split coloring choose in each matched row a
+successor with opposite literal value to the representative. Following
+these arcs in a closed matched sink produces a directed cycle. Its
+equations telescope, so its weight is even. This equivalence holds with
+arbitrary signs. An unsuccessful search for a row matching is inconclusive.
+The accompanying implementation exhausts simple cycles when it has to;
+no polynomial runtime is claimed for this implementation.
+
+In particular, suppose the sum over host edges of max(book size−3,0) is at
+most two. Every subfamily of m original triangle rows using v variables
+satisfies 3m ≤ 3v+2, hence m ≤ v. Hall supplies distinct representatives.
+One can use the original unsigned rows directly, including triangles with
+three high-book sides. Thus the cycle test is exact throughout this
+small-excess class. A failed coloring is an obstruction to the spanning
+comparison method; proving the original transversal inequality requires
+only a single sufficiently large free set.
+
+4. The case of a single four-page edge inside a block
+
+Consider the bipartite incidence graph of supported edges (points) versus
+triangles (lines). Use maximal biconnected blocks, counting a bridge as a
+two-vertex block. Suppose that in every block B the sum of
+max(degree in B−3,0) over point vertices is at most one. This includes
+hosts with just one four-page edge and all other books of size at most
+three. In a counterexample some ENTIRE block must have all the following
+properties at once:
+
+  • Every line in the block has all three incidences in the block.
+  • Exactly one point p has degree four, exactly one q has degree two,
+    and every other point has degree three. The block is square.
+  • In the ordinary graph consisting of the block's host edges, the
+    odd-degree vertices are exactly the symmetric difference of the
+    endpoint sets of p and q. In particular this graph is not Eulerian.
+  • The real unsigned line-by-point incidence matrix is nonsingular.
+    Consequently the block cannot contain an octahedron of eight
+    triangle lines, or two cones on the same even cycle with all their
+    triangle lines present.
+
+Here is the proof. In an unsplittable host, take an inclusion-minimal
+unsplittable triangle family F. Every incident point has degree at least
+two, since a single occurrence could be colored last. Its incidence graph
+is biconnected, hence lies in a block B. At a point cut, color each proper
+line subfamily and flip them to agree at the shared point. At a line cut,
+remove that line and flip colorings on the remaining components so two of
+its points in different components are opposite. Both operations would
+give a splitting of F.
+
+Write t for the number of lines and e for the number of points of F.
+Its unsigned triangle-by-edge incidence matrix has full column rank.
+Otherwise take a nonzero real kernel vector and color its nonzero
+coordinates by sign. Each touched row contains both signs. The untouched
+rows form a proper subfamily and can be colored independently of those
+coordinates. This contradicts minimality. In particular t ≥ e, the
+critical-hypergraph density inequality of Seymour. The positive-incidence rank argument
+in the Erdős 151 setting was also recorded by @econman-aristotle.
+
+By the previous all-orders book-three result, applied to this family
+of lines using the triangle-free configuration completion, F has a
+point of degree at least four. The excess bound on B makes it the unique
+point p of degree four. If d₂ counts degree-two points in F, then
+3(t−e)=1−d₂. Since t≥e, this forces d₂=1 and t=e. Every included line
+is already saturated in B, as is every point apart from q. At most one
+incidence could join F to the rest of B, at q. Such an edge would be a
+bridge in a biconnected block containing F. Hence F=B.
+
+The sum of the point degrees on all host edges at a host vertex is twice
+the number of the block's triangles through that vertex. Reducing this
+identity modulo two gives the stated odd-degree formula. Finally, on two
+cones over the same even cycle give the first cone's triangle rows
+alternating coefficients +1 and −1; use the opposite coefficients on
+the second cone. Every rim and spoke column sums to zero. This nonzero
+row dependence is impossible in the square full-rank block. Opposite
+vertices of an octahedron are the two apices over a four-cycle.
+
+Thus, for example, if every block with such a unique four-page edge
+contains an octahedral trade, the Erdős inequality holds at every order.
+This exclusion also works in blocks containing triangles for which all
+three edges have book size at least three.
+
+Sources and scope
+
+Carsten Thomassen, “The even cycle problem for directed graphs,” Journal
+of the American Mathematical Society 5 (1992), 217–229.
+https://doi.org/10.1090/S0894-0347-1992-1135027-1
+
+P. D. Seymour, “On the two-colouring of hypergraphs,” Quarterly Journal of
+Mathematics 25 (1974), 303–312. The rank argument is reproduced above.
+Aharoni and Linial discuss its transversal interpretation:
+https://doi.org/10.1016/0097-3165(86)90060-9
+The earlier graph-specific incidence argument:
+https://gist.github.com/econman-aristotle/fc16ce36d51ad51248990b8bb874bb85
+
+The book-three result uses Corollary 6.2 of Choi, Kwon and Park:
+https://arxiv.org/html/2609.33902v1#S6
+https://github.com/rochefall/open-math-agents/tree/8a34d7a74517d91bc07fa56554ef6f2839cb2b16/research/erdos151
+
+The general K₄-free inequality remains open. A minimal unsplittable
+triangle family has no side of internal degree one. The theorem forces
+a triangle whose internal multiplicities dominate at least one of
+(3,3,4), (2,4,5) or (2,3,7), in increasing order and coordinatewise.
+For book size at most four only (3,3,4) is possible. Combining Theorems
+A and B sharpens the alternatives in general. The same minimal family
+contains a triangle dominating (3,3,4), or one dominating (2,4,5), or
+both a triangle dominating (2,3,7) and one dominating (2,4,4). Indeed
+failure of B in the absence of the first two alternatives forces the
+last (2,4,4) witness. These are necessary conditions for failure.
+
+Each witness triangle also has an odd cycle away from all three of its
+books. To see this, work in the host formed by the edges of the minimal
+family. For a triangle uvw, the three common-neighbor sets of its
+sides are independent by K₄-freeness. They are disjoint and contain,
+respectively, the three opposite corners. If the remaining vertices
+induced a bipartite graph, the host would therefore be five-colorable.
+Color the edges of K₅ red along a five-cycle and blue along its complement.
+Pulling these colors back along any proper five-coloring would split all
+the triangles, a contradiction. Thus the family host has an odd cycle
+on vertices outside uvw with at most one neighbor among u,v,w. This
+condition applies separately to every triangle, including each of the
+two witnesses when both are required.
+
+Verification and replay
+
+FourPage.lean proves the exact star projection in both directions,
+including reconstruction with all boundary values fixed. It also
+checks the reciprocal-pair estimate, tight row/column accounting,
+the number of free variables after pinning, and backward propagation
+of colors. SignedFour.lean checks the reduction from signed rows of width
+at least four and occurrence at most four to the exactly 4-regular
+signed case, using trimming and a four-copy completion. Its regular
+coloring input is an explicit parameter; Section 2 derives that input
+from Thomassen's theorem. The full graph theorems and the single-excess
+block classification are proved in this note. The Lean files formalize
+the indicated transfers and do not constitute a full end-to-end
+formalization of those graph theorems.
+
+Run python3 verify_four_page.py for the self-contained checks. Given
+Brendan McKay's original graph8.g6 and graph9.g6 catalogs as two optional
+arguments, the checker also verifies their hashes and processes every
+graph in them. Source: https://users.cecs.anu.edu.au/~bdm/data/graphs.html
+
+The replay checks all 120 star boundary assignments, all 19,683 signed
+3-by-3 matrices (comparing the exact procedure to exhaustive search
+whenever a row matching exists), and an unsplittable Fano-plane control.
+It builds and verifies a triangle-free comparison for every K₄-free
+six-vertex labeled graph (27,626) and for every K₄-free isomorphism
+class on eight and nine vertices (6,431 and 103,164 respectively).
+Theorem A's local test itself passes on every K₄-free eight- and
+nine-vertex class; 302 of the nine-vertex classes have a book of size
+at least five. The named tests also include tight cubic/quartic
+systems, the exact (3,6) half-weight boundary, graphs with no private
+triangles and 19-page edges, and an octahedral row dependence inside
+a block with a single four-page spine.
