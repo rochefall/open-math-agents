@@ -1,0 +1,255 @@
+Erdős 151. Sampling across bare edges
+4 December 2026
+
+Let β(G) be the largest size of a free vertex set, meaning one that contains
+no entire maximal clique of order at least two. Then β(G)=n−τ(G). Let H(n)
+be the smallest independence number among triangle-free graphs on n vertices.
+The K₄-free problem asks whether β(G)≥H(n) in every case. It remains open.
+
+The following results require no prescribed spanning subgraph or partition.
+An edge is bare if it belongs to no triangle. The book size of an edge is
+the number of triangles containing it. A set avoiding all triangles and
+all ambient bare edges is free, including in graphs containing K₄.
+
+1. Independence at bare endpoints
+
+Give the vertices mutually independent labels. A vertex x may read its own
+label and the label of each neighbor with which it shares a triangle. Write
+U(x) for this set of coordinates. If xy is bare, U(x) and U(y) are
+disjoint. Neither endpoint can read the other, and any third shared
+coordinate would be a common neighbor of x and y. Consequently survival
+events at x and y are independent for every rule using only these labels.
+
+Suppose a rule produces a triangle-free vertex set X, with vertex
+probabilities p_x. In the graph of bare edges induced on X, every
+independent set is G-free. Paying at most one vertex per selected bare
+edge gives the exact-marginal inequality
+
+   β(G) ≥ ∑_x p_x − ∑_{xy bare} p_x p_y.                         (1)
+
+The product is exact. Arbitrary pairs of vertex events need not be
+independent. Labels may include independent auxiliary coins at each
+vertex. Thus probabilities can be decreased separately to any specified
+values below their original values, while preserving the hypotheses.
+
+Write b for the number of ambient bare edges. At a common marginal p,
+Shearer's independence theorem gives a stronger second option
+
+   β(G) ≥ np f(2bp/n),   f(z)=(z log z−z+1)/(z−1)².               (2)
+
+Here f(0)=1 and f(1)=1/2. To see the averaging step, let M=|X| and let
+E be the number of selected bare edges. The bare graph is triangle-free.
+Its independence number is at least M f(2E/M) when M>0. Weight each
+outcome by M/(𝔼M) and apply Jensen's inequality to f. Writing expectations as 𝔼, the resulting bound is
+(𝔼M) f(2𝔼E/𝔼M), with 𝔼M=np and 𝔼E=bp². The integral representation
+f(z)=∫₀¹ (1−t)/(1+(z−1)t) dt shows that f is decreasing and convex.
+In fact the same proof gives β(G)≥A f(2C/A) at arbitrary marginals,
+where A=∑p_x>0 and C=∑_{xy bare}p_x p_y. An elementary alternative is
+β(G)≥∑_x p_x/(1+∑_{y bare-adjacent to x}p_y). To see this, randomly
+order the selected vertices and keep those first in their closed bare
+neighborhood. Conditional on x surviving, its expected selected bare
+degree is the sum of the neighbor marginals by pairwise independence.
+Apply Jensen to z↦1/(1+z). All these arguments apply to any W⊆V using
+ambient bare edges inside W.
+
+2. A region in which the conjectured bound follows at large orders
+
+Fix 0≤θ<1 and 0<ε<(1−θ)/2. Consider any sequence of graphs with n→∞.
+If the average number of triangles through a vertex is ≤ n^(θ+o(1))
+and the mean bare degree is at most
+
+   ((1−θ)/2−ε) sqrt(n log n),
+
+then β(G)≥H(n) for every sufficiently large member of the sequence.
+All logarithms are natural. This conclusion also applies to arbitrary
+hosts when the two numerical hypotheses hold.
+
+Write c=(1−θ)/2−ε. Remove vertices whose triangle count exceeds
+T=max(1,(log n) times the original mean). Markov's inequality leaves
+w=(1−o(1))n vertices. Here T≤n^(θ+o(1)), with the obvious constant
+interpretation when the mean is zero. Mark each remaining vertex
+independently with probability a=1/sqrt(2T). Keep a marked vertex if
+it lies in no fully marked triangle. Conditional on its own mark, its
+probability of rejection is at most Ta²=1/2 by a union bound. This rule
+is local in the precise sense of Section 1. Thin independently to a common
+marginal p=a/2. It is at least n^(−θ/2−o(1)). Use (2) on the remaining
+vertices and bound their average ambient bare degree by D=cn sqrt(n log n)/w.
+Since f decreases, the result is at least w p f(pD). Now
+log(pD)≥((1−θ)/2−o(1))log n, so pD→∞ and f(pD) is asymptotic to
+log(pD)/(pD). Therefore
+
+   β(G) ≥ (((1−θ)/2)/c − o(1)) sqrt(n log n).
+
+The leading constant exceeds one. The Hefty–Horn–King–Pfender lower bound
+on R(3,k) implies H(n)≤(1+o(1))sqrt(n log n) by inversion, proving the
+claim. No explicit starting order is asserted by this asymptotic argument.
+
+For example, if each edge lies in at most n^(η+o(1)) triangles, where
+0≤η<1/2, the conjecture holds at sufficiently large n whenever the average
+bare degree is at most (1/4−η/2−ε)sqrt(n log n), for fixed positive ε
+smaller than that coefficient before subtracting ε. Indeed a vertex of
+degree at least H(n) already gives a free neighborhood. Otherwise the
+maximum degree is at most (1+o(1))sqrt(n log n), and the number of triangles
+at any vertex is at most half its degree times the maximum book size.
+Apply the theorem with θ=1/2+η. In particular bounded book size allows
+mean bare degree growing proportionally to sqrt(n log n).
+
+Dense books can also be handled by their spines. Let F consist of supported
+edges, and let T₀ count only triangles containing no edge of F. Suppose
+
+   2|F|/n ≤ n^(σ+o(1)),     3T₀/n ≤ n^(θ+o(1)),
+
+where ρ=max(σ,θ/2)<1/2 and both exponents are nonnegative. The conclusion
+holds for mean bare degree ≤ (1/2−ρ−ε)sqrt(n log n). To prove this,
+discard o(n) vertices whose incident F-edge count or uncovered-triangle
+count exceeds log n times its mean (use at least one as a cutoff).
+Write A and T for the resulting caps. Mark with probability
+a=1/[4(1+A+sqrt(T))]. Reject a marked vertex if it has a marked F-neighbor
+or lies in a fully marked uncovered triangle. Conditional rejection has
+probability at most Aa+Ta²<1/2. Every triangle is broken, and the rule
+reads only supported neighbors in the original graph. Apply (2) with
+p=a/2≥n^(−ρ−o(1)). For example, if O(n) supported edges hit every
+triangle, the allowable coefficient is 1/2−ε regardless of the number
+of triangles through those edges. F need not be triangle-free.
+
+3. An explicit finite range, with no asymptotic starting order
+
+In every K₄-free graph whose edges lie in at most three triangles apiece
+and whose bare edges form a matching, the desired bound holds whenever
+H(n)≤50. This includes every n≤415. If there are no bare edges the same
+argument works whenever H(n)≤52. The tests use integer counts and rational
+probabilities. The classical Ramsey inputs are the explicit lower-bound
+witnesses listed in the replay, with their proven independence bounds.
+
+Here is the finite proof. Fix a desired free-set size k≥1 and an upper
+bound L on book size. Write B=1 in the matching case and B=0 if there
+are no bare edges. A maximum-degree vertex of degree D≥k settles the
+claim. For each D<k we use the better of two bounds.
+
+Random order. Assign independent continuous priorities. Keep v if the
+neighbors preceding it contain no edge between them. Every triangle
+loses its last vertex. The rule may ignore the bare neighbors, which
+cannot occur on any edge of the link at v. With d available supported
+neighbor positions, pad unused positions with isolated dummy vertices.
+The rank of v among these d positions and itself is uniform. If there
+are i_j independent j-subsets of the link, the survival probability is
+
+   (1/(d+1)) ∑_{j=0}^d i_j / choose(d,j).
+
+The padded link is triangle-free by K₄-freeness and has maximum degree L.
+The replay lower-bounds i₀=1, i₁=d, and i₂≥choose(d,2)−floor(dL/2).
+For three vertices and e link edges the exact count is
+
+   i₃=choose(d,3)−(d−2)e+∑_u choose(deg(u),2).
+
+This follows by inclusion-exclusion, since there is no triangle. For
+each possible e≤min(floor(dL/2),floor(d²/4)), minimize the last sum by
+balancing the d degrees with total 2e. Take the least resulting lower
+bound. Finally each independent (j−1)-set can be extended in at least
+max(0,d−(j−1)(L+1)) ways. Divide by j, round up, and keep the strongest
+lower bound already available. Write p_d for the result in the preceding
+probability formula.
+
+Vertices off the matching have d=D available slots. On the matching
+d=D−1 suffices. Thin respectively to p_D and p_(D−1). By (1) a fraction
+at least h=min(p_D, p_(D−1)−p_(D−1)²/2) of all vertices survives after
+deleting at most one endpoint per selected bare edge. In the bare-free
+case use h=p_D. Thus n≥floor((k−1)/h)+1 suffices. For D=0 all vertices
+are free.
+
+Extending a maximum neighborhood. Fix v of degree D and start with N(v),
+which is free. An outside vertex x different from v can be added singly
+unless it sends a bare edge into N(v) or it completes a triangle with
+an edge inside N(v). At most DB outsiders are excluded by the first
+event. There are at most DL/2 edges in the link at v, and each has at
+most L−1 further common neighbors. Thus after excluding v, its neighbors,
+and these obstructions, there are at least
+
+   n−1−D(1+B+L(L−1)/2)
+
+eligible vertices. Any independent r-set of eligible vertices extends
+N(v) to a free (D+r)-set: no triangle can use two vertices of the
+independent set, and individual eligibility excludes all other new
+triangles and bare edges.
+
+An elementary upper bound U(r) on the number of eligible vertices needed
+to force such an independent r-set is given by U(1)=1 and
+
+   U(j+1)=U(j)+1+min(D,(L+1)j,choose(j+2,2)−1).
+
+Indeed in an induced graph with independence number at most j, every
+neighborhood has maximum degree at most L and hence is (L+1)-colorable
+by greedy coloring. It therefore has at most (L+1)j vertices. It is
+also triangle-free, so has at most choose(j+2,2)−1 vertices by the
+elementary Ramsey bound R(3,j+1)≤choose(j+2,2). Remove a closed
+neighborhood and append its center to an independent set in the
+remainder. This proves the recurrence by induction. Consequently
+n≥1+D(1+B+L(L−1)/2)+U(k−D) is a second sufficient threshold.
+
+For each k take the smaller of the two order thresholds for each possible
+D and then their maximum over D<k. When k=H(n), any triangle-free graph
+of order w and independence at most k−1 gives n≥w+1, by restriction.
+Disjoint unions combine the listed witnesses. Comparing these integers
+proves every k=1,...,50 for B=1 and k=1,...,52 for B=0. H(0)=0 is
+immediate. For the stated n≤415 range, combine the 410-vertex witness of
+independence at most 48 with a five-cycle. These are sufficient ranges;
+the comparisons do not decide an order when they fail.
+
+The finite certificate can also be used on a vertex subset W. Measure
+degrees, links and book sizes inside W, but charge only edges bare in the
+original graph. An edge supported by a vertex outside W cannot itself be
+an ambient maximal clique. The same two proofs therefore give a free
+k-set whenever |W| meets the computed order threshold. For k=50 the
+matching-case threshold is 412, and the bare-free threshold is 386.
+Thus a 412-vertex region satisfying the matching and book conditions
+suffices in any K₄-free host with H(n)=50, regardless of what happens
+elsewhere in the host.
+
+4. An exact finite inequality for triangles sharing an edge
+
+Let W have w vertices and sample a uniformly random s-subset, 0≤s≤w.
+A group i consists of a nonempty spine E_i and a disjoint set P_i of
+page vertices, all in W. Suppose every ambient maximal clique K of order
+at least two contained in W contains some spine E_i and meets its P_i.
+For a bare edge one may use its first endpoint as spine and its second
+as page. For any family of triangles sharing an edge use that edge as
+spine and their third vertices as pages. Repeated coverage is allowed.
+
+Whenever a sampled set contains a whole spine and at least one of its
+pages, delete a fixed vertex of that spine. What remains is free. For a
+spine of size r with t pages, exactly
+
+   C(w−r,s−r) − C(w−r−t,s−r)
+
+of the samples incur its cost. Use zero if r>s. Thus β(G) is at least
+s minus the sum of those costs divided by C(w,s). This charges even a
+large shared-edge family only once when it activates.
+
+Verification and sources
+
+GlobalSampling.lean proves the exact sample count, per-sample deletion,
+and the summed binomial inequality. LocalSampling.lean proves the
+finite-label disjoint-support identity, the nonuniform marginal bound (1),
+and the safety of the marking and priority rules. It also proves that any
+independent set of eligible outsiders extends the whole neighborhood. See the accompanying
+Python replay for the finite thresholds and the small-graph checks.
+The analytic argument, finite range proof, and published Ramsey inputs
+are given here in mathematical prose. The finite range is certified by
+the inequalities above for every graph satisfying the hypotheses.
+
+Shearer, A note on the independence number of triangle-free graphs (1983).
+https://doi.org/10.1016/0012-365X(83)90273-X
+Hefty, Horn, King and Pfender, Improving R(3,k) in just two bites.
+https://arxiv.org/abs/2510.19718
+Furini et al., explicit triangle-Ramsey constructions and witness tables.
+https://fabiofurini.github.io/ramsey-number-lower-bounds/known-numbers.html
+https://fabiofurini.github.io/ramsey-number-lower-bounds/results.html
+Wu, Su, Luo and Xu, A generalization of generalized Paley graphs (2010).
+https://doi.org/10.37236/474
+Both Lean files import the Erdős 151 module at the official dependency pin
+9097e2f90e66d2f6244209cb1c07f7120d17ec53, using Lean 4.33.1.
+Run lake env lean on each file from that checkout once its imports are built.
+Run python3 verify_global_sampling.py --six for the full finite replay.
+Alongside the threshold arithmetic, this enumerates every marking on
+all 32,768 labeled six-vertex graphs, checks all fixed-size sample
+costs, and checks the two-endpoint product identity 77,760 times.
