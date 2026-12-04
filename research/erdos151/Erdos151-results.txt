@@ -1,0 +1,181 @@
+Erdős 151. Clique transversals in graphs containing a specified Ramsey graph
+4 December 2026
+
+The question and the partial answer
+-----------------------------------
+Write β(G) for the largest number of vertices in a set that contains no entire
+maximal clique of G of order at least two. Isolated vertices are allowed.
+Taking complements gives β(G) = |V(G)| − τ(G). Let H(n) be the smallest
+independence number of any triangle-free graph on n vertices. The problem
+asks whether β(G) ≥ H(n) for every K₄-free graph of order n.
+
+Fix one of the ten labelled triangle-free graphs B encoded in check_erdos151.cpp.
+Consider every graph G on |B|+1 vertices containing B as a subgraph. Any
+missing edge of B may be added, and the extra vertex may have any neighbors.
+The table gives the exact minimum of β(G) over that entire family. All ten
+minima are unchanged if G is required to be K₄-free. The witnesses attaining
+the minima are themselves triangle-free.
+
+Base order     Host order     α(B)     Minimum β(G)     Maximum τ(G)
+        39             40        9               10               30
+        46             47       10               11               36
+        52             53       11               12               41
+        57             58       12               13               45
+        60             61       12               13               48
+        63             64       13               13               51
+        72             73       14               15               58
+        73             74       14               15               59
+        78             79       15               16               63
+        92             93       16               17               76
+
+In each row the triangle-free example attaining the minimum also shows
+H(n) ≤ that minimum. Hence the conjectured inequality holds throughout all
+ten families. The result depends on containing the indicated B. It leaves
+graphs with no such subgraph, including other graphs of the same orders, open.
+
+Consequences for larger hosts
+-----------------------------
+If a set is free in an induced subgraph, it stays free in the host. Any
+ambient maximal clique entirely inside that set would already be maximal
+in the induced subgraph. Thus each numeric lower bound on β continues to
+hold at every larger order for graphs containing the same B. Also, induced
+subgraphs of a triangle-free graph of independence number t certify H(n) ≤ t
+at all smaller orders. Combining just the graphs in this report gives the
+original Erdős inequality on the following additional ranges of host orders.
+
+    B = 39: 40–46       B = 46: 47–52       B = 52: 53–60
+    B = 57: 58–64       B = 60: 61–64       B = 63: 64
+    B = 72: 73–78       B = 73: 74–78       B = 78: 79–92
+    B = 92: 93
+
+The sharp values in the table refer to hosts with exactly one extra vertex.
+
+A short proof for the 93-vertex family
+--------------------------------------
+In the supplied 92-vertex graph the vertices
+    4, 17, 21, 26, 35, 36, 38, 39, 42, 48, 51, 52, 57, 69, 73, 82
+form an independent set S, and each has degree 16. Labels start at zero.
+
+Any open neighborhood is free. A clique contained in the neighborhood of x
+can be enlarged by x. Thus a host with a vertex of degree at least 17 has
+β(G) ≥ 17. Otherwise the 16 vertices of S already have all their incident
+edges in B, so they remain independent and have no edges to the extra vertex.
+They and that vertex give an independent 17-set. For sharpness take B with
+one isolated vertex. Its independence number is 17, and in a triangle-free
+graph the free sets are exactly the independent sets. This host has τ = 76.
+
+A certificate for an arbitrary base
+------------------------------------
+Let s = α(B) and add an isolated placeholder v to B to compare graphs on
+the same vertex set. Work in a host of maximum degree at most s, since a
+larger neighborhood immediately gives a free (s+1)-set. A bare edge is an
+edge lying in no triangle of the host. Let A be the set of old vertices
+joined to v by a bare edge. The set A is independent in B, and every member
+has base degree less than s.
+
+Call an old vertex low if its base degree is at most s−2. Form the list P
+of old nonedges whose endpoints have base degrees less than s and have no
+common base neighbor. Verify the following property solely in B. For every
+independent A consisting of old vertices of degree less than s, there is a
+base-independent s-set S disjoint from A, containing at most one low vertex
+and containing no pair from P.
+
+Then S together with v is free. A bare edge from v is excluded by disjointness
+from A. Any host edge within S is new, so both endpoints have base degree
+less than s. If it is bare, they cannot have a common neighbor in B, which
+would make them a forbidden pair. Finally, any triangle in S together with v
+has at least two old vertices. Each of these gains two edges absent from B,
+so both would have to be low. This excludes every triangle. A set avoiding
+triangles and bare edges cannot contain a maximal clique of order at least two.
+
+Seven bases admit a single witness S whose vertices all have degree s. The
+39-vertex base uses two explicitly listed sets. The 73-vertex base uses four.
+The C++ file lists all these sets, checks each edge and degree condition,
+and exhaustively tests whether an independent A can hit them all. No host
+graphs need to be sampled. In each of these nine families B plus an isolated
+vertex attains β = s+1.
+
+The exceptional 64-vertex family
+--------------------------------
+The 63-vertex base is 12-regular with independence number 13. If any edge
+is added to B plus an isolated vertex, some old vertex has degree at least
+13, hence β ≥ 13. With no additional edge β is 14.
+
+There is a 64-vertex triangle-free host with independence number exactly 13.
+Connect vertex 63 to {3,4,5,24,25,26,45,46,47}. Add each of the following
+pairs and their translates by +1 and +2 to both labels, without wraparound:
+    (0,27), (6,42), (9,36), (12,39), (15,51), (18,54), (21,48),
+    (30,57), (33,60).
+The checker verifies triangle-freeness, counts 11,277 independent 13-sets,
+and excludes an independent 14-set. This gives both sharpness and H(64) ≤ 13.
+
+A structural result valid at all orders
+---------------------------------------
+Let k = H(n), and let B be a triangle-free spanning subgraph of G. Suppose
+every triangle of G contains a vertex of base degree at least k−2, expressed
+as deg_B(x)+2 ≥ k. Then β(G) ≥ k, whether or not G is K₄-free. In particular
+this holds if at most two vertices fail the degree threshold.
+
+Proof. A host vertex of degree at least k has a free neighborhood. Otherwise
+take F to be B together with every bare edge of G. Adding bare edges creates
+no triangles, so F is triangle-free and has an independent k-set I. A triangle
+inside I would have three edges outside B. Each of its vertices x would obey
+deg_B(x)+2 ≤ deg_G(x) < k, contrary to the hypothesis. Every bare edge is
+in F and therefore outside I as a pair. Thus I is free.
+
+This is an all-order sufficient condition. Finding an appropriate spanning B
+for every relevant host, or a different argument for hosts with no such B,
+is the open part. A method based only on two triangle-free edge colors has
+a known obstruction in K₄-free graphs that are edge-Ramsey for triangles.
+
+Additional formal results
+-------------------------
+EdgeRepair.lean proves two further sufficient conditions. In the first, a
+triangle-free comparison may miss several maximal cliques if they all
+contain the same pair of vertices and a partition of the common neighbors
+meets two explicit families of independent sets. The proof inserts that pair
+as an edge and shows the repaired comparison remains triangle-free. In the
+second, a K₄-free host may miss an entire collection of triangles sharing
+one edge. A test on the graph with one endpoint removed suffices. The C++
+replay verifies that latter finite test on all ten bases, for every choice
+of the other endpoint. The witness rows here are selected reproducibly.
+The final hitting-set decision explores all allowed choices. Its negative
+answer on a subset of witness rows is sufficient for the full certificate.
+
+Reproduction and sources
+------------------------
+Compile and run the C++17 source on a compiler supporting unsigned __int128.
+    c++ -O3 -std=c++17 check_erdos151.cpp -o check_erdos151
+    ./check_erdos151
+All base graphs, the small witnesses, and the exceptional host are embedded.
+The independence-number check branches in increasing vertex order. If an
+independent (s+1)-set existed, its first s vertices would be reached with
+an available extension. The verifier rejects in that case and requires at
+least one s-set.
+
+The Lean files use Lean 4.33.1 and Formal Conjectures at commit
+9097e2f90e66d2f6244209cb1c07f7120d17ec53. From that project with the
+imported Erdős 151 module built, run lake env lean on each file. The numeric
+table uses the separate C++ verifier. Containment.lean also checks the
+concrete 93-vertex upper bound τ ≤ 76 directly in the Lean kernel, including
+all adjacency and degree checks for the sixteen labelled vertices. Its theorem
+is Erdos151.Example93.order93. The underlying Ramsey graphs are
+existing data. The supergraph bounds and the exceptional extension are the
+results of this investigation.
+
+Problem statement
+https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four
+https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/151.lean
+
+Bases 39, 46 and 52. The rowsThirtyNine, rowsFortySix and rowsFiftyTwo
+arrays, with original witness credits, are in this project proof.
+https://github.com/lefttosolve2/open-math-agents/blob/9f01ce4f4115833a329dc60026ccf4a4c78ec143/proofs/Erdos151.erdos_151.R1.H1.R1.H1.lean
+
+Bases 60, 73 and 92. The Google Research R(3,13), R(3,15) and R(3,17)
+adjacency matrices, respectively, are in the following archive.
+https://github.com/google-research/google-research/tree/0d94f8c4d92678ce5f7a0eacae725f79174cfb03/ramsey_number_bounds/improved_bounds
+
+Bases 57, 63, 72 and 78. Complement the four labelled DIMACS clique graphs
+R_3_13_graphSize_57.clq, R_3_14_graphSize_63.clq, R_3_15_graphSize_72.clq,
+and R_3_16_graphSize_78.clq from the circulant Ramsey graph study.
+https://fabiofurini.github.io/ramsey-number-lower-bounds/known-numbers.html
