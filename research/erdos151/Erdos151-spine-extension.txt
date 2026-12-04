@@ -1,0 +1,613 @@
+Restoring a shared edge and its two endpoints in Erdős 151
+4 December 2026
+
+Let G be a finite K₄-free graph and uv an edge. Its pages P are the common
+neighbors of u and v. Its two punctured links are the induced graphs
+
+    L = G[N(u) minus {v}],       M = G[N(v) minus {u}].
+
+A splitting colors each edge by a bit and gives every triangle both bits.
+Fix any splitting of the exterior G−{u,v}. Restoration means coloring every
+edge incident to u or v while keeping this exterior coloring.
+
+Main result. Suppose every edge belongs to at most three triangles apart
+from a set of exceptional edges. Each exceptional edge may belong to
+as many as eleven triangles, provided both its punctured links are paths
+or cycles and distinct exceptional endpoint pairs are at graph distance
+at least three. Then G has a splitting and τ(G) ≤ n−H(n). This holds for
+all n and arbitrarily many exceptional edges. Section 4 proves the
+result by choosing the exterior coloring and gives a sufficient cut
+condition for even larger books.
+
+Theorem 1. Suppose L and M are bipartite, uv has at most five pages, and
+in one punctured link every component obtained by deleting all bridges
+contains at most one page. Then every exterior splitting can be restored.
+In particular it suffices that one punctured link is a forest. A bridge
+is an edge whose deletion increases the number of connected components.
+
+Five is sharp, even when BOTH punctured links are single paths. A 24-vertex
+K₄-free graph has six pages and a triangle-free exterior with a prescribed
+coloring that cannot be restored. The whole graph has a splitting with
+a different exterior coloring. Section 5 gives the graph and certificates.
+
+1. Coloring one punctured link
+
+Fix a proper binary bipartition b of L. Write the color of the spoke ux as
+b(x) XOR t(x). For a rim edge xy of L, the exterior fixes its color c.
+The triangle uxy fails in just one of the four choices of t(x),t(y).
+Because b(x) and b(y) differ, the forbidden pair of t-values is either
+(1,0) or (0,1). Orient the rim edge from x to y in the first case and
+from y to x in the second. Thus every triangle uxy splits precisely when
+t is nondecreasing along every directed edge. Equivalently, the vertices
+with t=1 form an upper set under directed reachability. Each oriented
+edge is realizable by exactly one of the two rim colors.
+
+Let S be any selected set of neighbors. To make all its spokes color c,
+the selected vertices with b(x) different from c require t=1, and the
+others require t=0. This is possible exactly when there is no directed
+path from a required 1 to a required 0. If there is no such path, take
+the forward closure of the required 1 vertices as the upper set.
+
+In particular, two selected spokes can have the same freely chosen color
+unless their base bits differ AND their vertices are in the same strongly
+connected component. For opposite base bits, at least one of the two
+possible directions of reachability must be absent to choose a common
+color. No directed strongly connected component crosses an undirected
+bridge.
+
+For Theorem 1 take a proper bipartition of M. Its smaller page class S
+has at most two pages. In L the preceding argument makes all spokes on S
+a common color c. For no pages take any c. Give uv color 1−c and flip the
+bipartition of M, if necessary, so the spokes on P minus S in M have color
+c. All page triangles split. The spokes on M use a proper bipartition, so
+all triangles with just v split for any rim colors. The choice in L
+already split all triangles with just u. These cases exhaust the triangles.
+
+2. An unbounded-book cut criterion and the Erdős inequality
+
+For any number of pages take either single color class S of the page
+bipartition of M. In L let A and B be the two base-bit classes restricted
+to S. If at most one undirected edge separates A from B (deleting it
+disconnects all A–B paths), the same restoration conclusion holds. The
+cut may be empty, and the roles of the links may be interchanged.
+Different connected components can use different initial bipartitions.
+
+Indeed, no orientation can simultaneously have a directed path from A to
+B and one from B to A across this cut. Some common spoke color on S is
+therefore possible. The size-one cut condition is also necessary for this
+particular demand on S to work for EVERY rim labeling of L: when the
+minimum edge cut is at least two, the edge version of Menger's theorem
+gives two edge-disjoint A–B paths. Orient one forward and one backward.
+Every direction is realizable by a rim label. Neither common color is
+then possible. This necessity refers to a fixed S and arbitrary rim
+labels; the full restoration may instead use another S or different
+assignments on both links.
+
+A variant allows more cut edges if the exterior coloring may be chosen.
+Suppose the exterior has a splitting and a cut separating A from B can
+have its rim orientations aligned from its A shore to its B shore. Then
+the preceding proof applies. In particular it suffices that no two edges
+of the cut belong to the same component of the exterior edge–triangle
+incidence graph. Include edges outside exterior triangles as isolated
+points. Starting with any exterior splitting, reverse the colors within
+each required component independently so every cut edge has the desired
+orientation. The other rim colors can take whatever values result.
+For a two-edge cut it also suffices that the exterior triangle family is
+subcubic and the two cut edges occur in at most three exterior triangles
+in total, counted with multiplicity. The two-terminal extension theorem
+in the preceding book-three note gives the two prescribed rim colors.
+
+A fixed choice of spokes also handles nonbipartite links. Choose one of
+the two spokes on every page. In the disjoint union of L and M identify
+all vertices corresponding to the chosen spokes to one vertex z. Keep
+parallel edges. There are no loops: pages are independent in a K₄-free
+host. If there are no pages the two links can be treated separately.
+With at least one page, the following conditions are equivalent:
+
+  (i) For every rim labeling, the book can be restored with every chosen
+      spoke opposite the spine.
+ (ii) In each connected component of the quotient, deletion of at most
+      one edge makes the component bipartite.
+
+A vertex bit in this quotient colors a spoke, and the bit at z colors
+all chosen spokes equally; give the spine its opposite. A rim edge
+forbids just the assignment in which both ends take its own label.
+These are exactly the constraints of adaptable two-coloring. For
+sufficiency, properly two-color each component minus its exceptional
+edge, reversing the component if necessary to avoid that edge's
+forbidden assignment. Necessity is the connected adaptable two-coloring
+theorem of Hell and Zhu. For clarity, its simple-graph version gives the
+loopless multigraph version too. Replace each edge by an internally
+disjoint path of length three. A path with successive edge labels
+a,1−a,a forbids exactly the original endpoint pair (a,a); any other
+label pattern either has the same form for the other bit or forbids
+nothing. Thus universal adaptability is preserved both ways, filling
+unrestricted positions with either single forbidden pair when necessary.
+An odd subdivision also preserves bipartiteness, and deleting one
+subdivision edge cuts precisely its original path. Apply the simple-
+graph theorem to the subdivision. The choice of spokes in (i) is fixed
+before the rim labels. Other restorations can choose spokes afterwards.
+
+For arbitrarily large r≥3, take two odd cycles through the r common
+pages with separate private vertices. In each cycle use segments of
+length two between consecutive pages, except for one closing segment of
+length three. Attach the two centers and the spine as in Section 5.
+Take the chosen spoke on the left on every page. Identifying the left
+pages makes the left component a set of two-edge cycles and one triangle
+meeting at z. The right component is an odd cycle. One deletion in each
+makes both bipartite. Thus every exterior splitting extends, although
+every page triangle has profile (3,3,r) for r≥3. Doubling the center
+pair over these same rims gives two such spines and removes all private
+triangle sides; both pairs can still be restored successively.
+
+These statements imply the Erdős bound at any graph order whenever a
+sequence of qualifying endpoint-pair deletions leaves a graph with a
+splitting. Evaluate the conditions in the current induced graph at each
+deletion. For the variant which chooses exterior colors via separate
+components, the flips are made during restoration. The two-terminal
+variant needs its stated subcubic exterior. Restore the pairs in reverse
+order. For example the residual graph can have at most three triangles
+on each edge, using the earlier configuration argument and Choi, Kwon
+and Park, Corollary 6.2. A triangle-free exterior also suffices.
+
+For a splitting of the whole graph, form a spanning graph F using the
+red edges and every edge in no triangle. It is triangle-free and
+contains an edge of every nontrivial maximal clique of G: such a clique
+is either a triangle or a single edge in no triangle. An independent set
+of size H(n) in F therefore contains no entire nontrivial maximal clique
+of G. Its complement gives τ(G) ≤ n−H(n), where H(n) is the minimum
+independence number among triangle-free n-vertex graphs.
+
+3. Exact four-page test for arbitrary rim labels in two bipartite links
+
+The following four-page test needs no search over the exterior colorings.
+It decides whether EVERY assignment of colors to the rim edges permits
+restoration of the incident triangles. This is sufficient in any host and
+is exact for fixed-exterior universality if every rim labeling extends to
+an exterior splitting, for example if the exterior is triangle-free.
+
+In each punctured link delete its bridges and call the resulting connected
+components blocks in this section. Fix one proper bipartition of the link.
+If any block contains unequal numbers of pages of the two base bits, the
+answer is yes. To see this, contract the blocks. They form a forest.
+Orient the bridges by the actual rim colors. Start with t=0 everywhere
+and turn blocks to 1, one by one, in reverse topological order. Every
+intermediate t satisfies all implications, including those inside blocks.
+An unbalanced block changes the number of color-1 page spokes when it
+flips. At some step this number differs from two, giving at least three
+spokes of the same color. Use the ordinary bipartition of the other link
+to give the possible fourth page that color, and give the spine the
+opposite color.
+
+If every marked block is balanced, a link has just one marked block
+containing all four pages, or two marked blocks containing two pages
+each, one of each base bit. Compute two sets of unordered partitions of
+the four pages into two pairs, called Possible and Both.
+
+* With one marked block, Possible and Both each consist of its base
+  partition.
+* With two marked blocks, Possible consists of the two partitions which
+  separate the two pages of each block. If the blocks are in different
+  connected components, Both equals Possible. If they are connected,
+  Both consists only of the partition from the link's proper bipartition.
+
+The answer is yes exactly when a partition in Both for one link belongs
+to Possible for the other. A partition means an unordered pair of pairs;
+its two polarities specify which pair gets color 1.
+
+Proof. Consider assignments of t constant within each block. With one
+marked block those assignments realize both polarities of just the base
+partition. With two blocks in different trees their bits are independent.
+Within one tree, the path of bridges between the two marked blocks
+imposes at most one ordering of their bits. Indeed, prescribed values
+extend by forward closure unless there is a path from a 1 to a 0.
+Equal values always work. Thus both polarities of the base partition
+work and at least one polarity of the other partition works. Orienting
+the connecting path consistently in a chosen direction excludes either
+desired polarity of this other partition. If the two links can realize
+complementary masks of a common partition, the two spokes on each page
+are opposite, so either spine color works. This proves sufficiency.
+
+For necessity, orient each bridgeless block strongly. Such an orientation
+exists by Robbins' theorem, including the trivial singleton case. This
+forces t constant within each block. The possibilities just listed now
+give the entire set of masks. All masks have two 1s, so two masks allow
+restoration exactly when they are complementary: otherwise they have a
+common 0 and a common 1, defeating both spine colors. If the two
+Possible sets have no common partition there is no extension. If they
+intersect but the test fails, the intersection must consist of the one
+non-Both partition in each link. In each link choose the direction of
+the bridge path to allow only the same polarity of that partition.
+This also excludes complementary masks. The rim choices in the two
+links are independent: a shared rim would join two distinct common
+neighbors of u and v, making a K₄. All these directions can consequently
+be implemented at once. Extra exterior constraints are the reason for
+the scope distinction at the beginning of this section.
+
+The irreducible four-page case is narrower inside a minimal family. Work
+with just its chosen triangles in defining the two links and page set.
+If the two punctured links at any four-page spine are bipartite, every
+one of the four pages must lie in a balanced block, on BOTH sides.
+In particular each such vertex lies on a cycle on each side and shares
+a block with an opposite-base page. Otherwise color the proper exterior
+subfamily and use the unbalanced-block argument to restore all deleted
+triangles. In a host of maximum book four this gives a mixed sufficient
+condition: for every four-page edge, either every page triangle has a
+side of book at most two, or the edge passes the universal restoration
+test above. Delete the endpoints of edges passing the test first.
+Universal local restoration is inherited by subgraphs: extend any
+labeling of the retained rims arbitrarily to the old rims, apply the
+test's guarantee, and restrict the spokes. The residual graph qualifies
+for the preceding four-page profile theorem. In particular one low
+spoke at a four-page edge suffices when its two punctured links are
+bipartite, even if three of its pages have profile (3,3,4).
+
+Here is the complete four-page local answer when each punctured link is
+one path or one cycle. Universal restoration holds except when BOTH are
+even cycles, both split the four pages two-and-two by parity, and the
+two unordered partitions differ. Section 3 proves the assertion for
+bipartite links and gives bad labels in the exceptional case.
+
+For the remaining cases, a path of length d with given rim labels
+forbids at most one pair of endpoint colors. It forbids one exactly
+when its edge labels alternate throughout, and the forbidden bits are
+the first and last labels. To verify this, one rim edge forbids equal
+endpoints of its own color. In concatenating two segments that each
+forbid one pair, the middle bit can always be selected unless both
+outer values agree with their forbidden coordinates AND the two
+forbidden middle values differ. This also proves the claim by induction.
+In particular an even path never forbids equal endpoint colors.
+
+Two marks on an odd cycle divide it into an even and an odd arc. Only
+the odd arc can exclude a common color, so at least one common color
+always works. This extends the five-page theorem to the case where one
+link is a single odd cycle and the other is any bipartite link: use
+the smaller page class of the bipartite link as before.
+
+Now let both links be odd cycles. Fix four marks on one cycle. There
+is a vertex z where two incident rim labels are equal, since the cycle
+is odd. At least three marked vertices differ from z. Among these, two
+have even separation in the path obtained by removing z. The other
+arc between them is odd and has z as an internal vertex, so its labels
+do not alternate. Thus these two marks can be made equal in EITHER
+prescribed color. In the second cycle the two remaining marks can be
+made equal in SOME color. Use this color on the first pair and give
+the spine its opposite. This argument also works with fewer pages:
+for at most two, cover them with the first cycle alone. For three,
+one mark of the second cycle can be given either prescribed color.
+Indeed, a vertex can be forced only if the labels around the cycle
+alternate at every other vertex, by the path lemma applied with both
+endpoints at that vertex. At most one vertex is forced. Leave a
+flexible mark to the second cycle and cover the other two on the first.
+
+The four-page guarantee for two odd cycles is sharp. Take five pages;
+the left circular order is 0,1,2,3,4 and the right is 0,2,4,1,3. Use
+length-three segments throughout. On a segment with designated bit a
+use rim labels a,1−a,a. In circular order the designated bits are
+0,0,0,1,1 on the left and 0,1,1,0,1 on the right. Each segment forbids
+just two endpoints both colored a. The left spoke masks allowed are
+5,6,7,10,11,13,14,15,22; the right masks are 3,6,7,12,14. All 45
+mask pairs have a common zero and a common one. This gives an actual
+27-vertex K₄-free graph with a triangle-free precolored exterior.
+As in the six-page example, the host itself admits a splitting.
+
+4. Choosing the exterior. One exceptional spine of book at most eleven
+
+Theorem 2. Suppose every edge except possibly uv belongs to at most
+three triangles, uv belongs to at most eleven, and each punctured link
+is a single path or a single cycle. Then G has a splitting and satisfies
+τ(G) ≤ n−H(n), at every order. Both odd cycles at five pages are included.
+
+The key distinction is that the exterior splitting may be chosen. The
+following way to choose it uses the host geometry. In the triangle
+incidence system of the exterior, a point is a supported edge and a line
+is the set of three sides of a triangle. Include specified rim edges as
+points even if their exterior degree is zero. Every point has degree at
+most three. Every rim edge has exterior degree at most two because it
+also belongs to the deleted center triangle.
+
+We may simultaneously add auxiliary lines subject to two conditions:
+each is three pairwise vertex-disjoint rim edges of ONE endpoint, and
+no edge variable occurs in two auxiliary lines. The resulting triple
+system is still linear, has no Berge triangle and has maximum degree
+three. Indeed an old triangle meets each such matching in at most one
+edge, and new lines are mutually disjoint. A Berge triangle with exactly
+one new line would require two disjoint rim edges ab,cd and a third edge
+g such that ab and g lie in one old triangle, cd and g in another.
+The edge g must join an endpoint of ab to an endpoint of cd. Consequently
+one endpoint of cd and both a,b form a triangle inside the neighborhood
+of the deleted center, impossible in a K₄-free host. Two new lines
+cannot occur together in a Berge triangle because they do not intersect.
+The preceding subcubic configuration theorem now supplies an exterior
+splitting with BOTH colors on each auxiliary line. No artificial host
+edges are used. Exterior edges in no line may be colored arbitrarily.
+
+Here is a direct proof up through ELEVEN pages. It also gives a criterion
+for any number of pages. Write r=|P|. For r≤3 the whole graph is already
+subcubic in its triangle incidence. For r≥4 read the pages along each
+link in their cyclic or path order. Complete a path's page order to a
+cyclic order by joining the last page back to the first on paper. Let D
+be the union of the two resulting cycles on the r pages, counting a
+common edge twice. Thus D is connected and 4-regular and has 2r edges.
+
+For a partition S,T, assign the pages of S to the u link, and those of
+T to the v link. Let h count the consecutive S,S pairs in the first
+cyclic order plus the consecutive T,T pairs in the second. Direct
+counting on the two cycles yields
+
+    h = r − (number of edges of the cut S,T in D)/2.
+
+Suppose h≤3, with both sets having at least two pages. We will give all
+assigned spokes one bit c and the spine its opposite. Each link breaks
+into segments between consecutive ASSIGNED pages. For a path there are
+also tails with only one prescribed endpoint; those always extend.
+An even-length segment cannot forbid equal endpoints. All segment
+lengths are at least two since two pages of a K₄-free book cannot be
+adjacent. Deal with odd-length segments as follows.
+
+* For an odd segment of length at least five add one exterior NAE line
+  on its first, third and fifth rim edges. These are disjoint host
+  edges in one neighborhood. Their mixed colors make the segment's
+  rim labels nonalternating, so the segment forbids no endpoint pair.
+* For every segment of length three add a line consisting of its first
+  and last rim edges and the SAME new abstract point z. Such a segment
+  cannot contain another page: a page in its interior would have to be
+  adjacent to one endpoint page. Its assigned endpoints are therefore
+  consecutive in the full page order. There are at most h≤3 such
+  segments, so z has degree at most three.
+
+The augmented system is still a linear triple system without a Berge
+triangle. In a short line its two real edges are disjoint rim edges of
+one center, so the argument above excludes a Berge triangle with two
+old lines. Long lines intersect no new line. Distinct short lines meet
+only in z. A Berge triangle with two short lines would require one old
+triangle containing one end rim edge from each. If both are in the same
+link, this would be a triangle in one center's neighborhood. If they
+are in different links, their page endpoints lie in the disjoint
+assigned sets S,T. Their other endpoints are strictly private to their
+respective links: an interior vertex of a length-three gap is adjacent
+to a page and so cannot itself be a common neighbor of u and v.
+The two end edges are therefore vertex-disjoint and cannot lie in an
+old triangle. Three short lines all meet at the same z, so do not make
+a Berge triangle. All real rim variables have at most one new occurrence.
+Apply the subcubic configuration theorem to this augmented family.
+
+Choose c to be the bit at z (either bit if it is isolated). A length-
+three segment could forbid equal endpoints c,c only if its first and
+last labels both equal c. Its added line precludes precisely this
+possibility. Fill the links segment by segment and restore the spine.
+This proves the all-order result whenever D has a cut of size at least
+2r−6 with both shores of size at least two. The same reasoning applies
+when only the ACTUAL length-three gaps are at most three, irrespective
+of how many other consecutive pairs are counted by h.
+
+To guarantee the cut for 4≤r≤11, properly four-color the underlying
+simple graph of D. Its maximum degree is at most four. Brooks' theorem
+gives such a coloring unless the graph is K₅; maximum degree at most
+three is covered by greedy four-coloring. For K₅, r=5, D is simple and
+a 2-versus-3 cut has six edges, giving h=2. Otherwise the three ways
+to group four color classes into two pairs each separate every edge
+in exactly two of the three cuts, including both copies of any repeated
+edge. One cut has size at least 4r/3. Hence h≤floor(r/3)≤3. For r≥4
+such a cut has more than four edges and both shores have at least two
+vertices. This proves Theorem 2 without a computational assumption.
+
+Several exceptional spines. Let every edge of book greater than three
+belong to a collection of distinguished spines, each with four to
+eleven pages and with both punctured links paths or cycles. If the
+distance between each two endpoint sets is at least three, G has a
+splitting. There is no bound on how many such spines there may be.
+Delete ALL their endpoints before choosing the exterior coloring.
+Their neighbor sets are disjoint, so the real variables chosen for
+different spines are distinct. Use a different abstract point z for
+each spine. All new lines associated to different spines are disjoint;
+a Berge triangle cannot use two such lines. The same augmented subcubic
+configuration therefore works simultaneously for every distinguished
+edge. As there is no edge between endpoints of different spine pairs,
+every deleted triangle belongs to exactly one restoration. Exterior
+edges between neighborhoods are permitted. In fact an induced matching
+of spines suffices if the chosen real rim variables are disjoint across
+different spines. The same conclusion holds beyond eleven pages whenever
+each spine admits a routing with at most three actual short gaps.
+
+A separate check specialized to five pages and two odd cycles follows
+below. It verifies the earlier finite repair directly and is independent
+of the Brooks argument.
+
+If both links are bipartite and one is a path and there are at most five pages, Theorem 1 already works.
+If both are even cycles and there are four or five pages, the pages are
+independent and an even rim cycle has length at least eight. In one
+cycle choose three alternate-position rim edges, a matching, as one
+auxiliary line. A strongly directed rim cycle would require alternating
+rim colors, giving these three the same color. The chosen exterior
+therefore leaves that cycle without a directed cycle. Its strong
+components are singletons and the proof of Theorem 1 applies at up to
+five pages. When there are at most three pages the old book-three theorem
+alone suffices under the hypotheses of Theorem 2. If one link is an odd
+cycle and the other is bipartite, the two-mark odd-arc proof already
+covers five pages. Two odd cycles with four pages were settled above.
+
+There is a broader bipartite consequence. The other punctured link may
+be an arbitrary bipartite graph if the first is a bipartite cactus in
+which every component of the union of its four-cycles has marks in only
+one base bit. A cactus here means that each edge lies in at most one
+simple cycle. For each cycle of length at least six add one auxiliary
+line on three alternate-position rim edges. Cactus cycles are edge-
+disjoint, so all these rows can be added simultaneously. No such cycle
+can be directed in the chosen exterior. Every nontrivial directed strong
+component uses only edges on directed cycles, hence lies in one of the
+components of the union of four-cycles. Opposite-base marks are therefore
+never mutually reachable. The two-mark proof applies to any small class
+of size at most two. In particular a bipartite cactus with no four-cycle
+qualifies, as does one with vertex-disjoint four-cycles (independent
+pages on a single square have one base bit). The residual degree bounds
+needed are just subcubic exterior incidence and spare capacity on the
+rim edges used by the auxiliary lines.
+
+For two odd cycles at five pages we finish Theorem 2 by a finite
+certificate. On each cycle the marks cut the rim into five segments.
+If one segment has nonalternating rim labels, it imposes no endpoint
+constraint. Remove its interior and its edges temporarily. Properly
+bipartition the remaining path in that link. The smaller page class
+contains at most two marks, which the other odd cycle can make a common
+color. Restore the inactive segment with the chosen endpoint colors by
+the path lemma. Thus any bad exterior must have all ten segments active.
+
+Fix the left circular order as 0,1,2,3,4. There are 12 right circular
+orders up to its choice of origin and reversal. Each cycle has 16 ways
+to choose the odd-length segments, as the number of them is odd. This
+gives 3,072 shapes. For each shape there are 2^10 possible starting
+rim bits, with the remaining rim labels forced by activity. An odd
+segment forbids equal endpoints of its starting bit, and an even segment
+forbids that bit followed by its opposite. Enumerate the 32 page masks
+on each side, retain the masks allowed by all five segments, and test
+whether any pair has no common 0 or no common 1. This counts bad exterior
+patterns exactly within each shape.
+
+    Bad starting-bit assignments       0       2      4     20
+    Number of shapes                2901     165      5      1
+
+For each of the 170 shapes with two or four bad assignments there is an
+auxiliary matching triple which is monochrome on every bad assignment.
+For two assignments, they are complements. Three of five segment-start
+rim bits agree on one side, and the three starting edges are vertex-
+disjoint. All shapes with four assignments have all segments odd.
+Choose one representative from each complementary pair of assignments.
+On three of the five left segments the two representatives agree in their
+bitwise difference. Independently use the first or second rim edge of
+these segments to make the first representative constant on the triple.
+This makes the second constant as well. Odd segments have length at least
+three since pages are independent. First and second edges of different such segments are vertex-disjoint: each
+starting page occurs only on its own first edge. Thus
+the resulting triple is a matching.
+
+The sole shape with 20 bad assignments has all segments odd and right
+order 0,2,4,1,3. Index segments 0,...,4 in each side's displayed order.
+For (i,k) use the edge at offset k from the start of segment i, starting
+with offset 0. The following four lines exclude every bad assignment:
+
+    left   (0,0) (1,0) (2,1)
+    left   (2,0) (3,1) (4,1)
+    right  (0,0) (1,0) (3,1)
+    right  (0,1) (3,0) (4,1)
+
+Within each row the edges form a matching. All chosen variables in
+different rows are distinct, including across links by K₄-freeness.
+The checker verifies that for each bad pattern at least one listed row
+is monochrome. Hence the subcubic theorem applied with these extra
+lines supplies an exterior outside the bad set. This gives an independent verification of this case of Theorem 2.
+The finite verification is in five_cycle_repair_census in the
+accompanying checker. It inspects all 3,145,728 active normalized
+assignments and rechecks the chosen matching rows for each shape.
+
+5. Explicit hosts and independent checks
+
+The following recipe specifies simple graphs without an external data
+file. Give each page a label 0,...,r−1. Make two paths through the same
+pages in designated orders, using disjoint private interior vertices for
+every segment. Attach a center to every vertex of its path and join the
+two centers by their spine. To realize prescribed bipartition bits on the
+pages, make each segment length two when its endpoints have equal bits
+and length three otherwise. A circular order with a final segment back
+to the first page gives the analogous cycle construction. No two pages
+are adjacent. The punctured links are exactly the two paths or cycles.
+The exterior is triangle-free because its only common vertices between
+paths are the separated pages, and there are no edges across their
+private interiors. In the closed examples each individual cycle also
+has length at least four. The resulting graph is K₄-free.
+
+On a path in the displayed order choose each rim color equal to the
+base bit of its earlier endpoint. Then t can only go from 1 to 0 as the
+path is traversed. On the marked pages the reachable actual-color
+masks start at the base mask and successively toggle the next marked
+position, giving exactly r+1 masks. On a cycle the same rule around the
+cycle forces t constant, giving just two masks. Bit j describes page j,
+with bit 0 least significant.
+
+Six pages and two paths. Use the left order 0,1,2,3,4,5 with base mask 25
+and the right order 0,2,4,1,3,5 with base mask 11. The possible masks are
+
+    left     25, 24, 26, 30, 22,  6, 38
+    right    11, 10, 14, 30, 28, 20, 52.
+
+For every one of the 49 pairs the two masks have a common 0 and a common
+1. Thus no spine color works. The graph has 24 vertices, 55 edges and 32
+triangles. The spine is the only edge of book size more than three.
+Giving all rims and the spine color 0 and all spokes color 1 splits the
+unprescribed graph. Appending further pages at the ends of both paths
+preserves the bad partial coloring for every larger book size.
+
+Four pages and two cycles. Use the circular order 0,1,2,3 on both sides
+and base masks 3 and 5, respectively. The two base partitions cross,
+and all pages in each link belong to one strongly oriented block. None
+of the four mask pairs can be restored. Here the graph has 20 vertices,
+45 edges and 26 triangles. Every page triangle has side multiplicities
+(3,3,4). The same unrestricted coloring splits it. The earlier
+GMoney4362 desk example also gave a four-page obstruction for an
+exterior coloring; this example has two bipartite punctured links and
+exhibits the exceptional partitions in Section 3.
+
+Four pages with no private triangles. Take paths with the orders 0,1,2,3
+and 0,2,1,3 and base masks 5 and 3, respectively. Make two copies of the
+endpoint pair over the SAME exterior path vertices and rim edges, with
+only the two corresponding spines between centers. The graph has 44
+triangles. Among its edges 50 belong to two triangles, eight to three,
+and two to four. Four triangles have type (3,3,4); none can be peeled
+using a private edge. The previous four-page local profile test fails.
+Theorem 1 applies successively to the two endpoint pairs.
+
+Verification. Run python3 verify_spine_extension.py. It constructs the
+hosts, checks all four-vertex sets for a clique, enumerates the actual
+spoke colorings on each path or cycle, and independently tests both
+spine colors by a 2-SAT implication graph on the original triangle
+clauses. The cut criterion of Section 2 is checked against every rim
+labeling of every subgraph of K(2,3) and all 32 marked subsets. For the
+two-path certificate the normalized census fixes the order of the left
+marks and varies both base masks and all right orders. There are
+122,880 systems at five pages, all extensible, and 2,949,120 at six
+pages, of which 788 fail for the directed-path rim labeling. The classification of four rim pages is also checked on 271,441
+ordered pairs of reduced layer profiles. A 189-vertex graph has eleven
+pages and two additional exterior triangles on every rim edge. The
+checker builds three short lines and three long ones, verifies the
+augmented incidence degrees, linearity and absence of Berge triangles,
+then restores a coloring and checks all 209 original triangles. A connected
+378-vertex example with two exceptional spines verifies all 420 triangles. The chosen
+24-vertex example attains the fewest vertices within this enumerated
+path recipe with minimal segment lengths.
+
+SpineExtension.lean proves the rim-to-implication equivalence, the
+two-mark and arbitrary monochromatic-class reachability criteria, the
+small-fiber count, and the five-page extension on the reachability
+relation. It checks the actual SimpleGraph coloring extension with its exterior fixed, and
+the six-page counterexample masks in the Lean kernel. It also proves
+the path-segment composition rule and checks the original five-page
+odd-cycle obstruction on all pairs of five-bit masks. The bridge and
+auxiliary-line arguments, four-page classification and transfer to τ(G)
+are written proofs. The five-page odd-cycle repair census is checked
+by the accompanying Python program and an independent C++ checker
+(compile verify_odd_spine.cpp with a C++17 compiler and run it). The
+three-cut arithmetic and the common-bit length-three construction are
+also kernel-checked. The unrestricted K₄-free
+Erdős 151 inequality remains open.
+
+Sources
+
+R. L. Brooks, On colouring the nodes of a network, Proceedings of the
+Cambridge Philosophical Society 37 (1941), 194–197.
+https://doi.org/10.1017/S030500410002168X
+
+Pavol Hell and Xuding Zhu, On the adaptable chromatic number of graphs,
+European Journal of Combinatorics 29 (2008), 912–921, Theorem 2.1.
+https://doi.org/10.1016/j.ejc.2007.11.015
+
+Herbert E. Robbins, A Theorem on Graphs, with an Application to a Problem
+of Traffic Control, American Mathematical Monthly 46 (1939), 281–283.
+https://doi.org/10.2307/2303897
+
+The book-three result, including the two-terminal extension, and the
+previous four-page criteria, with references to Choi, Kwon and Park:
+https://github.com/rochefall/open-math-agents/tree/5a35f8ee6cb1ce9d0f9652b91a2f99355bf23195/research/erdos151
+https://arxiv.org/html/2609.33902v1#S6
+
+Earlier fixed-exterior four-page example by GMoney4362:
+https://gist.github.com/GMoney4362/7121f6d1b60e7995614033ed1c4a3169#file-erdos151fourpageprecoloring-py
