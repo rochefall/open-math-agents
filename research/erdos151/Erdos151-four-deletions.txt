@@ -1,0 +1,169 @@
+Four deleted template vertices and five-cycle deletions
+
+Let B be an r-regular triangle-free graph and let T contain four of its
+vertices. Suppose a K4-free graph G of maximum degree at most r contains
+an ordinary copy of B−T and its exterior O admits a two-edge-coloring
+with no monochromatic triangle. The copy need not be induced. Call the
+copy old; the loss of an old vertex is its number of B-neighbors in T.
+Write D3,D4 for the vertices of losses three and four respectively and
+D for their union.
+
+Theorem. G splits under either of the following template conditions.
+
+(a) Each surviving B-neighbor of D with positive loss has at most one
+    surviving B-neighbor in D.
+
+(b) There is a set P in D3 so that each surviving B-neighbor of D with
+    positive loss has at most one surviving B-neighbor in D minus P,
+    and every three elements of P have a common surviving B-neighbor.
+    Also |D4|≤2, or |D4|=3 and its three elements have a common
+    surviving B-neighbor. The triple condition on P is vacuous for
+    |P|≤2.
+
+For a more general host-dependent condition, partition D4 as U,W and
+choose a conflict cover P in D3. It suffices that G[U] and G[W] are
+forests and G[W union P] is triangle-free. The special case W empty
+is the simpler adaptive version of (b).
+
+Proof. Any two vertices of D share a hole as a B-neighbor, so D is
+independent in B. If c is a surviving B-neighbor of d in D then c
+cannot see, in B, any hole seen by d, by triangle-freeness of B.
+Thus c has loss at most one; for loss one, d necessarily lies in D3.
+In particular such a c never neighbors D4 in B.
+
+First color G[O∪D] with an auxiliary vertex z whose neighborhood is D.
+Use the given coloring on O. In (a), begin with D4 and process D3
+afterwards. The graph G[D4] has maximum degree four. A component which
+is not four-regular has an ordering with each vertex seeing at most
+three earlier vertices of that component. Indeed repeatedly remove a
+vertex of degree at most three and reverse the order; a four-regular
+remaining subgraph would itself have been a whole original component.
+At a D4 vertex there are at most four earlier actual neighbors besides
+z. They induce a triangle-free graph, since G is K4-free. If four are
+present, z misses at least one (it is in O). Every two-edge-coloring
+of this five-vertex rim with no monochromatic triangle extends over
+the central vertex. The finite verification tests all 3^10 labeled
+colored edge patterns, including absent edges. It rejects no pattern
+with z missing a neighbor. Fewer actual neighbors can be padded with
+isolated vertices. A four-regular component of G[D4] has no actual
+neighbors in O or elsewhere in D, since all four spare slots at each
+of its vertices are used. It has a proper 4-coloring by Brooks' theorem
+(the clique K5 is excluded). Color z with a fifth vertex color and
+pull back the red 5-cycle and its blue complement on K5 to obtain a
+splitting. This component can use the same z as all others. Finally
+every D3 vertex has at most three actual earlier neighbors plus z. On
+four vertices with some nonedge, two opposite pairs of spoke colors
+extend over any colored rim: assign a nonedge one color and the other
+pair the opposite color, choosing the latter different from that pair's
+rim-edge color when necessary. The three actual neighbors cannot be
+a triangle. This finishes the extended coloring under (a).
+
+For (b), G[D4] is a forest and G[P] is triangle-free: a triangle whose
+vertices have a common surviving template neighbor is excluded in G.
+Insert D4 in a forest order with at most one earlier D4 neighbor, and
+make every z-spoke at D4 blue. A spoke to an earlier D4 neighbor must
+then be red. The actual rim is triangle-free on at most four vertices
+and is therefore bipartite. Use a proper two-coloring of its vertices
+for the new spoke colors, choosing the required red at the one possible
+prescribed position. This prevents all monochromatic triangles involving
+the new center, including at z. Now insert P, giving every z-spoke there
+the color red. The actual rim has at most three vertices. Spokes to
+previous P-vertices must be blue, and these vertices are independent
+as G[P] is triangle-free. A bipartite graph on at most three vertices
+has a proper two-coloring putting any prescribed independent subset in
+blue: for a singleton one may swap colors, and for two or more there
+is at most one other vertex. No spoke to D4 or O is prescribed. The
+remaining D3 are inserted by the four-vertex rim argument from (a).
+
+For the general partition, insert U first with blue z-spokes, then W
+with red z-spokes, using a forest order for each class. At a member of
+W the previously inserted vertices of U have opposite z-spokes and hence
+impose no restriction. The at most one same-class predecessor prescribes
+one actual spoke, met by orienting the rim bipartition. At the subsequent
+P vertices, all red-z predecessors belong to W union P and their actual
+neighbors at the current P vertex are independent. The preceding
+three-vertex extension applies verbatim. Every edge from a deficient
+boundary vertex into P has a red template color; edges to W do not
+affect that check because D4 has no deficient template neighbor.
+
+Transfer to G by deleting z, retaining the coloring inside O∪D, and
+coloring every surviving template edge cd with d in D by the color of
+zd. All other template edges are red and all remaining host edges blue.
+A red triangle touching old vertices outside D cannot use O. If it
+contains at most one D-vertex, all its edges are template edges. If
+it has two, their red mutual edge and the two red z-spokes would make
+a red triangle at z. The red graph is thus triangle-free. For a saturated
+old B-neighbor c of D, its only blue neighbors are in D, and any blue
+triangle using c would similarly give a blue triangle at z. At a
+positive-loss template neighbor c of D, loss is one. There is at most
+one possible blue template edge at c by (a), or by (b) since all edges
+to P are red. There is at most one extra host edge, so the blue degree
+at c is at most two. An old vertex outside D with no surviving template
+neighbor in D has blue degree at most its loss, which is at most two.
+Every remaining blue triangle therefore has a corner of blue degree
+two. The proved simultaneous low-corner recoloring theorem finishes
+the splitting.
+
+Five holes. Any induced five-cycle of B can be deleted: every outside
+vertex has an independent neighborhood on the cycle and therefore
+loses at most two template edges. Color the surviving B-edges red,
+keep an exterior splitting, and color all other edges blue. The red
+graph is triangle-free and any blue triangle outside the exterior has
+a blue-degree-at-most-two old corner. Apply the same repair. More
+generally this argument works for every T with max_v outside T |N_B(v)∩T|≤2.
+
+For the Coniglio et al. templates, the counts of four-element hole sets are
+
+  template order   total       condition (a)   (a) or (b), |P|≤2   (a) or (b)
+  180              42,296,805  31,298,265      41,549,445          42,206,805
+  193              56,031,760  40,618,201      54,218,718          55,808,073
+
+To compute (b), join d,d' of D3 when their common surviving B-neighbor
+c has positive loss. The desired P is a vertex cover of this conflict
+graph with every triple supported by a surviving B-neighbor. Branch
+on both endpoints of each remaining uncovered conflict, checking
+triple support after every selection. The enumeration verifies cyclic
+symmetry directly in the original DIMACS complement, enumerates sets
+containing vertex zero and multiplies the totals by n/4. It independently
+checks (a) by scanning each boundary as well as intersecting the appropriate
+three hole neighborhoods. The exact counts of deletable five-cycles are
+1,191,060 at order 180 and 1,395,969 at order 193. All closed walks of
+length five in a triangle-free graph trace induced simple five-cycles,
+so trace(A^5)/10 counts them. The rooted five-walk counts are respectively
+66,170 and 72,330. The program cross-checks repeated adjacency multiplication
+against the sum over oriented old edges uv of (A²)_{0u}(A²)_{v0}.
+
+Under the ambient bound H(n)≤r+1 the standard split-to-transversal
+argument gives the same Erdos conclusion as the three-hole theorem.
+The 180-vertex template applies on 181..193 and the 193-vertex template
+on 194..198. In those ranges the exteriors after four or five deletions
+have at most 18 vertices, below the known 21-vertex lower bound for
+a K4-free non-splitting graph. Thus no extra hypothesis on those small
+exteriors is needed.
+
+Host-dependent certificate. At a given set of holes, enumerate the
+inclusion-minimal covers P on the endpoints of the conflicts. Any
+acceptable cover contains a minimal one; deleting pins preserves the
+triangle-free condition. For the first adaptive count take W empty
+and use the sufficient template test for G[D4] to be a forest. For the
+joint count enumerate D4=U union W with both classes of size at most
+three. A class of that size is a forest precisely if it has no triangle.
+For each candidate require a failed choice to supply a host triangle
+inside W union P or inside U. Disallow any such triple with a common
+surviving template neighbor. Beginning with an empty graph of required
+edges, if a candidate has no required violating triangle, branch on
+each possible violating triangle for that candidate and add its three
+edges. Prune whenever the required graph exceeds spare degree three at
+a D3 vertex, exceeds four at a D4 vertex, contains a forbidden supported
+triangle, or creates a K4. Each branch adds an edge. If all branches
+are pruned, every admissible host has an acceptable candidate. This is
+a universal implication; survivors of the search need not extend to an
+ambient host. The 180-vertex graph satisfies this for 42,287,805 four-sets
+with W empty and 42,288,885 with the joint partition. The corresponding
+counts at 193 are 55,946,454 and 55,953,788. The remaining 7,920 and
+77,972 sets are unclassified.
+
+Run python3 verify_four_spokes.py. Compile verify_four_holes.cpp with
+c++ -std=c++17 -O3 and pass either original red DIMACS file as its sole
+argument. The standalone program asserts all five reported four-set
+counts and the five-cycle count for each dataset.

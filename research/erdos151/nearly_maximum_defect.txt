@@ -1,73 +1,147 @@
-A charge defect at one vertex below the maximum triangle-free size
+Repeated remotes and a four-contact inequality at every slack
 
-Let G be a finite K4-free graph with largest induced triangle-free set of
-size m. Let S be any triangle-free (m−1)-set, with d=|S|, and choose any
-family of O vertices outside S, every one of which sees an edge in S.
-Write T for their total number of contacts with S. Then
+Write m for the largest induced triangle-free set in a finite K4-free
+graph G. Let S be any triangle-free d-set, let k=m−d, and choose O
+outside vertices each having an edge among its neighbors in S. If T is
+the sum of their numbers of neighbors in S, then
 
-                     2(4O−T) ≤ 5d − ceil(d/2).
+                       T ≥ 4O−d(k+1).                                 (1)
 
-For S=N(v) in an edge-maximal K4-free graph, use all outside vertices
-other than v: saturation ensures each sees an edge of S. Put e=|E(S)|,
-x=Σ_(s∈S)(m−deg_G(s)). Then T=dm−x−2e−d and the resulting inequality is
+At each s in S charge a two-contact vertex to both ends of its unique
+blocker (the edge it sees). Charge a three-contact vertex with two blockers
+to their common endpoint. Denote the number of these charges at s by c_s.
+Every old neighbor other than s of such a charged vertex neighbors s.
+Call a three-contact vertex with just one blocker an ordinary page, and
+charge it to both ends of its blocker, giving q_s charges at s. Its one
+remaining old neighbor, the remote, neighbors neither end of the blocker.
+These are all types with fewer than four contacts, since G[S] is
+triangle-free. Comparing their contributions with baseline four gives
 
-   4e+2x ≤ 2[dm−4(n−d)−(d−4)]+5d−ceil(d/2).
+                      2(4O−T) ≤ Σ_s (2c_s+q_s).
 
-It strengthens the previous fourth-contact estimate for d=m−1.
+Fix s and let Z be the set of remotes shared by two or more of the q_s
+ordinary pages. Thus |Z|≤floor(q_s/2). Delete s and Z from S, then add
+all c_s charged vertices and all q_s ordinary pages. The old blockers of
+every addition contained s. A triangle internal to the additions is
+impossible since all lie in the triangle-free neighborhood N(s). For a
+triangle with two new vertices, any surviving old common neighbor would
+have to neighbor s since each surviving remote occurs only once. That
+old common neighbor, the two adjacent new vertices, and s would make a
+K4. The enlarged set is triangle-free, hence
 
-Proof. At each s in S, charge every two-contact outside vertex to both
-ends of its single blocker (the edge it sees). Charge every three-contact
-vertex with two blockers to their common center. Count these two types
-of charges by c_s. They are closed substitutes: they neighbor s, and
-their old contacts besides s all neighbor s. Finally a three-contact
-vertex with a single blocker is an ordinary page. Charge it to both
-ends of its blocker, counted by q_s; its sole other old neighbor z
-(the remote) is adjacent to neither end. All four-or-more-contact
-vertices cost at most zero in the baseline of four. Hence
+   c_s+q_s−|Z| ≤ k+1,   so   2c_s+q_s ≤ 2(k+1).
 
-                  2(4O−T) ≤ Σ_s (2c_s+q_s).
+Summing proves (1). This argument needs no Ramsey number or degree bound.
 
-One may delete s and add all c_s closed substitutes and any independent
-selection of the q_s ordinary pages. Each individual page or substitute
-has no old blocker left. Every new neighbor lies in N(s), so these vertices
-span no triangle. For any closed substitute, a surviving common old
-neighbor with another inserted vertex would neighbor s: if the two new
-vertices were adjacent they would complete a K4 with s and that old
-neighbor. Thus all closed substitutes may be included simultaneously.
-Consequently c_s≤2 and q_s≤R(3,3−c_s)−1; these three upper bounds are
-5,2,0 for c_s=0,1,2. Define l_s to be the number of distinct remotes
-among the q_s ordinary pages. One representative per remote can be
-inserted with all c_s because mixed old triangles between ordinary
-pages could use only a common remote. Thus l_s≤min(q_s,2−c_s).
+Saturated graphs. Suppose G is edge-maximal K4-free of order n, and take
+S=N(v). Every vertex outside S other than v sees an edge in S: otherwise
+the edge joining it to v could be added. Put d=d(v), O=n−d−1,
+e_v=|E(S)| and x_v=Σ_{u∼v}(m−deg(u)). From
+T=dm−x_v−2e_v−d and (1),
 
-If q_s=5, define a graph on these five ordinary pages by joining two
-when they are adjacent in G and have the same remote. It is triangle-free
-as a subgraph of G[N(s)], and an independent triple would be insertable
-after removing s. Every triangle-free graph on five vertices with no
-independent triple is a 5-cycle: each degree is at most two by
-triangle-freeness, and at least two by applying the same argument to
-its complement. Connectedness therefore forces all remotes equal, so
-l_s=1 in this final case.
+             2e_v+x_v+(m−d)^2 ≤ m²−4(n−d−1).                         (2)
 
-For any remote z, let r_z be its number of ordinary pages and v_z the
-number of distinct old endpoints of their blockers. Delete those old
-endpoints and z; insert every one of these r_z pages. They all lie in
-N(z), and have no surviving old contacts, so the result is triangle-free.
-Hence r_z≤v_z+2, since |S|=m−1. Each blocker can arise on at most two
-pages: any three pages of a single blocker are pairwise nonadjacent by
-K4-freeness and could replace one of its endpoints. The old base graph
-is triangle-free, giving r_z≤2 floor(v_z²/4). Together these bounds give
-2r_z≤3v_z for all v_z≥2 (directly at 2,3; use v_z+2 at v_z≥4).
-It follows that Σ_s q_s=2Σ_z r_z≤3Σ_z v_z=3Σ_s l_s.
+At d=m−1 the former Ramsey estimate assigned a charge of five per
+old vertex; (1) gives four. For larger slack the same rooted exchange
+replaces the former Ramsey charge by 2(k+1).
 
-In every allowed local case one has
+If G has E edges and t triangles, summing (2) yields
 
-            q_s−3l_s ≥ 2−4(5−2c_s−q_s).
+                       (m+4)E ≥ 2n(n−1)+3t.                           (3)
 
-For q_s=5 this reads 2≥2. With c_s=0,q_s≤4 use l_s≤min(q_s,2);
-with c_s=1,q_s≤2 use l_s≤min(q_s,1); finally (c_s,q_s,l_s)=(2,0,0).
-Summing, its left side is at most zero. Hence the integer total of
-the local defects 5−2c_s−q_s is at least ceil(d/2), as claimed.
-The accompanying standard-library replay exhausts the single-root
-exchange on 5 pages and checks the few scalar cases. This bound does
-not assume an order-179 or order-192 conjectural conclusion.
+Indeed Σ x_v=Σ d(v)(m−d(v)), Σ e_v=3t, and Σ d(v)=2E.
+In particular 4n≤(m+2)²; (2) retains the additional link edges,
+neighbor degree deficits and squared degree deficit discarded there.
+
+The optional replay verify_nearly_maximum_defect.py compares (1) and (2)
+on every labelled K4-free host through six vertices, every triangle-free
+old set, and every eligible outside subfamily. It independently checks
+(3) on each saturated host. The proof above holds at every order.
+
+Marked bare edges. Let F be any subset of the bare edges in G (an edge
+is bare when no triangle contains it). Now let m be the maximum size of a
+triangle-free set containing no marked edge, and take any such S. For
+the same outside family with at least one blocker per vertex, let B count
+ordinary pages whose edge to their remote belongs to F. Then
+
+                      T ≥ 4O−d(k+1)−B.                                (4)
+
+At root s, write B_s for the number of these bad pages. Delete every
+repeated remote as before and every singleton remote having a bad page.
+If h deleted remotes are singletons, then |Z|≤h+(q_s−h)/2≤(q_s+B_s)/2.
+The elementary triangle check still applies. Any new-new edge is in
+N(s), so is supported by a triangle. Any new-old edge to a neighbor of
+s likewise lies in a triangle with s. All remaining new-old edges are
+edges from ordinary pages to surviving singleton remotes, and these
+were retained precisely because they are unmarked. The enlarged set
+therefore contains no marked edge, giving 2c_s+q_s≤2(k+1)+B_s. Summing
+uses Σ B_s=2B. For a fixed S, B also counts distinct marked edges.
+
+Suppose further that every addition of a missing edge creates a K4 or
+puts some marked edge in a triangle. Such an extension always exists:
+add any permitted edge until none remain. The original bare edges can
+all be marked and kept bare this way. For this enlarged graph let
+P=Σ_{ab∈F}(deg(a)+deg(b)−2), the number of two-edge paths counted
+once for each marked edge they contain. Under this saturation condition,
+
+                 (m+4)|E(G)| + 3P ≥ 2n(n−1)+3t.                       (5)
+
+For v, set S=N(v), which is triangle-free and contains no marked edge.
+As above put O=n−d−1 and T=Σ_{w outside S∪{v}}|N(w)∩S|. Write A_v for
+those w with no blocker in N(w)∩S, and t(v,w)=|N(w)∩S|. From (4),
+
+   T ≥ 4O−d(k+1)−D_v,
+   D_v = B_v + Σ_{w∈A_v} max(0,4−t(v,w)).
+
+Here B_v is the number of ordinary sites at v with a marked remote edge.
+For each unordered nonedge vw, having no common-neighborhood blocker
+is symmetric. If it has no blocker, adding vw cannot create a K4.
+Thus some two-path v−a−w uses a marked edge; in particular t(v,w)≥1.
+Its two ordered contributions to the sum of D_v are at most six, and
+there can be no bad ordinary page for this pair. If there is a blocker,
+the only possible contributions are bad remote sites in the two
+orientations, at most two in total; any such contribution supplies
+a marked two-path v−a−w via its remote. Paths for different unordered
+endpoint pairs are disjoint. Therefore Σ_v D_v≤6P. With T as before
+the right side of (2) acquires the term +D_v; summation proves (5).
+
+In particular, an arbitrary original K4-free graph with f bare edges
+and maximum free-set size m satisfies
+
+                   n[4n−(m+2)²] ≤ 12(m−1)f.                           (6)
+
+Mark all original bare edges and saturate while keeping them bare.
+Every clean triangle-free set in the enlarged graph is free in the
+original one. Thus its degrees are at most m, its edge count is at
+most nm/2, and P≤2(m−1)f. Dropping 3t from (5) and substituting these
+bounds proves (6). For n=0 the assertion is immediate.
+
+The replay checks every marked-edge choice on every labelled K4-free
+graph through five vertices, including the marked subfamily version of
+(4) and every protected-saturated instance of (5).
+
+A joint count for cheap marked contacts. Fix s in S and use only outside
+vertices with no marked contact into S for c_s and q_s. Let g_s count
+the other outside vertices y with at most two contacts in S and exactly
+one marked contact, namely s. For every slack k,
+
+                      2(c_s+g_s)+q_s ≤ 2(k+1).                         (7)
+
+Delete s and the repeated remotes of the ordinary pages. Insert all three
+charged classes. Each cheap y has at most one surviving old contact,
+which is unmarked. It is nonadjacent to every other inserted vertex:
+they all neighbor s, while sy is bare. Thus y causes no triangle. The
+ordinary pages have no marked old contact by their definition here. The
+same counting argument as for (1) proves (7). The small marked-graph
+replay also tests (7) at every old vertex.
+
+For a marked subgraph of maximum degree r, the fourth-contact budget
+T_r(k) in MatchingPressure.txt can therefore also be bounded by
+2(k+1)+2 min(r,k+1). Indeed its charged contribution is 2c+4g+q,
+and (7) gives g≤k+1. The earlier restriction g≤r still applies.
+
+SafePairExchange.lean verifies the set construction behind the exchanges.
+Its theorem remote_packing takes any family of outside neighbors of a
+root, with blockers removed and surviving remote contacts satisfying the
+stated pair and marked-edge conditions. It proves the inserted family
+fits within the removed-vertex budget plus the slack.

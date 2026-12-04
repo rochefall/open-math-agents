@@ -1,0 +1,183 @@
+Rooted-page and forest coefficients for the boundary calculations
+
+Use the notation of rooted_pages.txt: S=N(v) is a maximum triangle-free
+m-set, O=n−m−1, U=p+b is the count of unique-blocker sites, r is the
+number of three-contact two-blocker sites, and E=J−2O+U. Let
+j=w+H, X the number of nonclean unique sites with at least four
+contacts and A their total excess over three contacts. Thus A≥X.
+The contact excess above four among nonunique sites other than the r
+is K−j−A, K=m²−4O−2e−x.
+
+An unordered pair s,t counted at a site is a pair of its contacts that
+are nonadjacent, cover its blockers, and dominate its contacts (every
+other contact neighbors s or t). At most two sites can use the same
+pair. Delete s,t and insert all sites using it. Each has lost its
+blockers. A surviving common old contact of two sites would neighbor
+s or t, forming a K4 if the sites were adjacent. Triangles internal to
+the insertions are impossible in N(s). The same argument inserts a
+closed substitute at s, whose surviving old contacts all neighbor s.
+Thus a pair cannot repeat if either endpoint has a closed substitute.
+There are at most b+j old vertices without a closed substitute, giving
+an upper bound on the total pair occurrences of
+
+              binom(m,2)−e+binom(b+j,2).
+
+At least W=O−U−r−(K−j−A) of the sites are nonunique and have four
+contacts. Their triangle-free contact graphs are 2K2, P4, C4, the
+disjoint union of P3 and an isolated vertex, or the claw. The numbers
+of opposite pairs just defined are respectively 4,2,2,1,0. Their costs
+toward E are respectively 0,1,2,0,1. If t counts P3 plus isolate and
+s counts claws, then t+s≤2j: a site is a substitute at its center and
+can use only an uncovered root (capacity two) or a nonclean path
+endpoint (2w such endpoints, capacity one). A claw is closed at its
+center but allowing it to use either slot only weakens the bound.
+Consequently the number of pair occurrences is at least 4W−2E−6j.
+Putting the inequalities together proves
+
+     2E ≥ 4(O−U−r−K+j+X)−6j−binom(m,2)+e−binom(b+j,2).          (A)
+
+The verifier takes the maximum of (A) and the directed six-E bound
+within each component tuple, then minimizes over tuples. The directed
+bound and component constraints are those in mixed_pair_pressure.txt
+and rooted_pages.txt. It also retains the already checked scalar lower
+bounds for J for every contact slack.
+
+Cover and degree bounds. If G is saturated K4-free with triangle-free
+number at most m, every outside vertex of a link S=N(a), of order D,
+sees a blocker. Fix a cover C of S. The O=n−D−1 outside vertices each
+have one C-contact; the ones with exactly one contact in C, whose contact
+is s, lose all blockers on deleting s. Any independent set among them
+can therefore replace s. They lie in triangle-free N(s) and have
+independence number at most m−D+1, so there are at most
+R(3,m−D+2)−1 such sites for each s. The total outside C-contacts is at
+least 2O−|C|(R(3,m−D+2)−1), and at most m|C|−|C|−e_S since every
+edge of S has an endpoint in C. Therefore
+
+                [m+R(3,m−D+2)−2]|C| ≥ 2O+e_S.                    (B)
+
+For a maximum-degree root D=m, we may use the cover complementary to
+the neighbors in S of each link vertex. The maximum degree of the link
+is at most m−ceil((2O+e)/(m+1)). Its cover number is at least that same
+ceiling. At any ambient degree D, the all-slack contact inequality shows
+e_S ≤ floor((m²−4(n−m−1))/2).
+
+For a maximum link H=S of order m, let a have local degree k, and f
+edges in H−N_H[a]. The physical profile a contributes
+(1,k,binom(k,2),f,b_a), where b_a=Σ_{t∼_H a} (book_G(at)−1).
+The sum of these vectors is (m,2e,M,(m−2)e−2M,2J).
+The fourth-coordinate identity follows by summing for each edge uw
+the number m−deg_H(u)−deg_H(w) of vertices whose deleted closed
+neighborhood misses both its ends. We have 0≤b_a≤16k from book cap 17.
+Also b_a≤floor((m²−4(n−m−1))/2)−k: the k triangles at a containing v
+and the b_a other triangles at a through a link edge are all distinct.
+
+Use the forest coefficient and marked degree-deck weights in
+Erdos151-forest-repair.txt, with global cover lower bound q. A column
+(k,f) has exact lower cost
+
+  k Σ_j i_j(H−N_H[a]) (c_(j+1)+c_j)
+   + b_a Σ_j i_j(H−N_H[a]) B_book(m,j+1,q,16)/(j+1).
+
+Here B_book is the per-oriented-edge per-page integral in that report.
+The coefficient sums are nonnegative; the verifier replaces the i_j
+by the coefficient lower bounds counts(m−k−1,f,B). The expression is
+affine in b_a, so both endpoints of its allowed interval suffice for an
+exact dual lower plane. Summing this plane over all root vertices gives
+a lower bound in terms of e,M,J. The remaining forest term is the old
+conditioned recurrence using the new nonnegative independent-set weights.
+An optimum is unnecessary: a numerically located rational slope becomes
+valid after taking the exact minimum intercept over every feasible column.
+The book coefficient of a plane is taken nonnegative, so any lower bound
+for J can be substituted. Exhaustive degree and moment loops then apply
+the discharging parameters 4/25 and 1/50.
+
+The local repair at orders 179 and 192. Set (n,m)=(179,27) or (192,28)
+and assume gamma(G)≤m in a saturated K4-free graph. Then every degree
+is at most m. The book cap 17 follows by taking a page-avoiding
+independent set at a book endpoint: at order 179 greedily take five
+vertices including that endpoint and use R(4,5)≤32 on the at least 39
+survivors. At 192 take four and use R(4,7)≤73 on 76 survivors.
+The initial endpoint removes every book page in its first closed
+neighborhood. Thus the resulting independent sets of size ten and
+eleven are disjoint from the pages and their union with the pages is
+bipartite, forcing the claimed cap.
+
+Globally every link has vertex cover at least 9 at order 179, and at
+least 12 at 192: a smaller cover C of N(a) leaves at least 170 or 180
+vertices after removing a and C. The previous guaranteed triangle-free
+sets at these orders have size 27 or 28; adding a would violate m.
+At n=179 the link of every a has cover number at least 12−delta_a,
+where delta_a=27−deg(a). This is already true at delta_a≥3. Otherwise
+e_a≥9 since every link has cover at least 9. With delta_a=0,1,2, (B)
+and R(3,2)=3, R(3,3)=6, R(3,4)=9 give lower bounds
+ceil(311/28)=12, ceil(313/31)=11 and ceil(315/34)=10 respectively.
+
+Usually the checker uses the genuine global q, so the forest certificate
+has no degree correction. At order 179 for e=59,60,61 only, take q=12.
+For a prospective parent a in H, its outside cover is at least
+max(0,q−k−delta_a). The linear cover credit for a size-s independent
+earlier set I is therefore at least c_s(q−k)−c_s delta_a. The forest
+book improvement holds unchanged because its derivation only uses h≤q−1
+and the lower bound for the actual exterior cover h=max(0,q−k−delta_a).
+For each a, the potential loss divided by delta_a is bounded above by
+
+         L = Σ_{s≥1} c_s i_s(T^c),
+
+where T is the complete balanced B-partite graph on m−1 vertices,
+B=m−ceil((2O+e)/(m+1)). Indeed H has vertex cover at least m−B by
+(B), so the independence number of H−a is at most B. Zykov's extension
+of Turán's theorem bounds the number of s-cliques for every s in the
+complement of H−a by that in T. Thus i_s(T^c) is the coefficient of
+z^s in Π_(parts C)(1+|C|z). In particular the bound is on all independent
+s-sets, hence also on those that can contribute a negative correction.
+Summing the losses over a costs at most xL in the root probability.
+This correction uses no assumption on how deficits are distributed.
+For completeness the clique-count extremum follows by symmetrization:
+among K_(B+1)-free graphs maximizing the number of s-cliques choose one
+maximizing the number of edges, then the sum of squares of the sizes
+of its false-twin classes. For two distinct nonadjacent classes replace
+one whole class by clones of a member of the other. Choose direction to
+favor the number of s-cliques per representative, then its degree on
+a tie. Only one vertex from either class can occur in any clique and
+the classes have no edges between them; the two comparison gains are
+therefore linear in the replaced class size. A double tie permits either
+direction, merging the classes without splitting any other class,
+increasing that sum of squares. The extremal graph is complete multipartite
+with at most B parts. Splitting a part when fewer than B parts are used
+cannot decrease the number of any size of clique. Balancing two part sizes
+p,q with p>q+1 preserves p+q and raises pq, increasing coefficientwise
+the product (1+pz)(1+qz). This proves the coefficient bound.
+
+Summing. Under the counterexample assumptions the checker lower-bounds
+the repaired retention probability p_v at maximum roots and the ordinary
+retention probability at all proper roots. Forest recovery never decreases
+the latter probabilities. For every root it proves
+  n p_v > m + (4/25)[x−d(m−d)] + (1/50)[M−J].
+Both bracketed sums over v vanish by double-counting the oriented neighbor
+deficit and the diamond incidence, respectively. The forest's conditional
+expectation would exceed m, contradicting maximality.
+
+Exact calculation. The deterministic checker verify_repaired_orders.py
+reads the four integer slopes per line of repaired_order_planes.txt, all
+divided by 10^12. It floors each nonnegative column cost to this scale
+and minimizes each intercept using integers. For a fixed e it considers
+every x from zero to m²−4O−2e. Every M between the balanced minimum and
+the degree-capped maximum is likewise tested or excluded by the conditioned
+independent-set recurrence. The ordinary proper-degree rows are replayed
+first using verify_proper_contact.py and inequality (2) in
+nearly_maximum_defect.txt. The exact positive minima were:
+
+   n   m   kind       rows     margin                           minimizing row
+  179  27  proper     84024    76/575575                         d25 e50 M502 x13 J206
+  179  27  maximum    11820    14618453184014712414993817/
+                               35323455595509081000000000000     e39 M80
+  192  28  proper     97942    313/937365                        d26 e35 M448 x50 J226
+  192  28  maximum    15423    94879694733828254931987617/
+                               661967281567922783578125000000    e60 M695
+
+Every K4-free graph on at least 179 vertices therefore has an induced
+triangle-free set of size 28, and every one on at least 192 vertices
+has such a set of size 29. Larger graphs follow by vertex restriction.
+Run python3 verify_repaired_orders.py 179 192 with the accompanying
+certificate files and the preceding conditioned, forest and rooted-page
+verifiers in the same directory.

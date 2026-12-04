@@ -1,0 +1,159 @@
+Every 205-vertex K4-free graph has an induced triangle-free 30-set
+4 December 2026
+
+Assume the contrary and saturate the graph G. Its maximum induced
+triangle-free order is at most 29, and every degree is at most 29. Every
+book size is at most 17: four greedy independent choices starting at an
+endpoint remove at most 120 vertices and all pages. There are at least
+85 vertices left; R(4,8)≤84 supplies eight further independent choices.
+The union of those twelve vertices with the pages is bipartite.
+
+We use the forest algorithm of Erdos151-forest-repair.txt. Fix a vertex v,
+write H=G[N(v)], d=|H|, e=|E(H)|, O=204−d, x=sum_(a in H)(29−deg_G(a)),
+M=sum_(a in H) binom(deg_H(a),2), and J=sum_(y outside N[v]) e(H∩N(y)).
+The pointwise target for 205 times the lower bound on the inclusion
+probability of v is strictly greater than
+       29 + (3/25)[x−d(29−d)] + (9/500)(M−J).
+Both signed terms sum to zero for degree and diamond double counting.
+Thus pointwise strictness contradicts a largest induced triangle-free set
+of size 29. Each pointwise lower bound below applies to the SAME forest
+algorithm, with one uniformly chosen bipartition side per component.
+
+First use the ordinary priority score plus the pure-book bonus from the
+forest proof. Use the shared-remote upper bound 2c+q≤2(29−d+1) in the
+crossing budget at every proper degree, along with the earlier closed
+substitution bound. All proper degrees pass. At d=29, write K=141−2e−x.
+For K≤18 use the rooted-pair lower bound on J, as evaluated by the equivalent
+affine index verify_rooted_index.py. Else use 2U≤29+4K on unique pages. The
+ordinary test establishes strictness outside the remaining finite parameter
+sets checked below. The full checker makes this coverage assertion directly.
+The surviving edge counts are 59 through 70.
+
+1. Covers and incident book mass
+
+Every link at a vertex b has cover number at least 11. Otherwise delete b
+and a cover of at most 10 of its neighbors. The remaining graph has at
+least 194 vertices and therefore an induced triangle-free 29-set by the
+194-vertex theorem in this pass. Adding b gives a triangle-free 30-set.
+
+The independent 192-vertex theorem in repair_boundary_notes.txt even
+gives a uniform cover lower bound of 13 by the same argument. The proof
+and exact replay below retain the weaker 194-vertex input, so the
+205-vertex result can also be checked without the 192-vertex certificate.
+
+More precisely, in any link L of size d' and cover C let k'=29−d' and
+O'=204−d'. Every nonneighbor sees a blocker edge in L by saturation and
+therefore hits C. For a fixed s in C, nonneighbors whose only C contact is
+s lie in the triangle-free link N(s). Among them an independent (k'+2)-set
+could replace s in L because L−C is independent and s met every one of their
+blockers. Consequently at most R(3,k'+2)−1 of them have s as sole contact.
+Summing contacts, and using sum_(s in C)deg_L(s)=e(L)+e(L[C]), yields
+ (29+R(3,k'+2)−2)|C| ≥ 2O'+e(L)+e(L[C])+sum_(s in C)(29−deg_G(s)).
+If d'=29 then e(L)≥11, so 30|C|≥350+11 and |C|≥13. For d'=28 one has
+J_b≥352−2e(L), since any blocker is unique for at most two outsiders.
+On the other hand J_b≤16e(L) by the book cap. Hence e(L)≥20 and
+33|C|≥352+20, giving |C|≥12. These conclusions and the universal bound
+11 imply cover at least max(11,13−delta_b), delta_b=29−deg_G(b).
+At the main root d=29, the cover inequality also bounds the maximum degree
+in H by B=29−ceil((350+e)/30), since every H-neighborhood is independent.
+
+For b in H, put t=deg_H(b). For each edge ab of H let r_ab be its number
+of common neighbors besides v. All these additional vertices are outside
+N[v] by K4-freeness. Let Z_b=sum_(a adjacent to b in H) r_ab. Thus
+sum_b Z_b=2J and Z_b≤16t. In the host link at b the vertex v has t incident
+edges, its t neighbors are independent, Z_b edges join them to the exterior,
+and the remaining edges are wholly exterior. The exterior cover is at least
+max(0,13−delta_b−t), by adding the t neighbors back to a cover. So its edge
+count has this lower bound too.
+
+The same shared-remote crossing bound at b gives a direct uniform upper
+bound for its link edge count e_b. Substitution of the charge 2(delta_b+1)
+in the usual crossing budget yields
+   2e_b+x_b ≤ d'(29+delta_b)−4(205−d'−1)
+             = 141−delta_b²−4delta_b,     d'=29−delta_b.
+Hence e_b≤70. Using the exterior cover and exterior edge count above gives
+the conservative inequality used in the checker,
+             Z_b ≤ 70−max(t,13)+9delta_b.
+Indeed the stronger inequality with delta_b in place of 9delta_b follows
+from e_b≤70 and max(t,13−delta_b)≥max(t,13)−delta_b.
+Replace the Z_b by smaller nonnegative real masses z_b with
+   z_b≤min(16t,70−max(t,13)),   sum_b z_b=max(0,2J0−9x),
+where J0 is the certified lower bound on J. This is possible by clipping
+each mass (losing at most 9delta_b) and reducing further. The same J0 may
+replace J in the signed target, since its coefficient is negative.
+
+2. The ordinary-weight and book credits count disjoint portions
+
+Choose q=13 for e=65,...,70, q=12 for e=63,64, and q=11 otherwise. For a
+candidate parent a and independent earlier leaf set I of size s meeting
+N_H(a), designate a leaf b from I∩N_H(a) uniformly. Require b precedes a;
+for a single blocker this prevents double counting over its two endpoints.
+Its credit already includes the factor one half for forest parity. Set
+h=max(0,min(q,max(11,13−delta_a))−deg_H(a)). Conditional on the time z of a,
+the cover-only failure probability lower bound is 1−(1−z²)^h.
+For the designated b there are r_ab outside pages, and any one earlier than
+a forces failure. Conditional on none being earlier the residual exterior
+cover is at least max(0,h−r_ab). Thus the complete lower bound on failure is
+  1−(1−z)^r_ab (1−z²)^max(0,h−r_ab).
+Subtract the cover-only lower bound FIRST. The residual is at least
+(1−z²)^(q−1) [1−(1+z)^(−r_ab)], since h≤q−1 on a nonempty star.
+Concavity in r_ab, r_ab≤16, and 1/(1+z)≤1−z+z² give a lower bound on this
+increment of (r_ab/16)(1−z²)^(q−1)[1−(1−z+z²)^16]. No occurrence receives
+both the entire cover probability and the entire page probability.
+
+Let b_s be the integral of this last polynomial with r_ab removed, including
+the forest factor one half, computed by the P(d,s,j) formula in the forest
+proof. Replace the leaf-choice weight 1/|I∩N_H(a)| by 1/s in the nonnegative
+book increment. For a fixed directed ab there are i_(s−1)(H−N_H[b]) such
+I containing b. Hence the integrated extra score at b is bounded below by
+     Z_b sum_(j≥0) b_(j+1) i_j(H−N_H[b])/(j+1).
+There is no extra factor two here. Summing over b already counts both oriented
+edge contributions with the shared total sum Z_b=2J. All coefficients are
+nonnegative, so replacing Z_b by the clipped z_b preserves the bound.
+
+For the cover-only part take the nonnegative telescope coefficients in
+weight_vectors(d,e,q). Write them as w_s for ordinary independent-set counts,
+D_s coefficients h_s=c_s+c_(s−1), c_(-1)=0. As in the forest proof the
+nominal q result is sum w_s i_s(H)+sum h_s D_s(H). To account for deficits
+the nominal credit c_s(q−t) of a parent of degree t<q may exceed the
+cover-only credit B(d,s,h). An upper loss bound per parent of deficit j=1,2
+is sum_s U_s max(0,c_s(q−t)−B(d,s,h)), where U_s upper bounds i_s(H−a).
+Use h=max(0,min(q,max(11,13−j))−t). Take the largest loss divided by j
+over these degrees and deficits as lambda_loss. Larger deficits have
+the same guaranteed cover as deficit two, so subtracting lambda_loss*x
+covers all losses. For q=11 no correction is needed. The upper polynomial
+U is calculated by the usual maximum-degree deletion recurrence, maximizing
+each coefficient over every possible branch.
+
+3. Rational verification of vertex profiles
+
+At link vertex b of degree t write f=e(H−N_H[b]). Across all vertices,
+ sum 1=d,   sum t=2e,   sum binom(t,2)=M,  sum f=(d−2)e−2M.
+For the final equality note f=e−sum_(a∈N_H(b))deg_H(a) by triangle-freeness.
+The column for (t,f,z) has an exact lower cost
+   t sum_j h_(j+1) i_j(H−N_H[b]) + z sum_j b_(j+1)i_j(H−N_H[b])/(j+1).
+The first term counts the degree-marked independent sets. The second is the
+incremental book credit only. Replace its independence coefficients by the
+quartet recurrence lower bounds at order d−t−1, edge count f, cap B.
+For a fixed t,f cost is affine in z, so only the endpoints 0 and
+min(16t,70−max(t,13)) need testing. The degree sums on N_H(b) and its
+exterior are e−f and e−t+f. Balancing and concentrating their degrees
+provide the lower and upper M bounds used to omit infeasible columns.
+
+For each displayed range of M, the JSON provides candidate slopes for the
+four coordinates t, binom(t,2), f, z, as integers divided by 10^10. The
+checker takes the minimum of (exact column cost minus slope times column)
+over every admissible column, giving a certified intercept for that plane.
+Sum each plane using the four equalities above and sum z=max(0,2J0−9x).
+Use the largest such lower bound. Add the ordinary-weight score computed
+by the proven conditioned-link recurrence with the fixed w_s, and subtract
+lambda_loss*x. Every incidence, denominator, range, intercept, and final
+strict comparison in the replay uses integer or rational arithmetic. No
+numerical optimizer is used in the replay. The JSON need not be trusted.
+
+Place verify_order205.py, verify_weighted_stars.py and star_directions_205.json
+beside the existing forest, rooted-index, conditioned and quartet checkers;
+run python3 verify_order205.py. Its ordinary sweep accepts a nonpositive
+local margin only if the exact advanced replay has already certified that
+specific edge count and M, at every admissible deficit. The proof extends
+from exactly 205 vertices to every larger order by taking an induced subgraph.

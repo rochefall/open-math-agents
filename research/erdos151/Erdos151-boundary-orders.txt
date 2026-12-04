@@ -1,17 +1,18 @@
-Erdős 151 at the 181- and 194-vertex boundaries
+Erdős 151. Finite bounds for induced triangle-free sets and clique transversals
 4 December 2026
 
-Every K4-free graph on at least 180 vertices has an induced triangle-free
-set of size 28. At 193 vertices the guaranteed size rises to 29. These
+Every K4-free graph on at least 179 vertices has an induced triangle-free
+set of size 28. At 192 vertices the guaranteed size rises to 29. These
 statements concern all K4-free graphs, including graphs with isolated
-vertices and bare edges. Every such graph on 206 vertices also has an
-induced triangle-free 30-set, improving the preceding order 209. The earlier corresponding thresholds in this project were 182 and
-195. The numbers here are sufficient orders.
+vertices and bare edges. At 205 vertices every such graph has an induced
+triangle-free 30-set. Earlier thresholds in this project were 182, 195
+and 209. The numbers here are sufficient orders.
 
 For the original clique-transversal problem, the bound now holds at every
-order through 198 if all ambient bare edges meet a single vertex. It also
-holds with arbitrary ambient bare edges for the regular-template families
-in Erdos151-three-deletions.txt. The all-orders conjecture is open.
+order through 198 if at most two vertices together meet every ambient
+bare edge. A bare edge belongs to no triangle in the original graph.
+The regular-template theorems below allow arbitrary ambient bare edges.
+The all-orders conjecture is open.
 
 1. Finite certificates
 
@@ -33,7 +34,8 @@ probability is
 
     P(v) = sum_a i_a / ((d+1) binom(d,a)).
 
-For every permitted vertex row the verifier proves, with exact integers,
+The first certificates, at 180 and 193 vertices, prove for every permitted
+vertex row, with exact integers,
 
     n P(v) > m + (4/25)[x−d(m−d)] + (1/50)[M−J_0],
 
@@ -82,6 +84,22 @@ positivity at all admitted tuples suffices. Larger host orders follow by
 restricting to any indicated number of vertices. No sampling experiment,
 floating-point fit, or conjectured Ramsey value enters either certificate.
 
+The repaired random ordering in repair_boundary_notes.txt lowers both
+orders by one. At maximum-degree vertices the proof counts pages of each
+edge together with the earlier star through its endpoint. At all other
+degrees it uses the contact bound from nearly_maximum_defect.txt.
+The two discharging coefficients stay 4/25 and 1/50. The exact checks
+are verify_repaired_orders.py and verify_proper_contact.py.
+
+  n    m     proper rows    maximum-degree rows
+  179  27         84,024                 11,820
+  192  28         97,942                 15,423
+
+The smallest margins among proper-degree rows are 76/575575 and
+313/937365, respectively. Among maximum-degree rows they are
+14618453184014712414993817/35323455595509081000000000000 and
+94879694733828254931987617/661967281567922783578125000000.
+
 2. From induced sets to clique transversals
 
 Let beta(G) be the largest subset containing neither a triangle nor an
@@ -95,16 +113,16 @@ orders through 180 with a bare-edge cover of size two. It follows that
 
   host order n     sufficient bare-edge cover size
   through 180      at least the earlier uniform allowance of two
-  181..193         c ≤ n−180
-  194..198         c ≤ n−193
-  206..209         c ≤ n−206
+  181..193         c ≤ n−179
+  194..198         c ≤ n−192
+  205..209         c ≤ n−205
 
-For instance, at n=193 a cover of 13 vertices is allowed. The distinction
-between gamma and beta matters at n=194, where removing a single vertex
-meeting all bare edges leaves the 193 vertices required by the second row
-of the finite certificate.
+For instance, at n=193 a cover of 14 vertices is allowed. At n=194
+removing two vertices that meet all bare edges leaves 192 vertices.
+An induced triangle-free 29-set in the remainder avoids every original
+bare edge, and its complement meets every nontrivial maximal clique.
 
-3. The 206-vertex threshold
+3. The 205-vertex threshold
 
 The repaired random-order selection in Erdos151-forest-repair.txt adds
 vertices whose earlier obstructions all share an earlier rejected parent.
@@ -119,9 +137,17 @@ lowest certified margin over degrees 14..29 is 64892562583/2574148500000000.
 The finite proof is verify_forest_frontier.py. At maximum degree it uses
 the same two scalar bounds as above and the sharper count when K=0. Its
 proof and independent tests are in the accompanying forest and pair files.
-The 209-vertex witness has independence number at most 30, giving the last
-cover row above. This leaves 199..205 open for the unqualified no-bare
-comparison in this report.
+
+Erdos151-order205.txt improves this to 205. It counts each leaf of an
+earlier star together with the extra pages of its incident edge. The
+cover-only failure probability is subtracted before the new page credit
+is added. An exact rational replay tests all degree classes. It uses a
+separate weighted check for 1,989 exceptional pairs of link edge count
+and path count, over all allowed neighbor-degree deficits. Its least
+positive margin is 36345179899255862189730547/455691818413976893749000000000.
+The independent replay is verify_order205.py. The published 209-vertex
+witness has independence number at most 30, giving the last cover row
+above. The gap for the no-bare comparison in this report is 199..204.
 
 4. Other results on the same root
 
@@ -130,18 +156,29 @@ on at least 31 vertices contains a free ten-set, including with arbitrary
 ambient bare edges. Every K4-free graph of maximum degree at most eight
 splits at every order. CoreFiberBalance.lean checks the paired-fiber lemma
 and the marked-neighbor identity. verify_core_31.py checks the remaining
-finite incidence calculation. A separate counting lemma in
-nearly_maximum_defect.txt sharpens the contact budget for every induced
-triangle-free set one vertex short of maximum.
+finite incidence calculation. A counting lemma in nearly_maximum_defect.txt
+bounds the contacts of outside vertices to every induced triangle-free
+set. It extends to prescribed bare edges and gives a density bound for
+graphs that are saturated while keeping those edges bare. SafePairExchange.lean
+verifies the underlying exchange with protected edges.
 
 Erdos151-three-deletions.txt gives an all-order result for hosts containing
 any r-regular triangle-free template with three vertices deleted. It
 applies even with arbitrary added edges on the surviving template vertices.
+Erdos151-four-deletions.txt proves criteria for four deletions and covers
+deleting any induced five-cycle. On the published 180- and 193-vertex
+templates, the criteria certify 42,288,885 of 42,296,805 and 55,953,788
+of 56,031,760 possible four-vertex deletions, respectively. These counts
+concern patterns of deleted template vertices. For each certified pattern
+the result applies to every permitted host, with arbitrary ambient bare edges.
 Erdos151-ramsey-jumps.txt checks the desk lead's forced-triangle question
 against complete Ramsey graph catalogues and gives a general gap criterion.
 RamseyJump.lean verifies the minimum-degree lemma and the four-spoke
-coloring extension underlying these arguments. Erdos151-forest-repair.txt
-gives an independently checked random-order improvement for future bounds.
+coloring extension underlying these arguments. Desk note #1324364 from
+GMoney4362 gives a stronger criterion specifically for one missed triangle:
+at n=R(3,k), the jump R(3,k)−R(3,k−1)≥k−4 suffices. The exact statement
+and source are in Erdos151RamseyGap.lean at the linked revision.
+https://gist.github.com/GMoney4362/7121f6d1b60e7995614033ed1c4a3169/fa1f9e6a543b2c7edf32430aa8a28a1c96ce44a4
 
 The finite thresholds and the graph arguments are written proofs with
 exact replays. The Lean files check the stated lemmas. The unrestricted

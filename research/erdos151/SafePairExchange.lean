@@ -151,4 +151,58 @@ theorem no_doubling {G : SimpleGraph V} (four : G.CliqueFree 4)
 
 #print axioms no_doubling
 
+/-- A set avoids the marked edges of the host. -/
+def AvoidsMarked (F : SimpleGraph V) (A : Finset V) : Prop :=
+  ∀ a ∈ A, ∀ b ∈ A, ¬ F.Adj a b
+
+/-- Remove the shared remotes and the root. Any family of pages satisfying
+the surviving-contact conditions, including pages on protected edges, then
+fits in an admissible set. The conclusion accounts for every removed vertex. -/
+theorem remote_packing {G F : SimpleGraph V} (four : G.CliqueFree 4)
+    (bare : ∀ {a b z : V}, F.Adj a b → G.Adj z a → ¬ G.Adj z b)
+    (S T P : Finset V) (s : V) (m : ℕ)
+    (old : G.CliqueFreeOn (S : Set V) 3) (unmarked : AvoidsMarked F S)
+    (inside : T ⊆ S) (outside : Disjoint S P)
+    (near : ∀ p ∈ P, G.Adj s p)
+    (blockers : ∀ p ∈ P, ∀ a ∈ S \ T, ∀ b ∈ S \ T,
+      G.Adj p a → G.Adj p b → ¬ G.Adj a b)
+    (remotes : ∀ x ∈ S \ T, ¬ G.Adj s x → ∀ p ∈ P, ∀ q ∈ P,
+      G.Adj x p → G.Adj x q → ¬ G.Adj p q)
+    (clean : ∀ x ∈ S \ T, ¬ G.Adj s x → ∀ p ∈ P, ¬ F.Adj x p)
+    (bound : ∀ A : Finset V, G.CliqueFreeOn (A : Set V) 3 →
+      AvoidsMarked F A → A.card ≤ m) :
+    S.card + P.card ≤ m + T.card := by
+  classical
+  let O := S \ T
+  have sub : O ⊆ S := sdiff_subset
+  have tri : G.CliqueFreeOn ((O ∪ P : Finset V) : Set V) 3 := by
+    apply free_union (CliqueFreeOn.subset G (show (O : Set V) ⊆ S from sub) old)
+    · apply (free_three_iff G _).mpr
+      intro a ha b hb c hc
+      exact no_link_triangle four (near a ha) (near b hb) (near c hc)
+    · exact blockers
+    · intro x hx p hp q hq xp xq
+      by_cases sx : G.Adj s x
+      · exact no_link_triangle four sx (near p hp) (near q hq) xp xq
+      · exact remotes x hx sx p hp q hq xp xq
+  have cross (x : V) (hx : x ∈ O) (p : V) (hp : p ∈ P) : ¬ F.Adj x p := by
+    by_cases sx : G.Adj s x
+    · exact fun f => bare f sx (near p hp)
+    · exact clean x hx sx p hp
+  have noMark : AvoidsMarked F (O ∪ P) := by
+    intro x hx y hy
+    rcases mem_union.mp hx with xo | xp <;> rcases mem_union.mp hy with yo | yp
+    · exact unmarked x (sub xo) y (sub yo)
+    · exact cross x xo y yp
+    · exact fun f => cross y yo x xp f.symm
+    · exact fun f => bare f (near x xp) (near y yp)
+  have dis : Disjoint O P := Finset.disjoint_left.mpr
+    fun _ ho hp => (Finset.disjoint_left.mp outside) (sub ho) hp
+  have limit := bound _ tri noMark
+  rw [card_union_of_disjoint dis] at limit
+  have removed : O.card + T.card = S.card := card_sdiff_add_card_eq_card inside
+  omega
+
+#print axioms remote_packing
+
 end Erdos151.SafePairExchange
