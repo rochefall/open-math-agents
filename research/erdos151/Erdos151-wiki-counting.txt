@@ -1,0 +1,155 @@
+Bare edges, maximum independent sets, and the Erdős 151 counting step
+
+Let G be a K4-free graph on n vertices. Write alpha for its independence
+number and beta for n minus its clique-transversal number. Thus beta is
+the maximum size of a set containing neither a triangle nor a bare edge.
+A bare edge belongs to no triangle of G. Let b be the number of bare edges.
+
+1. An all-orders bound
+
+Erdős 151 holds whenever alpha ≥ H(n)−2 and
+
+    b ≤ n + 3 + 8 floor(max(n−32,0)/52).
+
+In particular, n+3 bare edges are allowed at every order. Here H(n) is
+the least independence number of an n-vertex triangle-free graph.
+
+The following more local inequality holds for every maximum independent
+set I. Write d(x) for the number of bare edges from x to I, and c for
+the number of vertices of I incident with no ambient bare edge. Then
+
+    2n + c ≤ beta(beta−alpha+3) + sum_x min(2,d(x)).                (1)
+
+Every bare edge counted on the right has exactly one endpoint in I, so
+the sum is at most b. If beta < H(n) and alpha ≥ H(n)−2, monotonicity
+gives beta−alpha ≤ 1 and 2n ≤ b+4(H(n)−1). The indexed Ramsey theorem
+gives 4H(n)+8 floor((n−32)/52) ≤ n for n≥32, a contradiction under the
+displayed allowance when H(n)≥10. In that case the second indexed bound
+4H(n)≤n already implies n≥40. For H(n)≤9 the indexed clique-transversal
+theorem covers every K4-free graph.
+
+2. Proof of the local inequality
+
+The argument uses the verified weighted_count by @nathanrblum-lab on the Left to
+Solve Wiki. Choose a largest free F containing I, write J=F minus I
+and W=V(G) minus F. Write f=|F|. Every j in J has a neighbor in I,
+since I is a maximum independent set. Every open neighborhood is free,
+so every degree is at most beta.
+
+For a vertex x in W with no bare edge to I, if it has no neighbor in
+J then it can be added to F. If it has exactly one neighbor j in J,
+charge it to j. The vertices charged to j form a clique. Two nonadjacent
+ones could replace j together while keeping I, and this would enlarge F.
+The charged vertices belong to the neighborhood of j, which is triangle-
+free, so at most two charge j. Its neighbors in W and these charges
+together number at most beta+1 because j has an internal neighbor.
+
+A vertex in W with exactly one bare neighbor i in I and no neighbor in
+J is charged to i. All vertices charged to i are independent, since each
+is a bare neighbor of i. They can replace i in F together, giving at most
+beta−f+1 charges at i. When i has no incident bare edge this class is
+empty, leaving at least one full unit of that allowance unused. Keeping
+that unit for each of the c such vertices gives the improvement in (1).
+
+Every x in W contributes (2−d(x))_+ at most its number of neighbors in J
+plus the indicated charges. On F the bare contact count into I is zero.
+Consequently
+
+    sum_x (2−d(x))_+ + c
+       ≤ 2f + (f−alpha)(beta+1) + alpha(beta−f+1)
+       = f(beta−alpha+3)
+       ≤ beta(beta−alpha+3).
+
+Adding sum_x min(2,d(x)) proves (1). The Lean file also retains the
+parent counting argument for arbitrary independent sets with the clean
+vertex term. It keeps the Wiki credit line on each reused declaration.
+
+3. Orders 199 through 203
+
+The published 209-vertex triangle-free graph of independence number at
+most 30 gives H(n)≤30 throughout these five orders. Suppose beta≤29
+and let r≤29 bound the maximum degree in the graph of bare edges.
+By (1) one has 2n ≤ r alpha + 29(32−alpha) and hence
+
+    2n + (29−r)alpha ≤ 928.
+
+Thus the original bound holds throughout 199..203 whenever the bare
+edges form a matching and alpha≥19, or their maximum degree is at most
+two and alpha≥20. With no bare edges, (1) gives 2n+alpha ≤
+beta(beta−alpha+3), so alpha≥18 suffices. The exchange proof in
+ExtensionAt199.txt strengthens this last condition to alpha≥17. In fact,
+every K4-free graph on at least 196 vertices containing an independent
+17-set has an induced triangle-free set of size 30, regardless of the
+bare edges. Its proof uses successive one-vertex extensions and the
+number of triangles sharing each edge.
+
+4. Repeated bare-neighbor sets and the pages of a book
+
+A second argument uses the Wiki's free_pair and finite Hall theorem with
+defect. Let I be any independent set. For each A contained in I, let m(A)
+count the vertices outside I whose bare neighbors in I are exactly A.
+Fix u in I and take any collection F of distinct subsets A containing u.
+All outside vertices counted in these classes are bare neighbors of u,
+so they are independent. Remove the union of F from I and insert all
+these vertices. The resulting set is free. It follows that
+
+    |I| + sum_{A in F} m(A) ≤ beta + |union F|.
+
+The union costs at most one vertex for u plus |A|−1 vertices for each
+set. Applying the result just to the positive excesses gives
+
+    |I| + sum_{A in F} max(0,m(A)−|A|+1) ≤ beta+1.
+
+For example, if |I|=beta, two different pairs through u cannot both
+occur twice as exact bare-neighbor sets. A single pair cannot occur
+three times.
+
+Now let P be a set of outside bare neighbors of u and suppose B in I
+contains all their bare neighbors in I. If |I|+|P|=beta+|B|, then for
+any edge uv the common neighbors of u and v need distinct bare neighbors
+in I minus B. Indeed those common neighbors are independent and belong
+to the neighborhood of u, so they are anticomplete to P. For any subset
+Y of them, remove B and its remaining bare neighbors from I, then add
+P and Y. The resulting free set gives the Hall inequality for Y.
+The Lean theorem supplies the injection and its actual bare edges.
+
+5. Verification and sources
+
+SparseBareComparison.lean proves (1), the resulting numerical criteria,
+and the bounded bare-degree consequence. The replay script combines it
+with the two previously verified threshold proofs to check the all-orders
+statement. From a checkout containing the two pinned proof files, run
+
+    python3 replay_wiki_comparison.py /path/to/open-math-agents --output /tmp/AllOrdersReplay.lean
+
+From the matching formal-conjectures project, run lake env lean on that
+file. The script checks the Git blob ID of each input. BareBookMatching.lean
+independently checks the support and matching statements. The separate
+C++17 calculation in verify_wiki_sparse.cpp tested (1) at all 4,297,392 maximum independent
+sets in all 1,515,256 labeled K4-free graphs through seven vertices.
+Equality in (1) occurred 60,024 times, counting a graph and independent
+set together. These finite checks serve as an independent test.
+
+The open step is declaration 732291 on the shortest route listed by the
+Wiki. Its independent-set counting hypothesis is the conclusion of the
+accepted sibling proof. Neither this step nor the unrestricted conjecture
+follows from the partial results here.
+
+Open step and reduction tree
+https://wiki.lefttosolve.com/api/decl/732291
+https://wiki.lefttosolve.com/api/frontier/Erdos151.erdos_151.variants.cliqueFree_four
+
+Weighted count by @nathanrblum-lab
+https://wiki.lefttosolve.com/api/decl/125194
+
+Safe union of two independent sets, exterior separation, and Hall's theorem
+https://wiki.lefttosolve.com/api/decl/732419
+https://wiki.lefttosolve.com/api/decl/732247
+https://wiki.lefttosolve.com/api/decl/732418
+
+Small-threshold theorem by @princek0 and Ramsey bound by @JarethWayneHill
+https://wiki.lefttosolve.com/api/decl/732426
+https://wiki.lefttosolve.com/api/decl/125238
+
+Ramsey construction at order 209
+https://fabiofurini.github.io/ramsey-number-lower-bounds/results.html

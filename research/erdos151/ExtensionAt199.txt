@@ -1,0 +1,136 @@
+Extending an independent set to a large induced triangle-free set
+
+Every finite K4-free graph on at least 196 vertices containing
+an independent 17-set has an induced triangle-free 30-set. The same
+conclusion holds from order 211 given an independent 16-set, and from
+order 181 given an independent 18-set. Bare edges of the host are permitted
+throughout the theorem.
+
+In particular, for each order 199 through 203, a K4-free host with no
+bare edges and an independent set of size at least 17 has a free 30-set.
+Its induced subgraph is triangle-free and it contains no ambient bare edge. The benchmark H(n) is at most 30 in this interval by
+restriction of the 209-vertex triangle-free Ramsey witness with
+independence number at most 30, so this establishes the comparison on
+that slice. With bare edges present the theorem asserts triangle-freeness.
+
+1. One-step extensions
+
+Fix an independent set I of size a. Suppose the largest induced
+triangle-free set has size at most D=29. Every vertex then has degree at
+most D, since its neighborhood induces a triangle-free graph. Let
+S=I∪J be an induced triangle-free set of size f, with J disjoint from I.
+We can increase f by one while preserving I if we can add an outside
+vertex, or if we can delete one j in J and insert two outside vertices. If neither operation is possible, let W_S be the vertices
+outside S. Every w in W_S sees a blocker, an edge of S with both ends
+adjacent to w. In particular d_J(w)≥1, since I is independent.
+
+At j let A_j consist of the w whose sole J-neighbor is j. Every blocker
+of such a w contains j. Two nonadjacent members of A_j could replace j,
+so A_j is a clique in the triangle-free graph on N(j) and has at most
+two members. Each member sees an edge from j to I. Distinct members
+cannot use the same I-endpoint, as the two members together with that
+edge would form a K4. Hence |A_j|≤min(2,d_I(j)).
+
+Put B=Σ_{w∈W_S}(d_J(w)−2)_+, where t_+=max(t,0), and write e(J) for
+the edge count in J. Counting degrees at J gives
+
+  2(n−f) + B + 2e(J) + Σ_{j∈J}(d_I(j)−2)_+ ≤ |J|D.               (1)
+
+Indeed the sum of d_J(w) over W_S is 2(n−f)−Σ_j|A_j|+B. Adding the
+edges to I and twice the edges in J, then using the bound on |A_j|,
+gives (1).
+
+Write h=D−a. Whenever 2(n−D+1)>(h−1)D, inequality (1) is impossible
+at every f≤D−1. Thus every triangle-free S containing I with f<D
+has one of the two extensions. Continuing to size D loses at most one
+previously selected vertex per step. Sets of size D exist under the
+counterexample assumption and satisfy (1), since either further
+extension would exceed D.
+
+2. Bounds for every size-D extension of I
+
+Fix any F=I∪J of size D. Now |J|=h. Put W=n−D, C=hD−2W,
+L=2h+C, e=|E(F)|, and use B from (1) for this F. Then
+
+                         e+B ≤ L.                                   (2)
+
+In fact e=e(J)+Σ_j d_I(j)≤e(J)+2h+Σ_j(d_I(j)−2)_+, so (1) even
+leaves the extra term e(J) on the left of (2).
+
+Let U count the outsiders with exactly one blocker. Two outsiders with
+the same unique blocker are nonadjacent by K4-freeness and could both
+replace its endpoint in J, so U≤e. Also assign each unique blocker to
+one of its endpoints in J. All sites assigned to a fixed j can replace
+j individually. Two nonadjacent ones could replace it together. Therefore
+there are at most two at each j and U≤2h.
+
+For an edge of F, its outside pages are its common neighbors outside F.
+The pages are independent by K4-freeness. They are disjoint from I, so
+their union with I is bipartite. Thus every edge has at most h pages.
+More generally let p be any established upper bound on the page counts
+for every edge of every size-D extension of this fixed I. The incidence
+count obeys
+
+          2W−U = Σ_w min(2, number of blockers of w) ≤ p e.           (3)
+
+Here and below w runs over the vertices outside the current F. Equations
+(2) and (3) give 2W≤pL+min(2h,L), with immediate contradiction if L<0.
+
+3. Improving the page bound
+
+Suppose an edge uv attains p and let P be its p outside pages. Start
+with the triangle-free I∪P and use the extensions of part 1 until the
+set has size D. At least s=2p−h of the original pages remain, because
+only h−p extension steps were taken. We use this implication only when
+s>0 and select exactly s surviving pages. Apply (1)–(3) to the new set F.
+At least one of u,v lies outside F, since both together with one of
+these surviving pages would be a triangle. Put b=max(0,s−2).
+
+If both endpoints lie outside F, each has at least s neighbors in J,
+so B≥2b. Then e≤L−2b, and the following is a necessary condition.
+
+     2W ≤ p(L−2b) + min(2h,L−2b).                                  (4)
+
+If only one endpoint lies outside, then B≥b and e≤E=L−b. The inside
+endpoint and the s surviving pages form s edges of F. The outside
+endpoint sees all those edges. Clipping its blocker count at two saves
+at least b in (3). There is also a bound using the concentration of the
+s edges at their inside endpoint. At most D−s outsiders neighbor that
+endpoint. The s edges therefore contribute at most 2(D−s) altogether
+to the clipped counts. All other edges contribute at most p(e−s).
+This uses min(2,x+y)≤min(2,x)+y. Hence E≥s and necessarily
+
+     2W ≤ min(pE−b, p(E−s)+2(D−s)) + min(2h,E).                      (5)
+
+A negative edge ceiling excludes the corresponding case. If (4) and
+(5) both fail, no edge can attain p in any such F, so p−1 is a new
+uniform upper bound. Every intervening size-D set contains the original I.
+
+4. Exact arithmetic
+
+At a=17,n=196, h=12, W=167 and L=38. The extension inequality in
+part 1 holds since 336>319. The upper bounds in (4) and (5) are
+
+           p     s       both outside        one outside
+          12    12            234                250
+          11    10            264                282
+          10     8            284                306
+           9     6            294                322
+
+Each is below 2W=334, so induction gives p≤8. Now (2) and (3) imply
+2W≤8·38+24=328, a contradiction. This proves the theorem at 196.
+For larger orders restrict to 196 vertices containing the fixed I,
+and use the same induced set in the original graph.
+
+The companion verify_extension_at199.py uses only integer arithmetic.
+It replays (2)–(5) and checks that the first orders certified by this
+recurrence for a=16,17,18 are respectively 211,196,181. At 211 the
+page caps decrease from 13 through 8, when 2W=364 exceeds 338. At 181
+they decrease from 11 through 7, when 2W=304 exceeds 281. The same
+restriction argument covers larger orders. Optimality of the three
+thresholds remains open.
+
+Run the check with python3 verify_extension_at199.py.
+
+The Ramsey comparison uses the published 209-vertex (3,31) construction.
+https://fabiofurini.github.io/ramsey-number-lower-bounds/results.html
